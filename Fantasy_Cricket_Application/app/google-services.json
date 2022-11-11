@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "948953462662",
+    "project_id": "fantasy-cricket-application",
+    "storage_bucket": "fantasy-cricket-application.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:948953462662:android:5e1f7765f36215ea6f1e07",
+        "android_client_info": {
+          "package_name": "com.example.fantasy_cricket_application"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "948953462662-kt5625ao4irv5ks2oil0i32vppd8vibn.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBVuudhJ6dU_jRplm1omovSWJS_IG0segY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "948953462662-kt5625ao4irv5ks2oil0i32vppd8vibn.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
