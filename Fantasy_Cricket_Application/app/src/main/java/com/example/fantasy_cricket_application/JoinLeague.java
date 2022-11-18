@@ -17,6 +17,7 @@ import com.google.firebase.firestore.DocumentReference;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FieldValue;
 import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.QueryDocumentSnapshot;
 import com.google.firebase.firestore.QuerySnapshot;
 
 public class JoinLeague extends AppCompatActivity {
@@ -25,6 +26,7 @@ public class JoinLeague extends AppCompatActivity {
     private Button joinLeague;
     private Button backButton;
     private String userEmail;
+    private String nameLeague;
     private FirebaseFirestore db;
 
     @Override
@@ -48,18 +50,50 @@ public class JoinLeague extends AppCompatActivity {
                 } else {
                     joinLeagueWithCode(userEmail, txt_leagueCodeEntry);
                     updateUsersLeagues(userEmail, txt_leagueCodeEntry);
-                    //startActivity(new Intent(JoinLeague.this, HomeActivity.class));
-                    //finish();
+                    startActivity(new Intent(JoinLeague.this, HomeActivity.class));
+                    finish();
                 }
+            }
+        });
+
+        backButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                startActivity(new Intent(JoinLeague.this, HomeActivity.class));
+                finish();
             }
         });
 
     }
 
     private void updateUsersLeagues(String userEmail, String txt_leagueCodeEntry) {
-        //find league name using the league code
-        //String name = db.collection("leagues").document(txt_leagueCodeEntry).collection("leagueName").toString();
+        //find the league name using the league code
+        db.collection("leagues").whereEqualTo("code",txt_leagueCodeEntry).get().addOnCompleteListener(new OnCompleteListener<QuerySnapshot>() {
+            @Override
+            public void onComplete(@NonNull Task<QuerySnapshot> task) {
+                if (task.isSuccessful()){
+                    for (QueryDocumentSnapshot document : task.getResult()){
+                        nameLeague = document.get("leagueName").toString();
+                    }
+                }
+            }
+        });
+        //add the league name to the user's list of leagues
+        db.collection("user").whereEqualTo("email", userEmail).get().addOnCompleteListener(new OnCompleteListener<QuerySnapshot>() {
+            @Override
+            public void onComplete(@NonNull Task<QuerySnapshot> task) {
+                if (task.isSuccessful() && !task.getResult().isEmpty()){
+                    DocumentSnapshot documentSnapshot = task.getResult().getDocuments().get(0);
+                    String documentID = documentSnapshot.getId();
+                    DocumentReference docRef = db.collection("user").document(documentID);
+                    docRef.update("leagues", FieldValue.arrayUnion(nameLeague));
+                }
+            }
+        });
+
     }
+
+
 
     private void joinLeagueWithCode(String userEmail, String txt_leagueCodeEntry) {
         DocumentReference docRef = db.collection("leagues").document(txt_leagueCodeEntry);
