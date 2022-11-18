@@ -14,13 +14,24 @@ import com.google.firebase.auth.FirebaseAuth;
 public class HomeActivity extends AppCompatActivity {
 
     private Button logout;
+    private Button createLeagueBtn;
+    private Button joinLeague;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_home);
 
+        createLeagueBtn = findViewById(R.id.createLeagueBtn);
         logout = findViewById(R.id.logoutButton);
+        joinLeague = findViewById(R.id.joinLeague);
+
+        createLeagueBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                startActivity(new Intent(HomeActivity.this, CreateLeague.class));
+            }
+        });
 
         logout.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -31,5 +42,11 @@ public class HomeActivity extends AppCompatActivity {
             }
         });
 
+        joinLeague.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                startActivity(new Intent(HomeActivity.this, JoinLeague.class));
+            }
+        });
     }
 }

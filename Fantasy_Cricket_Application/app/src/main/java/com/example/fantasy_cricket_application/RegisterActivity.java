@@ -3,40 +3,69 @@ package com.example.fantasy_cricket_application;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.view.View;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.Spinner;
 import android.widget.Toast;
 
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
 import com.google.firebase.auth.AuthResult;
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.firestore.FirebaseFirestore;
 
-public class RegisterActivity extends AppCompatActivity {
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
+public class RegisterActivity extends AppCompatActivity implements AdapterView.OnItemSelectedListener {
+
+    private EditText name;
+    private EditText surname;
     private EditText email;
     private EditText password;
+    private Spinner spinner;
+    private String spinnerChoice;
     private Button registerButton;
+    private List<String> leagues = new ArrayList<>();
     private FirebaseAuth auth;
+    private FirebaseFirestore db;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_register);
 
+        name = findViewById(R.id.name);
+        surname = findViewById(R.id.surname);
         email = findViewById(R.id.email);
         password = findViewById(R.id.password);
         registerButton = findViewById(R.id.registerButton2);
         auth = FirebaseAuth.getInstance();
+        spinner = findViewById(R.id.teamSpinner);
+
+        ArrayAdapter<CharSequence> adapter = ArrayAdapter.createFromResource(this, R.array.teams, android.R.layout.simple_spinner_item);
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        spinner.setAdapter(adapter);
+        spinner.setOnItemSelectedListener(this);
 
         registerButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+                String txt_name = name.getText().toString();
+                String txt_surname = name.getText().toString();
                 String txt_email = email.getText().toString();
                 String txt_password = password.getText().toString();
+
+                db = FirebaseFirestore.getInstance();
 
                 if (TextUtils.isEmpty(txt_email) || TextUtils.isEmpty(txt_password)){
                     Toast.makeText(RegisterActivity.this, "Empty credentials", Toast.LENGTH_SHORT).show();
@@ -45,10 +74,24 @@ public class RegisterActivity extends AppCompatActivity {
                     Toast.makeText(RegisterActivity.this, "Password too short", Toast.LENGTH_SHORT).show();
                 }
                 else {
+                    //Toast.makeText(RegisterActivity.this, spinnerChoice, Toast.LENGTH_SHORT).show();
                     registerUser(txt_email, txt_password);
+                    saveDetails(txt_name, txt_surname, txt_email, txt_password, spinnerChoice, leagues);
+                    startActivity(new Intent(RegisterActivity.this, MainActivity.class));
+                    finish();
                 }
             }
         });
+    }
+
+    private void saveDetails(String name, String surname, String email, String password, String team, List<String> leagues) {
+        Map<String,Object> user = new HashMap<>();
+        user.put("name", name);
+        user.put("surname", surname);
+        user.put("email", email);
+        user.put("team", team);
+        user.put("leagues", this.leagues);
+        db.collection("user").add(user);
     }
 
     private void registerUser(String email, String password) {
@@ -63,6 +106,16 @@ public class RegisterActivity extends AppCompatActivity {
                 }
             }
         });
+
+    }
+
+    @Override
+    public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
+        spinnerChoice = adapterView.getItemAtPosition(i).toString();
+    }
+
+    @Override
+    public void onNothingSelected(AdapterView<?> adapterView) {
 
     }
 }

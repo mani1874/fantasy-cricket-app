@@ -1,3 +1,11 @@
 <resources>
     <string name="app_name">Fantasy_Cricket_Application</string>
+    <string-array name="teams">
+        <item>Smethwick</item>
+        <item>Barnt Green</item>
+        <item>Moseley</item>
+        <item>Ombersley</item>
+        <item>Halesowen</item>
+        <item>Kidderminister</item>
+    </string-array>
 </resources>
