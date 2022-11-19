@@ -51,6 +51,7 @@ public class RegisterActivity extends AppCompatActivity implements AdapterView.O
         registerButton = findViewById(R.id.registerButton2);
         auth = FirebaseAuth.getInstance();
         spinner = findViewById(R.id.teamSpinner);
+        db = FirebaseFirestore.getInstance();
 
         ArrayAdapter<CharSequence> adapter = ArrayAdapter.createFromResource(this, R.array.teams, android.R.layout.simple_spinner_item);
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
@@ -61,11 +62,9 @@ public class RegisterActivity extends AppCompatActivity implements AdapterView.O
             @Override
             public void onClick(View v) {
                 String txt_name = name.getText().toString();
-                String txt_surname = name.getText().toString();
+                String txt_surname = surname.getText().toString();
                 String txt_email = email.getText().toString();
                 String txt_password = password.getText().toString();
-
-                db = FirebaseFirestore.getInstance();
 
                 if (TextUtils.isEmpty(txt_email) || TextUtils.isEmpty(txt_password)){
                     Toast.makeText(RegisterActivity.this, "Empty credentials", Toast.LENGTH_SHORT).show();
@@ -74,40 +73,36 @@ public class RegisterActivity extends AppCompatActivity implements AdapterView.O
                     Toast.makeText(RegisterActivity.this, "Password too short", Toast.LENGTH_SHORT).show();
                 }
                 else {
-                    //Toast.makeText(RegisterActivity.this, spinnerChoice, Toast.LENGTH_SHORT).show();
-                    registerUser(txt_email, txt_password);
-                    saveDetails(txt_name, txt_surname, txt_email, txt_password, spinnerChoice, leagues);
-                    startActivity(new Intent(RegisterActivity.this, MainActivity.class));
-                    finish();
+                    registerUser(txt_email, txt_password, txt_name, txt_surname, spinnerChoice, leagues);
                 }
+
             }
         });
     }
 
-    private void saveDetails(String name, String surname, String email, String password, String team, List<String> leagues) {
-        Map<String,Object> user = new HashMap<>();
-        user.put("name", name);
-        user.put("surname", surname);
-        user.put("email", email);
-        user.put("team", team);
-        user.put("leagues", this.leagues);
-        db.collection("user").add(user);
-    }
-
-    private void registerUser(String email, String password) {
+    private void registerUser(String email, String password, String name, String surname, String team, List<String> leagues) {
         auth.createUserWithEmailAndPassword(email,password).addOnCompleteListener(RegisterActivity.this, new OnCompleteListener<AuthResult>() {
             @Override
             public void onComplete(@NonNull Task<AuthResult> task) {
                 if (task.isSuccessful()){
                     Toast.makeText(RegisterActivity.this, "Registration successful", Toast.LENGTH_SHORT).show();
+                    Map<String,Object> user = new HashMap<>();
+                    user.put("name", name);
+                    user.put("surname", surname);
+                    user.put("email", email);
+                    user.put("team", team);
+                    user.put("leagues", leagues);
+                    db.collection("user").add(user);
+                    startActivity(new Intent(RegisterActivity.this, MainActivity.class));
+                    finish();
                 }
                 else{
                     Toast.makeText(RegisterActivity.this, "Registration unsuccessful", Toast.LENGTH_SHORT).show();
                 }
             }
         });
+    };
 
-    }
 
     @Override
     public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
@@ -119,3 +114,12 @@ public class RegisterActivity extends AppCompatActivity implements AdapterView.O
 
     }
 }
+
+//Map<String,Object> user = new HashMap<>();
+//user.put("name", name);
+//user.put("surname", surname);
+//user.put("email", email);
+//user.put("team", team);
+//user.put("leagues", leagues);
+//db.collection("user").add(user);
+//Toast.makeText(RegisterActivity.this, "Registration successful", Toast.LENGTH_SHORT).show();

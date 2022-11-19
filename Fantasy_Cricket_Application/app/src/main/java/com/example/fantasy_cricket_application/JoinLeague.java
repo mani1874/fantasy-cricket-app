@@ -65,9 +65,7 @@ public class JoinLeague extends AppCompatActivity {
         });
 
     }
-
-    private void updateUsersLeagues(String userEmail, String txt_leagueCodeEntry) {
-        //find the league name using the league code
+    private String findLeagueName(String userEmail, String txt_leagueCodeEntry){
         db.collection("leagues").whereEqualTo("code",txt_leagueCodeEntry).get().addOnCompleteListener(new OnCompleteListener<QuerySnapshot>() {
             @Override
             public void onComplete(@NonNull Task<QuerySnapshot> task) {
@@ -78,6 +76,12 @@ public class JoinLeague extends AppCompatActivity {
                 }
             }
         });
+        return nameLeague;
+    }
+
+    private void updateUsersLeagues(String userEmail, String txt_leagueCodeEntry) {
+        //find the league name using the league code
+        nameLeague = findLeagueName(userEmail, txt_leagueCodeEntry);
         //add the league name to the user's list of leagues
         db.collection("user").whereEqualTo("email", userEmail).get().addOnCompleteListener(new OnCompleteListener<QuerySnapshot>() {
             @Override
