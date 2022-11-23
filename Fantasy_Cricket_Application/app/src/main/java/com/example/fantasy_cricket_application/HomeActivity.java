@@ -16,6 +16,7 @@ public class HomeActivity extends AppCompatActivity {
     private Button logout;
     private Button createLeagueBtn;
     private Button joinLeague;
+    private Button scoutPicks;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -25,6 +26,7 @@ public class HomeActivity extends AppCompatActivity {
         createLeagueBtn = findViewById(R.id.createLeagueBtn);
         logout = findViewById(R.id.logoutButton);
         joinLeague = findViewById(R.id.joinLeague);
+        scoutPicks = findViewById(R.id.scoutPicks);
 
         createLeagueBtn.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -48,5 +50,13 @@ public class HomeActivity extends AppCompatActivity {
                 startActivity(new Intent(HomeActivity.this, JoinLeague.class));
             }
         });
+
+        scoutPicks.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                startActivity(new Intent(HomeActivity.this, CreateTeam.class));
+            }
+        });
+
     }
 }

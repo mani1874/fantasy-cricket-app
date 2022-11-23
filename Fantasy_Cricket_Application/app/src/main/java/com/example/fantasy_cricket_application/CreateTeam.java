@@ -1,0 +1,132 @@
+package com.example.fantasy_cricket_application;
+
+import androidx.annotation.NonNull;
+import androidx.appcompat.app.AppCompatActivity;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+import android.widget.ImageView;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
+import com.google.firebase.firestore.DocumentSnapshot;
+import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.QueryDocumentSnapshot;
+
+public class CreateTeam extends AppCompatActivity {
+
+    private String emailID;
+    private String batsmenSelected;
+    private String bowlerSelected;
+    private String allRounderSelected;
+    private String wicketKeeperSelected;
+    FirebaseFirestore db;
+
+    private ImageView batsmen1;
+    private ImageView batsmen2;
+    private ImageView batsmen3;
+    private ImageView batsmen4;
+
+    private ImageView bowler1;
+    private ImageView bowler2;
+    private ImageView bowler3;
+
+    private ImageView wicketKeeper;
+    private ImageView allRounder1;
+    private ImageView allRounder2;
+    private ImageView allRounder3;
+
+    private TextView txtBatsmen1;
+    private TextView txtBatsmen2;
+    private TextView txtBatsmen3;
+    private TextView txtBatsmen4;
+
+    private TextView txtBowler1;
+    private TextView txtBowler2;
+    private TextView txtBowler3;
+
+    private TextView txtWicketKeeper;
+    private TextView txtAllRounder1;
+    private TextView txtAllRounder2;
+    private TextView txtAllRounder3;
+
+    private Button confirmTeam;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_create_team);
+
+        emailID = getIntent().getStringExtra("emailID");
+        db = FirebaseFirestore.getInstance();
+
+        batsmen1 = findViewById(R.id.batsmen1);
+        batsmen2 = findViewById(R.id.batsmen2);
+        batsmen3 = findViewById(R.id.batsmen3);
+        batsmen4 = findViewById(R.id.batsmen4);
+
+        bowler1 = findViewById(R.id.bowler1);
+        bowler2 = findViewById(R.id.bowler2);
+        bowler3 = findViewById(R.id.bowler3);
+
+        wicketKeeper = findViewById(R.id.wicketKeeper);
+        allRounder1 = findViewById(R.id.allRounder1);
+        allRounder2 = findViewById(R.id.allRounder2);
+        allRounder3 = findViewById(R.id.allRounder3);
+
+        txtBatsmen1 = findViewById(R.id.txtBatsmen1);
+        txtBatsmen2 = findViewById(R.id.txtBatsmen2);
+        txtBatsmen3 = findViewById(R.id.txtBatsmen3);
+        txtBatsmen4 = findViewById(R.id.txtBatsmen4);
+
+        txtBowler1 = findViewById(R.id.txtBowler1);
+        txtBowler2 = findViewById(R.id.txtBowler2);
+        txtBowler3 = findViewById(R.id.txtBowler3);
+
+        wicketKeeper = findViewById(R.id.wicketKeeper);
+        allRounder1 = findViewById(R.id.allRounder1);
+        allRounder2 = findViewById(R.id.allRounder2);
+        allRounder3 = findViewById(R.id.allRounder3);
+
+        confirmTeam = findViewById(R.id.confirmTeam);
+        setData();
+
+        batsmen1.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                batsmenSelected = "batsmen1";
+                Toast.makeText(CreateTeam.this, "this button works", Toast.LENGTH_SHORT).show();
+                Intent startIntent = new Intent(CreateTeam.this, SelectBatsmen.class);
+                startIntent.putExtra("emailID", emailID);
+                startIntent.putExtra("batsmenSelected", batsmenSelected);
+                startActivity(startIntent);
+                finish();
+
+            }
+        });
+
+        batsmen2.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+
+            }
+        });
+
+    }
+
+    private void setData() {
+        //txtBatsmen1.setText(db.collection("teams").document(emailID).get().toString());
+        db.collection("teams").document(emailID).get().addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
+            @Override
+            public void onComplete(@NonNull Task<DocumentSnapshot> task) {
+                DocumentSnapshot ds = task.getResult();
+                String batsmen1Name = ds.getString("batsmen1");
+                txtBatsmen1.setText(batsmen1Name);
+            }
+        });
+    }
+}

@@ -13,6 +13,27 @@
         android:theme="@style/Theme.Fantasy_Cricket_Application"
         tools:targetApi="31">
         <activity
+            android:name=".SelectBatsmen"
+            android:exported="false">
+            <meta-data
+                android:name="android.app.lib_name"
+                android:value="" />
+        </activity>
+        <activity
+            android:name=".IntermediatePage"
+            android:exported="false">
+            <meta-data
+                android:name="android.app.lib_name"
+                android:value="" />
+        </activity>
+        <activity
+            android:name=".CreateTeam"
+            android:exported="false">
+            <meta-data
+                android:name="android.app.lib_name"
+                android:value="" />
+        </activity>
+        <activity
             android:name=".JoinLeague"
             android:exported="false">
             <meta-data

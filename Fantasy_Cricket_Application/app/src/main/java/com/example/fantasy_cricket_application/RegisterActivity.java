@@ -39,6 +39,7 @@ public class RegisterActivity extends AppCompatActivity implements AdapterView.O
     private FirebaseAuth auth;
     private FirebaseFirestore db;
 
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -78,6 +79,7 @@ public class RegisterActivity extends AppCompatActivity implements AdapterView.O
 
             }
         });
+
     }
 
     private void registerUser(String email, String password, String name, String surname, String team, List<String> leagues) {
@@ -93,7 +95,9 @@ public class RegisterActivity extends AppCompatActivity implements AdapterView.O
                     user.put("team", team);
                     user.put("leagues", leagues);
                     db.collection("user").add(user);
-                    startActivity(new Intent(RegisterActivity.this, MainActivity.class));
+                    Intent startIntent = new Intent(RegisterActivity.this, IntermediatePage.class);
+                    startIntent.putExtra("emailID", email);
+                    startActivity(startIntent);
                     finish();
                 }
                 else{
@@ -101,8 +105,7 @@ public class RegisterActivity extends AppCompatActivity implements AdapterView.O
                 }
             }
         });
-    };
-
+    }
 
     @Override
     public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {

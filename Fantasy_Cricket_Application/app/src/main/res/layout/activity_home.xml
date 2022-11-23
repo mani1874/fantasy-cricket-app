@@ -175,7 +175,7 @@
         app:layout_constraintVertical_bias="0.565" />
 
     <Button
-        android:id="@+id/button8"
+        android:id="@+id/scoutPicks"
         android:layout_width="146dp"
         android:layout_height="68dp"
         android:text="SCOUT PICKS"
