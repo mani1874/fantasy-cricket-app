@@ -39,7 +39,7 @@ public class HomeActivity extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 FirebaseAuth.getInstance().signOut();
-                Toast.makeText(HomeActivity.this, "Logged out", Toast.LENGTH_SHORT);
+                Toast.makeText(HomeActivity.this, "Logged out", Toast.LENGTH_SHORT).show();
                 startActivity(new Intent(HomeActivity.this, MainActivity.class));
             }
         });
@@ -54,7 +54,6 @@ public class HomeActivity extends AppCompatActivity {
         scoutPicks.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                startActivity(new Intent(HomeActivity.this, CreateTeam.class));
             }
         });
 

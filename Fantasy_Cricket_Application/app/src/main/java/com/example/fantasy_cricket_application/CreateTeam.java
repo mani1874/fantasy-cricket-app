@@ -61,7 +61,7 @@ public class CreateTeam extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_create_team);
 
-        emailID = getIntent().getStringExtra("emailID");
+        emailID = RegisterActivity.getEmailID();
         db = FirebaseFirestore.getInstance();
 
         batsmen1 = findViewById(R.id.batsmen1);
@@ -103,7 +103,6 @@ public class CreateTeam extends AppCompatActivity {
                 batsmenSelected = "batsmen1";
                 Toast.makeText(CreateTeam.this, "this button works", Toast.LENGTH_SHORT).show();
                 Intent startIntent = new Intent(CreateTeam.this, SelectBatsmen.class);
-                startIntent.putExtra("emailID", emailID);
                 startIntent.putExtra("batsmenSelected", batsmenSelected);
                 startActivity(startIntent);
                 finish();

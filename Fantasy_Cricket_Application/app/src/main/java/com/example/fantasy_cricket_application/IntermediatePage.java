@@ -50,7 +50,7 @@ public class IntermediatePage extends AppCompatActivity {
                 //Toast.makeText(IntermediatePage.this, "team added", Toast.LENGTH_SHORT).show();
                 db.collection("teams").document(emailID).set(team);
                 Intent startIntent = new Intent(IntermediatePage.this, CreateTeam.class);
-                startIntent.putExtra("emailID", emailID);
+                //startIntent.putExtra("emailID", emailID);
                 startActivity(startIntent);
                 finish();
             }

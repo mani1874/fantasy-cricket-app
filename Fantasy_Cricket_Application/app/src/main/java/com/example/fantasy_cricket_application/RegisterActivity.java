@@ -31,6 +31,7 @@ public class RegisterActivity extends AppCompatActivity implements AdapterView.O
     private EditText name;
     private EditText surname;
     private EditText email;
+    private static String txt_email;
     private EditText password;
     private Spinner spinner;
     private String spinnerChoice;
@@ -64,7 +65,7 @@ public class RegisterActivity extends AppCompatActivity implements AdapterView.O
             public void onClick(View v) {
                 String txt_name = name.getText().toString();
                 String txt_surname = surname.getText().toString();
-                String txt_email = email.getText().toString();
+                txt_email = email.getText().toString();
                 String txt_password = password.getText().toString();
 
                 if (TextUtils.isEmpty(txt_email) || TextUtils.isEmpty(txt_password)){
@@ -116,7 +117,14 @@ public class RegisterActivity extends AppCompatActivity implements AdapterView.O
     public void onNothingSelected(AdapterView<?> adapterView) {
 
     }
+
+    public static String getEmailID(){
+        return txt_email;
+    }
+
 }
+
+
 
 //Map<String,Object> user = new HashMap<>();
 //user.put("name", name);
