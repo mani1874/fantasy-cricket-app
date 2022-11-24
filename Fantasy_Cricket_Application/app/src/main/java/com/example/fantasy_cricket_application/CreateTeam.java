@@ -87,13 +87,15 @@ public class CreateTeam extends AppCompatActivity {
         txtBowler2 = findViewById(R.id.txtBowler2);
         txtBowler3 = findViewById(R.id.txtBowler3);
 
-        wicketKeeper = findViewById(R.id.wicketKeeper);
-        allRounder1 = findViewById(R.id.allRounder1);
-        allRounder2 = findViewById(R.id.allRounder2);
-        allRounder3 = findViewById(R.id.allRounder3);
+        txtWicketKeeper = findViewById(R.id.txtWicketKeeper);
+        txtAllRounder1 = findViewById(R.id.txtAllrounder1);
+        txtAllRounder2 = findViewById(R.id.txtAllrounder2);
+        txtAllRounder3 = findViewById(R.id.txtAllrounder3);
 
         confirmTeam = findViewById(R.id.confirmTeam);
-        setData();
+        setBatsmenData();
+        setBowlerData();
+        setWKandAllRounderData();
 
         batsmen1.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -118,15 +120,43 @@ public class CreateTeam extends AppCompatActivity {
 
     }
 
-    private void setData() {
-        //txtBatsmen1.setText(db.collection("teams").document(emailID).get().toString());
+    private void setBatsmenData() {
         db.collection("teams").document(emailID).get().addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
             @Override
             public void onComplete(@NonNull Task<DocumentSnapshot> task) {
                 DocumentSnapshot ds = task.getResult();
-                String batsmen1Name = ds.getString("batsmen1");
-                txtBatsmen1.setText(batsmen1Name);
+                txtBatsmen1.setText(ds.getString("batsmen1"));
+                txtBatsmen2.setText(ds.getString("batsmen2"));
+                txtBatsmen3.setText(ds.getString("batsmen3"));
+                txtBatsmen4.setText(ds.getString("batsmen4"));
             }
         });
     }
+
+    private void setBowlerData(){
+
+        db.collection("teams").document(emailID).get().addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
+            @Override
+            public void onComplete(@NonNull Task<DocumentSnapshot> task) {
+                DocumentSnapshot ds = task.getResult();
+                txtBowler1.setText(ds.getString("bowler1"));
+                txtBowler2.setText(ds.getString("bowler2"));
+                txtBowler3.setText(ds.getString("bowler3"));
+            }
+        });
+    }
+
+    private void setWKandAllRounderData(){
+        db.collection("teams").document(emailID).get().addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
+            @Override
+            public void onComplete(@NonNull Task<DocumentSnapshot> task) {
+                DocumentSnapshot ds = task.getResult();
+                txtWicketKeeper.setText(ds.getString("wicketKeeper"));
+                txtAllRounder1.setText(ds.getString("allRounder1"));
+                txtAllRounder2.setText(ds.getString("allRounder2"));
+                txtAllRounder3.setText(ds.getString("allRounder3"));
+            }
+        });
+    }
+
 }
