@@ -1,5 +1,7 @@
 package com.example.fantasy_cricket_application;
 
+import org.checkerframework.checker.nullness.qual.NonNull;
+
 public class Player {
 
     private String name;
@@ -33,6 +35,7 @@ public class Player {
         return price;
     }
 
+    @NonNull
     @Override
     public String toString() {
         return this.name + "      " + this.club + "      " + this.price;

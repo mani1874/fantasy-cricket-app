@@ -101,7 +101,7 @@ public class CreateTeam extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 batsmenSelected = "batsmen1";
-                Toast.makeText(CreateTeam.this, "this button works", Toast.LENGTH_SHORT).show();
+                //Toast.makeText(CreateTeam.this, "this button works", Toast.LENGTH_SHORT).show();
                 Intent startIntent = new Intent(CreateTeam.this, SelectBatsmen.class);
                 startIntent.putExtra("batsmenSelected", batsmenSelected);
                 startActivity(startIntent);
@@ -113,7 +113,7 @@ public class CreateTeam extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 batsmenSelected = "batsmen2";
-                Toast.makeText(CreateTeam.this, "this button works", Toast.LENGTH_SHORT).show();
+                //Toast.makeText(CreateTeam.this, "this button works", Toast.LENGTH_SHORT).show();
                 Intent startIntent = new Intent(CreateTeam.this, SelectBatsmen.class);
                 startIntent.putExtra("batsmenSelected", batsmenSelected);
                 startActivity(startIntent);
@@ -125,7 +125,7 @@ public class CreateTeam extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 batsmenSelected = "batsmen3";
-                Toast.makeText(CreateTeam.this, "this button works", Toast.LENGTH_SHORT).show();
+                //Toast.makeText(CreateTeam.this, "this button works", Toast.LENGTH_SHORT).show();
                 Intent startIntent = new Intent(CreateTeam.this, SelectBatsmen.class);
                 startIntent.putExtra("batsmenSelected", batsmenSelected);
                 startActivity(startIntent);
@@ -133,6 +133,96 @@ public class CreateTeam extends AppCompatActivity {
             }
         });
 
+        batsmen4.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                batsmenSelected = "batsmen4";
+                //Toast.makeText(CreateTeam.this, "this button works", Toast.LENGTH_SHORT).show();
+                Intent startIntent = new Intent(CreateTeam.this, SelectBatsmen.class);
+                startIntent.putExtra("batsmenSelected", batsmenSelected);
+                startActivity(startIntent);
+                finish();
+            }
+        });
+
+        //end of batsmen creation
+
+        bowler1.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                bowlerSelected = "bowler1";
+                Intent startIntent = new Intent(CreateTeam.this, SelectBowlers.class);
+                startIntent.putExtra("bowlerSelected", bowlerSelected);
+                startActivity(startIntent);
+                finish();
+            }
+        });
+
+        bowler2.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                bowlerSelected = "bowler2";
+                Intent startIntent = new Intent(CreateTeam.this, SelectBowlers.class);
+                startIntent.putExtra("bowlerSelected", bowlerSelected);
+                startActivity(startIntent);
+                finish();
+            }
+        });
+
+        bowler3.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                bowlerSelected = "bowler3";
+                Intent startIntent = new Intent(CreateTeam.this, SelectBowlers.class);
+                startIntent.putExtra("bowlerSelected", bowlerSelected);
+                startActivity(startIntent);
+                finish();
+            }
+        });
+
+        allRounder1.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                allRounderSelected = "allRounder1";
+                Intent startIntent = new Intent(CreateTeam.this, SelectAllRounders.class);
+                startIntent.putExtra("allRounderSelected", allRounderSelected);
+                startActivity(startIntent);
+                finish();
+            }
+        });
+
+        allRounder2.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                allRounderSelected = "allRounder2";
+                Intent startIntent = new Intent(CreateTeam.this, SelectAllRounders.class);
+                startIntent.putExtra("allRounderSelected", allRounderSelected);
+                startActivity(startIntent);
+                finish();
+            }
+        });
+
+        allRounder3.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                allRounderSelected = "allRounder3";
+                Intent startIntent = new Intent(CreateTeam.this, SelectAllRounders.class);
+                startIntent.putExtra("allRounderSelected", allRounderSelected);
+                startActivity(startIntent);
+                finish();
+            }
+        });
+
+        wicketKeeper.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                wicketKeeperSelected = "wicketKeeper";
+                Intent startIntent = new Intent(CreateTeam.this, SelectWK.class);
+                startIntent.putExtra("wicketKeeperSelected", wicketKeeperSelected);
+                startActivity(startIntent);
+                finish();
+            }
+        });
 
     }
 

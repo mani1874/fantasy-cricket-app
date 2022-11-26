@@ -27,7 +27,7 @@ import java.util.Map;
 public class SelectBatsmen extends AppCompatActivity {
 
     FirebaseFirestore db;
-    private Button selectBatsman;
+    //private Button selectBatsman;
     private ListView batsmenLV;
     private ArrayList<Player> players = new ArrayList<>();
     private ArrayAdapter<Player> adapter;
@@ -39,7 +39,7 @@ public class SelectBatsmen extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_select_batsmen);
         batsmenLV = findViewById(R.id.batsmenLV);
-        selectBatsman = findViewById(R.id.selectBatsman);
+        //selectBatsman = findViewById(R.id.selectBatsman);
         db = FirebaseFirestore.getInstance();
         batsmenSelected = getIntent().getStringExtra("batsmenSelected");
         adapter = new ArrayAdapter<Player>(
