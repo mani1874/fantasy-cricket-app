@@ -66,16 +66,7 @@ public class SelectBatsmen extends AppCompatActivity {
                 String p = batsmenLV.getItemAtPosition(i).toString();
                 p = p.replaceAll("\\s.*", "");
                 Toast.makeText(SelectBatsmen.this, "Player added", Toast.LENGTH_SHORT).show();
-                db.collection("teams").document(emailID).update("batsmen1",p);
-                //startActivity(new Intent(SelectBatsmen.this, HomeActivity.class));
-                //finish();
-            }
-        });
-
-        selectBatsman.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                //Toast.makeText(SelectBatsmen.this, batsmenSelected, Toast.LENGTH_SHORT).show();
+                db.collection("teams").document(emailID).update(batsmenSelected,p);
                 Intent startIntent = new Intent(SelectBatsmen.this, CreateTeam.class);
                 startIntent.putExtra("batsmenSelected", batsmenSelected);
                 startActivity(startIntent);
@@ -83,6 +74,19 @@ public class SelectBatsmen extends AppCompatActivity {
             }
         });
 
+        //selectBatsman.setOnClickListener(new View.OnClickListener() {
+            //@Override
+            //public void onClick(View view) {
+                //Toast.makeText(SelectBatsmen.this, batsmenSelected, Toast.LENGTH_SHORT).show();
+                //Intent startIntent = new Intent(SelectBatsmen.this, CreateTeam.class);
+                //startIntent.putExtra("batsmenSelected", batsmenSelected);
+                //startActivity(startIntent);
+                //finish();
+            //}
+        //});
+
     }
 
 }
+
+//random comment

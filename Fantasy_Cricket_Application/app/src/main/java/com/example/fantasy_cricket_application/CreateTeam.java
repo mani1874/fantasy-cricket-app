@@ -106,18 +106,36 @@ public class CreateTeam extends AppCompatActivity {
                 startIntent.putExtra("batsmenSelected", batsmenSelected);
                 startActivity(startIntent);
                 finish();
-
             }
         });
 
         batsmen2.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-
+                batsmenSelected = "batsmen2";
+                Toast.makeText(CreateTeam.this, "this button works", Toast.LENGTH_SHORT).show();
+                Intent startIntent = new Intent(CreateTeam.this, SelectBatsmen.class);
+                startIntent.putExtra("batsmenSelected", batsmenSelected);
+                startActivity(startIntent);
+                finish();
             }
         });
 
+        batsmen3.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                batsmenSelected = "batsmen3";
+                Toast.makeText(CreateTeam.this, "this button works", Toast.LENGTH_SHORT).show();
+                Intent startIntent = new Intent(CreateTeam.this, SelectBatsmen.class);
+                startIntent.putExtra("batsmenSelected", batsmenSelected);
+                startActivity(startIntent);
+                finish();
+            }
+        });
+
+
     }
+
 
     private void setBatsmenData() {
         db.collection("teams").document(emailID).get().addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
