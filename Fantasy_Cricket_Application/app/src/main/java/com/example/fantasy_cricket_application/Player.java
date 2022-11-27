@@ -1,6 +1,6 @@
 package com.example.fantasy_cricket_application;
 
-import org.checkerframework.checker.nullness.qual.NonNull;
+import androidx.annotation.NonNull;
 
 public class Player {
 
@@ -9,6 +9,12 @@ public class Player {
     private String price;
 
     public Player(){
+    }
+
+    public Player(String name, String club, String price){
+        this.name = name;
+        this.club = club;
+        this.price = price;
     }
 
     public void setName(String name) {
@@ -38,7 +44,7 @@ public class Player {
     @NonNull
     @Override
     public String toString() {
-        return this.name + "      " + this.club + "      " + this.price;
+        return this.name + "   " + this.club + "   " + this.price + "   ";
     }
 }
 
