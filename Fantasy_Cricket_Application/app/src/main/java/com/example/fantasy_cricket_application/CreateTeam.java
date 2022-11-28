@@ -17,6 +17,10 @@ import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.QueryDocumentSnapshot;
 
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Objects;
+
 public class CreateTeam extends AppCompatActivity {
 
     private String emailID;
@@ -53,6 +57,11 @@ public class CreateTeam extends AppCompatActivity {
     private TextView txtAllRounder1;
     private TextView txtAllRounder2;
     private TextView txtAllRounder3;
+
+    private TextView txtBudget;
+    private static String budget = "";
+    //private TextView txtPrice;
+    private String price = "4.00";
 
     private Button confirmTeam;
 
@@ -92,15 +101,36 @@ public class CreateTeam extends AppCompatActivity {
         txtAllRounder2 = findViewById(R.id.txtAllrounder2);
         txtAllRounder3 = findViewById(R.id.txtAllrounder3);
 
+        txtBudget = findViewById(R.id.txtBudget);
         confirmTeam = findViewById(R.id.confirmTeam);
+
+        db.collection("teams").document(emailID).get().addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
+            @Override
+            public void onComplete(@NonNull Task<DocumentSnapshot> task) {
+                DocumentSnapshot ds = task.getResult();
+                txtBudget.setText(ds.get("teamBudget").toString());
+                IntermediatePage.budget = txtBudget.getText().toString();
+            }
+        });
+
         setBatsmenData();
         setBowlerData();
         setWKandAllRounderData();
+
+        confirmTeam.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Toast.makeText(CreateTeam.this, IntermediatePage.budget, Toast.LENGTH_SHORT).show();
+            }
+        });
+
+
 
         batsmen1.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 batsmenSelected = "batsmen1";
+                updateBudget(txtBatsmen1.getText().toString());
                 //Toast.makeText(CreateTeam.this, "this button works", Toast.LENGTH_SHORT).show();
                 Intent startIntent = new Intent(CreateTeam.this, SelectBatsmen.class);
                 startIntent.putExtra("batsmenSelected", batsmenSelected);
@@ -144,8 +174,6 @@ public class CreateTeam extends AppCompatActivity {
                 finish();
             }
         });
-
-        //end of batsmen creation
 
         bowler1.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -224,6 +252,31 @@ public class CreateTeam extends AppCompatActivity {
             }
         });
 
+    }
+
+    private void updateBudget(String playerName) {
+        if (playerName.equals("select")){
+           return;
+        }
+        //get price of player, update budget variable
+        else{
+            db.collection("players").document(playerName).get().addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
+                @Override
+                public void onComplete(@NonNull Task<DocumentSnapshot> task) {
+                    DocumentSnapshot ds = task.getResult();
+                    price = ds.getString("price");
+                    if (price != null) {
+                        int numPrice = Integer.parseInt(price);
+                        int numBudget = Integer.parseInt(IntermediatePage.budget) + numPrice;
+                        IntermediatePage.budget = Integer.toString(numBudget);
+                    }
+                }
+            });
+            //update budget in db
+            Map<String,Object> newBudget = new HashMap<>();
+            newBudget.put("teamBudget",IntermediatePage.budget);
+            db.collection("teams").document(emailID).update(newBudget);
+        }
     }
 
 

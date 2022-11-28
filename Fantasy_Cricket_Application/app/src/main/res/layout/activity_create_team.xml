@@ -325,6 +325,7 @@
         android:id="@+id/txtBudget"
         android:layout_width="59dp"
         android:layout_height="23dp"
+        android:text="0"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.893"
