@@ -1,13 +1,19 @@
 package com.example.fantasy_cricket_application;
 
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.LayoutInflater;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.ListView;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import com.google.android.gms.tasks.OnSuccessListener;
@@ -36,11 +42,12 @@ public class SelectAllRounders extends AppCompatActivity {
         //selectBatsman = findViewById(R.id.selectBatsman);
         db = FirebaseFirestore.getInstance();
         allRounderSelected = getIntent().getStringExtra("allRounderSelected");
-        adapter = new ArrayAdapter<Player>(
-                this,
-                android.R.layout.simple_list_item_1,
-                new ArrayList<Player>()
-        );
+        //adapter = new ArrayAdapter<Player>(
+        //        this,
+        //        android.R.layout.simple_list_item_1,
+        //        new ArrayList<Player>()
+        //);
+        adapter = new PlayerAdapter(this, new ArrayList<Player>());
 
         db.collection("playersAllRounders").get().addOnSuccessListener(new OnSuccessListener<QuerySnapshot>() {
             @Override
@@ -69,4 +76,33 @@ public class SelectAllRounders extends AppCompatActivity {
         });
 
     }
+
+    class PlayerAdapter extends ArrayAdapter<Player>{
+
+        ArrayList<Player> players;
+        PlayerAdapter(Context context, ArrayList<Player> players){
+            super(context, 0, players);
+            this.players = players;
+        }
+
+        @NonNull
+        @Override
+        public View getView(int position, @Nullable View convertView, @NonNull ViewGroup parent) {
+            if (convertView == null){
+                convertView = LayoutInflater.from(getContext()).inflate(R.layout.player_list_item, parent, false);
+            }
+
+            TextView playerName = convertView.findViewById(R.id.nameTV);
+            TextView playerClub = convertView.findViewById(R.id.clubTV);
+            TextView playerPrice = convertView.findViewById(R.id.priceTV);
+
+            Player p = players.get(position);
+            playerName.setText((p.getName()));
+            playerClub.setText((p.getClub()));
+            playerPrice.setText(p.getPrice());
+
+            return convertView;
+        }
+    }
+
 }
