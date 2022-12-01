@@ -7,6 +7,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
+import android.widget.EditText;
 import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.TextView;
@@ -60,7 +61,7 @@ public class CreateTeam extends AppCompatActivity {
     private TextView txtAllRounder3;
 
     private TextView txtBudget;
-    //private static String currentBudget;
+    private EditText txtName;
     private String price;
     private ImageButton refresh;
     private Button confirmTeam;
@@ -102,6 +103,7 @@ public class CreateTeam extends AppCompatActivity {
         txtAllRounder3 = findViewById(R.id.txtAllrounder3);
 
         txtBudget = findViewById(R.id.txtBudget);
+        txtName = findViewById(R.id.txtTeamName);
         confirmTeam = findViewById(R.id.confirmTeam);
         refresh = findViewById(R.id.refreshBudget);
 
@@ -154,7 +156,7 @@ public class CreateTeam extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 batsmenSelected = "batsmen2";
-                //updateBudget(txtBatsmen2.getText().toString());
+                updateBudget(txtBatsmen2.getText().toString());
                 //Toast.makeText(CreateTeam.this, "this button works", Toast.LENGTH_SHORT).show();
                 Intent startIntent = new Intent(CreateTeam.this, SelectBatsmen.class);
                 startIntent.putExtra("batsmenSelected", batsmenSelected);
@@ -167,7 +169,7 @@ public class CreateTeam extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 batsmenSelected = "batsmen3";
-                //updateBudget(txtBatsmen3.getText().toString());
+                updateBudget(txtBatsmen3.getText().toString());
                 //Toast.makeText(CreateTeam.this, "this button works", Toast.LENGTH_SHORT).show();
                 Intent startIntent = new Intent(CreateTeam.this, SelectBatsmen.class);
                 startIntent.putExtra("batsmenSelected", batsmenSelected);
@@ -180,7 +182,7 @@ public class CreateTeam extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 batsmenSelected = "batsmen4";
-                //updateBudget(txtBatsmen4.getText().toString());
+                updateBudget(txtBatsmen4.getText().toString());
                 //Toast.makeText(CreateTeam.this, "this button works", Toast.LENGTH_SHORT).show();
                 Intent startIntent = new Intent(CreateTeam.this, SelectBatsmen.class);
                 startIntent.putExtra("batsmenSelected", batsmenSelected);
