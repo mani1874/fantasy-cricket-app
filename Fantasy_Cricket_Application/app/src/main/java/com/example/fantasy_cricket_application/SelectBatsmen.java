@@ -12,16 +12,22 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
+import android.widget.Button;
 import android.widget.ListView;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.OnSuccessListener;
+import com.google.android.gms.tasks.Task;
+import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.QueryDocumentSnapshot;
 import com.google.firebase.firestore.QuerySnapshot;
 
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
 
 public class SelectBatsmen extends AppCompatActivity {
 
@@ -32,6 +38,9 @@ public class SelectBatsmen extends AppCompatActivity {
     private ArrayAdapter<Player> adapter;
     private String emailID = RegisterActivity.getEmailID();
     private String batsmenSelected;
+    private String currentBudget;
+    private String price;
+    private Button test;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -40,6 +49,7 @@ public class SelectBatsmen extends AppCompatActivity {
         batsmenLV = findViewById(R.id.batsmenLV);
         //selectBatsman = findViewById(R.id.selectBatsman);
         db = FirebaseFirestore.getInstance();
+        test = findViewById(R.id.testButton);
         batsmenSelected = getIntent().getStringExtra("batsmenSelected");
         //adapter = new ArrayAdapter<Player>(
         //        this,
@@ -68,12 +78,52 @@ public class SelectBatsmen extends AppCompatActivity {
             public void onItemClick(AdapterView<?> adapterView, View view, int i, long l) {
                 String p = batsmenLV.getItemAtPosition(i).toString();
                 p = p.replaceAll("\\s.*", "");
-                Toast.makeText(SelectBatsmen.this, "Player added", Toast.LENGTH_SHORT).show();
+                //Toast.makeText(SelectBatsmen.this, IntermediatePage.budget, Toast.LENGTH_SHORT).show();
                 db.collection("teams").document(emailID).update(batsmenSelected,p);
+                updateBudget(p);
+                //updateBudgetdb();
                 Intent startIntent = new Intent(SelectBatsmen.this, CreateTeam.class);
                 startIntent.putExtra("batsmenSelected", batsmenSelected);
                 startActivity(startIntent);
                 finish();
+            }
+        });
+
+        test.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Toast.makeText(SelectBatsmen.this, IntermediatePage.budget, Toast.LENGTH_SHORT).show();
+            }
+        });
+
+
+    }
+
+    private void updateBudgetdb() {
+        //update budget in db
+        Map<String,Object> newBudget = new HashMap<>();
+        newBudget.put("teamBudget",IntermediatePage.budget);
+        db.collection("teams").document(emailID).update(newBudget);
+    }
+
+    private void updateBudget(String selectedPlayer) {
+        db.collection("players").document(selectedPlayer).get().addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
+            @Override
+            public void onComplete(@NonNull Task<DocumentSnapshot> task) {
+                DocumentSnapshot ds = task.getResult();
+                price = ds.getString("price");
+                if (price != null) {
+                    int numPrice = Integer.parseInt(price);
+                    int numBudget = Integer.parseInt(IntermediatePage.budget) - numPrice;
+                    System.out.println(IntermediatePage.budget);
+                    IntermediatePage.budget = Integer.toString(numBudget);
+                    System.out.println(numPrice);
+                    System.out.println(IntermediatePage.budget);
+                    //updateBudgetdb();
+                    Map<String,Object> newBudget = new HashMap<>();
+                    newBudget.put("teamBudget",IntermediatePage.budget);
+                    db.collection("teams").document(emailID).update(newBudget);
+                }
             }
         });
 
