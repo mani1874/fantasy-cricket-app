@@ -38,7 +38,6 @@ public class SelectBatsmen extends AppCompatActivity {
     private ArrayAdapter<Player> adapter;
     private String emailID = RegisterActivity.getEmailID();
     private String batsmenSelected;
-    private String currentBudget;
     private String price;
     private Button test;
 
@@ -126,7 +125,6 @@ public class SelectBatsmen extends AppCompatActivity {
                 }
             }
         });
-
     }
 
     class PlayerAdapter extends ArrayAdapter<Player>{

@@ -16,12 +16,17 @@ import android.widget.ListView;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.OnSuccessListener;
+import com.google.android.gms.tasks.Task;
+import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.QueryDocumentSnapshot;
 import com.google.firebase.firestore.QuerySnapshot;
 
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
 
 public class SelectAllRounders extends AppCompatActivity {
 
@@ -32,6 +37,7 @@ public class SelectAllRounders extends AppCompatActivity {
     private ArrayAdapter<Player> adapter;
     private String emailID = RegisterActivity.getEmailID();
     private String allRounderSelected;
+    private String price;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -66,8 +72,9 @@ public class SelectAllRounders extends AppCompatActivity {
             public void onItemClick(AdapterView<?> adapterView, View view, int i, long l) {
                 String p = allRounderLV.getItemAtPosition(i).toString();
                 p = p.replaceAll("\\s.*", "");
-                Toast.makeText(SelectAllRounders.this, "Player added", Toast.LENGTH_SHORT).show();
+                //Toast.makeText(SelectAllRounders.this, "Player added", Toast.LENGTH_SHORT).show();
                 db.collection("teams").document(emailID).update(allRounderSelected,p);
+                updateBudget(p);
                 Intent startIntent = new Intent(SelectAllRounders.this, CreateTeam.class);
                 startIntent.putExtra("allRounderSelected", allRounderSelected);
                 startActivity(startIntent);
@@ -75,6 +82,28 @@ public class SelectAllRounders extends AppCompatActivity {
             }
         });
 
+    }
+
+    private void updateBudget(String selectedPlayer) {
+        db.collection("playersAllRounders").document(selectedPlayer).get().addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
+            @Override
+            public void onComplete(@NonNull Task<DocumentSnapshot> task) {
+                DocumentSnapshot ds = task.getResult();
+                price = ds.getString("price");
+                if (price != null) {
+                    int numPrice = Integer.parseInt(price);
+                    int numBudget = Integer.parseInt(IntermediatePage.budget) - numPrice;
+                    System.out.println(IntermediatePage.budget);
+                    IntermediatePage.budget = Integer.toString(numBudget);
+                    System.out.println(numPrice);
+                    System.out.println(IntermediatePage.budget);
+                    //updateBudgetdb();
+                    Map<String,Object> newBudget = new HashMap<>();
+                    newBudget.put("teamBudget",IntermediatePage.budget);
+                    db.collection("teams").document(emailID).update(newBudget);
+                }
+            }
+        });
     }
 
     class PlayerAdapter extends ArrayAdapter<Player>{

@@ -143,7 +143,7 @@ public class CreateTeam extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 batsmenSelected = "batsmen1";
-                updateBudget(txtBatsmen1.getText().toString());
+                updateBudgetBatsmen(txtBatsmen1.getText().toString());
                 //Toast.makeText(CreateTeam.this, "this button works", Toast.LENGTH_SHORT).show();
                 Intent startIntent = new Intent(CreateTeam.this, SelectBatsmen.class);
                 startIntent.putExtra("batsmenSelected", batsmenSelected);
@@ -156,7 +156,7 @@ public class CreateTeam extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 batsmenSelected = "batsmen2";
-                updateBudget(txtBatsmen2.getText().toString());
+                updateBudgetBatsmen(txtBatsmen2.getText().toString());
                 //Toast.makeText(CreateTeam.this, "this button works", Toast.LENGTH_SHORT).show();
                 Intent startIntent = new Intent(CreateTeam.this, SelectBatsmen.class);
                 startIntent.putExtra("batsmenSelected", batsmenSelected);
@@ -169,7 +169,7 @@ public class CreateTeam extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 batsmenSelected = "batsmen3";
-                updateBudget(txtBatsmen3.getText().toString());
+                updateBudgetBatsmen(txtBatsmen3.getText().toString());
                 //Toast.makeText(CreateTeam.this, "this button works", Toast.LENGTH_SHORT).show();
                 Intent startIntent = new Intent(CreateTeam.this, SelectBatsmen.class);
                 startIntent.putExtra("batsmenSelected", batsmenSelected);
@@ -182,7 +182,7 @@ public class CreateTeam extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 batsmenSelected = "batsmen4";
-                updateBudget(txtBatsmen4.getText().toString());
+                updateBudgetBatsmen(txtBatsmen4.getText().toString());
                 //Toast.makeText(CreateTeam.this, "this button works", Toast.LENGTH_SHORT).show();
                 Intent startIntent = new Intent(CreateTeam.this, SelectBatsmen.class);
                 startIntent.putExtra("batsmenSelected", batsmenSelected);
@@ -195,6 +195,7 @@ public class CreateTeam extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 bowlerSelected = "bowler1";
+                updateBudgetBowlers(txtBowler1.getText().toString());
                 Intent startIntent = new Intent(CreateTeam.this, SelectBowlers.class);
                 startIntent.putExtra("bowlerSelected", bowlerSelected);
                 startActivity(startIntent);
@@ -206,6 +207,7 @@ public class CreateTeam extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 bowlerSelected = "bowler2";
+                updateBudgetBowlers(txtBowler2.getText().toString());
                 Intent startIntent = new Intent(CreateTeam.this, SelectBowlers.class);
                 startIntent.putExtra("bowlerSelected", bowlerSelected);
                 startActivity(startIntent);
@@ -217,6 +219,7 @@ public class CreateTeam extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 bowlerSelected = "bowler3";
+                updateBudgetBowlers(txtBowler3.getText().toString());
                 Intent startIntent = new Intent(CreateTeam.this, SelectBowlers.class);
                 startIntent.putExtra("bowlerSelected", bowlerSelected);
                 startActivity(startIntent);
@@ -228,6 +231,7 @@ public class CreateTeam extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 allRounderSelected = "allRounder1";
+                updateBudgetAllRounders(txtAllRounder1.getText().toString());
                 Intent startIntent = new Intent(CreateTeam.this, SelectAllRounders.class);
                 startIntent.putExtra("allRounderSelected", allRounderSelected);
                 startActivity(startIntent);
@@ -239,6 +243,7 @@ public class CreateTeam extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 allRounderSelected = "allRounder2";
+                updateBudgetAllRounders(txtAllRounder2.getText().toString());
                 Intent startIntent = new Intent(CreateTeam.this, SelectAllRounders.class);
                 startIntent.putExtra("allRounderSelected", allRounderSelected);
                 startActivity(startIntent);
@@ -250,6 +255,7 @@ public class CreateTeam extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 allRounderSelected = "allRounder3";
+                updateBudgetAllRounders(txtAllRounder3.getText().toString());
                 Intent startIntent = new Intent(CreateTeam.this, SelectAllRounders.class);
                 startIntent.putExtra("allRounderSelected", allRounderSelected);
                 startActivity(startIntent);
@@ -261,13 +267,13 @@ public class CreateTeam extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 wicketKeeperSelected = "wicketKeeper";
+                updateBudgetWicketKeepers(txtWicketKeeper.getText().toString());
                 Intent startIntent = new Intent(CreateTeam.this, SelectWK.class);
                 startIntent.putExtra("wicketKeeperSelected", wicketKeeperSelected);
                 startActivity(startIntent);
                 finish();
             }
         });
-
     }
 
     private void updateBudgetdb(){
@@ -277,13 +283,91 @@ public class CreateTeam extends AppCompatActivity {
         db.collection("teams").document(emailID).update(newBudget);
     }
 
-    private void updateBudget(String playerName) {
+    private void updateBudgetBatsmen(String playerName) {
         if (playerName.equals("select")){
            return;
         }
         //get price of player, update budget variable
         else{
             db.collection("players").document(playerName).get().addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
+                @Override
+                public void onComplete(@NonNull Task<DocumentSnapshot> task) {
+                    DocumentSnapshot ds = task.getResult();
+                    price = ds.getString("price");
+                    if (price != null) {
+                        int numPrice = Integer.parseInt(price);
+                        int numBudget = Integer.parseInt(IntermediatePage.budget) + numPrice;
+                        System.out.println(IntermediatePage.budget);
+                        IntermediatePage.budget = Integer.toString(numBudget);
+                        System.out.println(numPrice);
+                        System.out.println(IntermediatePage.budget);
+
+                        updateBudgetdb();
+                    }
+                }
+            });
+        }
+    }
+
+    private void updateBudgetBowlers(String playerName) {
+        if (playerName.equals("select")){
+            return;
+        }
+        //get price of player, update budget variable
+        else{
+            db.collection("playersBowlers").document(playerName).get().addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
+                @Override
+                public void onComplete(@NonNull Task<DocumentSnapshot> task) {
+                    DocumentSnapshot ds = task.getResult();
+                    price = ds.getString("price");
+                    if (price != null) {
+                        int numPrice = Integer.parseInt(price);
+                        int numBudget = Integer.parseInt(IntermediatePage.budget) + numPrice;
+                        System.out.println(IntermediatePage.budget);
+                        IntermediatePage.budget = Integer.toString(numBudget);
+                        System.out.println(numPrice);
+                        System.out.println(IntermediatePage.budget);
+
+                        updateBudgetdb();
+                    }
+                }
+            });
+        }
+    }
+
+    private void updateBudgetAllRounders(String playerName) {
+        if (playerName.equals("select")){
+            return;
+        }
+        //get price of player, update budget variable
+        else{
+            db.collection("playersAllRounders").document(playerName).get().addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
+                @Override
+                public void onComplete(@NonNull Task<DocumentSnapshot> task) {
+                    DocumentSnapshot ds = task.getResult();
+                    price = ds.getString("price");
+                    if (price != null) {
+                        int numPrice = Integer.parseInt(price);
+                        int numBudget = Integer.parseInt(IntermediatePage.budget) + numPrice;
+                        System.out.println(IntermediatePage.budget);
+                        IntermediatePage.budget = Integer.toString(numBudget);
+                        System.out.println(numPrice);
+                        System.out.println(IntermediatePage.budget);
+
+                        updateBudgetdb();
+                    }
+                }
+            });
+        }
+    }
+
+    private void updateBudgetWicketKeepers(String playerName) {
+        if (playerName.equals("select")){
+            return;
+        }
+        //get price of player, update budget variable
+        else{
+            db.collection("playersWKs").document(playerName).get().addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
                 @Override
                 public void onComplete(@NonNull Task<DocumentSnapshot> task) {
                     DocumentSnapshot ds = task.getResult();
