@@ -18,10 +18,14 @@ import com.google.android.gms.tasks.Task;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 
+import org.checkerframework.checker.units.qual.A;
+
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Map;
+import java.util.Set;
 
 public class CreateTeam extends AppCompatActivity {
 
@@ -102,7 +106,7 @@ public class CreateTeam extends AppCompatActivity {
         txtAllRounder1 = findViewById(R.id.txtAllrounder1);
         txtAllRounder2 = findViewById(R.id.txtAllrounder2);
         txtAllRounder3 = findViewById(R.id.txtAllrounder3);
-        chosenPlayers = new ArrayList<TextView>(Arrays.asList(txtBatsmen1, txtBatsmen2, txtBatsmen3, txtBatsmen4, txtBowler1, txtBowler2, txtBowler3, txtAllRounder1, txtAllRounder2, txtAllRounder3, txtWicketKeeper));
+        //chosenPlayers = new ArrayList<String>(Arrays.asList(txtBatsmen1.getText().toString(), txtBatsmen2.getText().toString(), txtBatsmen3.getText().toString(), txtBatsmen4.getText().toString(), txtBowler1.getText().toString(), txtBowler2.getText().toString(), txtBowler3.getText().toString(), txtAllRounder1.getText().toString(), txtAllRounder2.getText().toString(), txtAllRounder3.getText().toString(), txtWicketKeeper.getText().toString()));
 
         txtBudget = findViewById(R.id.txtBudget);
         txtName = findViewById(R.id.editTxtTeamName);
@@ -123,6 +127,8 @@ public class CreateTeam extends AppCompatActivity {
         setBatsmenData();
         setBowlerData();
         setWKandAllRounderData();
+        chosenPlayers = new ArrayList<TextView>(Arrays.asList(txtBatsmen1, txtBatsmen2, txtBatsmen3, txtBatsmen4, txtBowler1, txtBowler2, txtBowler3, txtAllRounder1, txtAllRounder2, txtAllRounder3, txtWicketKeeper));
+
 
         refresh.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -134,13 +140,14 @@ public class CreateTeam extends AppCompatActivity {
         confirmTeam.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+
                 //need to check the whole team has been selected
                 if (containsEmptyPlayer(chosenPlayers)){
                     Toast.makeText(CreateTeam.this, "Not all players have been selected!", Toast.LENGTH_SHORT).show();
                     return;
                 }
                 //need to check the budget has been maintained >=0
-                if (Integer.parseInt(IntermediatePage.budget) < 0){
+                if (Integer.parseInt(IntermediatePage.budget) < 0) {
                     Toast.makeText(CreateTeam.this, "Insufficient funds to complete selection!", Toast.LENGTH_SHORT).show();
                     return;
                 }
@@ -150,9 +157,14 @@ public class CreateTeam extends AppCompatActivity {
                     return;
                 }
                 //need to check there are no duplicate players chosen
-
-                System.out.println(containsEmptyPlayer(chosenPlayers));
+                if (containsDuplicates(chosenPlayers)){
+                    Toast.makeText(CreateTeam.this, "You have selected the same player more than once!", Toast.LENGTH_SHORT).show();
+                    return;
+                }
+                //If all this passes, change the intent to home page, team name need adding?
+                //System.out.println(containsEmptyPlayer(chosenPlayers));
             }
+
         });
 
 
@@ -457,13 +469,34 @@ public class CreateTeam extends AppCompatActivity {
         });
     }
 
-    public Boolean containsEmptyPlayer( ArrayList<TextView> players){
+    public Boolean containsEmptyPlayer(ArrayList<TextView> players){
         for (int i = 0; i < players.size(); i++){
             if (players.get(i).getText().toString().equals("select")){
                 return true;
             }
         }
         return false;
+    }
+
+    public Boolean containsDuplicates(ArrayList<TextView> players){
+        //create new string array
+        //declare hashset using array
+        //compare size of hashset and array to determine if there are any duplicates
+        ArrayList<String> strPlayers = new ArrayList<String>();
+        strPlayers = createStringArray(players);
+        Set<String> setPlayers = new HashSet<String>(strPlayers);
+        if (setPlayers.size() < strPlayers.size()){
+            return true;
+        }
+        return false;
+    }
+
+    public ArrayList<String> createStringArray(ArrayList<TextView> players){
+        ArrayList<String> strArray = new ArrayList<String>();
+        for (int i=0; i< players.size(); i++){
+            strArray.add(players.get(i).getText().toString());
+        }
+        return strArray;
     }
 
 }
