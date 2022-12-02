@@ -6,21 +6,6 @@
     android:layout_height="match_parent"
     tools:context=".CreateTeam">
 
-    <TextView
-        android:id="@+id/textView14"
-        android:layout_width="180dp"
-        android:layout_height="30dp"
-        android:text="CREATE TEAM"
-        android:textAlignment="textStart"
-        android:textSize="24sp"
-        android:textStyle="bold"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.532"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.005" />
-
     <ImageView
         android:id="@+id/batsmen1"
         android:layout_width="78dp"
@@ -284,69 +269,74 @@
         app:layout_constraintHorizontal_bias="0.498"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.922" />
+        app:layout_constraintVertical_bias="0.976" />
 
     <TextView
         android:id="@+id/textView16"
-        android:layout_width="76dp"
-        android:layout_height="24dp"
+        android:layout_width="122dp"
+        android:layout_height="39dp"
         android:text="TEAM NAME"
-        android:textSize="12sp"
+        android:textAlignment="textStart"
+        android:textSize="20sp"
+        android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.02"
+        app:layout_constraintHorizontal_bias="0.043"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.057" />
+        app:layout_constraintVertical_bias="0.861" />
 
     <TextView
         android:id="@+id/textView18"
-        android:layout_width="149dp"
-        android:layout_height="24dp"
+        android:layout_width="200dp"
+        android:layout_height="38dp"
         android:text="BUDGET REMAINING"
+        android:textSize="20sp"
+        android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.026"
+        app:layout_constraintHorizontal_bias="0.019"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.123" />
+        app:layout_constraintVertical_bias="0.066" />
 
     <TextView
         android:id="@+id/txtBudget"
-        android:layout_width="51dp"
-        android:layout_height="22dp"
+        android:layout_width="55dp"
+        android:layout_height="39dp"
         android:text="0"
+        android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.461"
+        app:layout_constraintHorizontal_bias="0.617"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.122" />
+        app:layout_constraintVertical_bias="0.065" />
 
     <ImageButton
         android:id="@+id/refreshBudget"
-        android:layout_width="38dp"
-        android:layout_height="36dp"
+        android:layout_width="48dp"
+        android:layout_height="41dp"
         android:backgroundTint="#5605E8"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.619"
+        app:layout_constraintHorizontal_bias="0.776"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.107"
+        app:layout_constraintVertical_bias="0.062"
         app:srcCompat="@android:drawable/ic_popup_sync" />
 
     <EditText
-        android:id="@+id/txtTeamName"
-        android:layout_width="216dp"
-        android:layout_height="26dp"
+        android:id="@+id/editTxtTeamName"
+        android:layout_width="248dp"
+        android:layout_height="39dp"
         android:ems="10"
         android:inputType="textPersonName"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.523"
+        app:layout_constraintHorizontal_bias="0.901"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.056" />
+        app:layout_constraintVertical_bias="0.862" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

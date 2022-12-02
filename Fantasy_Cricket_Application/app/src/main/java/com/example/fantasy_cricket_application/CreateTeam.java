@@ -17,11 +17,11 @@ import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
-import com.google.firebase.firestore.QueryDocumentSnapshot;
 
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.Objects;
 
 public class CreateTeam extends AppCompatActivity {
 
@@ -59,6 +59,7 @@ public class CreateTeam extends AppCompatActivity {
     private TextView txtAllRounder1;
     private TextView txtAllRounder2;
     private TextView txtAllRounder3;
+    private ArrayList<TextView> chosenPlayers; //= new ArrayList<TextView>(Arrays.asList(txtBatsmen1, txtBatsmen2, txtBatsmen3, txtBatsmen4, txtBowler1, txtBowler2, txtBowler3, txtAllRounder1, txtAllRounder2, txtAllRounder3, txtWicketKeeper));
 
     private TextView txtBudget;
     private EditText txtName;
@@ -101,9 +102,10 @@ public class CreateTeam extends AppCompatActivity {
         txtAllRounder1 = findViewById(R.id.txtAllrounder1);
         txtAllRounder2 = findViewById(R.id.txtAllrounder2);
         txtAllRounder3 = findViewById(R.id.txtAllrounder3);
+        chosenPlayers = new ArrayList<TextView>(Arrays.asList(txtBatsmen1, txtBatsmen2, txtBatsmen3, txtBatsmen4, txtBowler1, txtBowler2, txtBowler3, txtAllRounder1, txtAllRounder2, txtAllRounder3, txtWicketKeeper));
 
         txtBudget = findViewById(R.id.txtBudget);
-        txtName = findViewById(R.id.txtTeamName);
+        txtName = findViewById(R.id.editTxtTeamName);
         confirmTeam = findViewById(R.id.confirmTeam);
         refresh = findViewById(R.id.refreshBudget);
 
@@ -132,8 +134,24 @@ public class CreateTeam extends AppCompatActivity {
         confirmTeam.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Toast.makeText(CreateTeam.this, IntermediatePage.budget, Toast.LENGTH_SHORT).show();
-                txtBudget.setText(IntermediatePage.budget);
+                //need to check the whole team has been selected
+                if (containsEmptyPlayer(chosenPlayers)){
+                    Toast.makeText(CreateTeam.this, "Not all players have been selected!", Toast.LENGTH_SHORT).show();
+                    return;
+                }
+                //need to check the budget has been maintained >=0
+                if (Integer.parseInt(IntermediatePage.budget) < 0){
+                    Toast.makeText(CreateTeam.this, "Insufficient funds to complete selection!", Toast.LENGTH_SHORT).show();
+                    return;
+                }
+                //need to check the team name has been entered
+                if (txtName.getText().toString().isEmpty()){
+                    Toast.makeText(CreateTeam.this, "Please enter a team name", Toast.LENGTH_SHORT).show();
+                    return;
+                }
+                //need to check there are no duplicate players chosen
+
+                System.out.println(containsEmptyPlayer(chosenPlayers));
             }
         });
 
@@ -437,6 +455,15 @@ public class CreateTeam extends AppCompatActivity {
                 txtAllRounder3.setText(ds.getString("allRounder3"));
             }
         });
+    }
+
+    public Boolean containsEmptyPlayer( ArrayList<TextView> players){
+        for (int i = 0; i < players.size(); i++){
+            if (players.get(i).getText().toString().equals("select")){
+                return true;
+            }
+        }
+        return false;
     }
 
 }
