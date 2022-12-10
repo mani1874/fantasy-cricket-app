@@ -17,6 +17,7 @@ public class HomeActivity extends AppCompatActivity {
     private Button createLeagueBtn;
     private Button joinLeague;
     private Button scoutPicks;
+    private Button pickTeam;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -27,11 +28,13 @@ public class HomeActivity extends AppCompatActivity {
         logout = findViewById(R.id.logoutButton);
         joinLeague = findViewById(R.id.joinLeague);
         scoutPicks = findViewById(R.id.scoutPicks);
+        pickTeam = findViewById(R.id.pickTeamBtn);
 
         createLeagueBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 startActivity(new Intent(HomeActivity.this, CreateLeague.class));
+                //finish() ?
             }
         });
 
@@ -41,6 +44,7 @@ public class HomeActivity extends AppCompatActivity {
                 FirebaseAuth.getInstance().signOut();
                 Toast.makeText(HomeActivity.this, "Logged out", Toast.LENGTH_SHORT).show();
                 startActivity(new Intent(HomeActivity.this, MainActivity.class));
+                //finish() ?
             }
         });
 
@@ -48,12 +52,21 @@ public class HomeActivity extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 startActivity(new Intent(HomeActivity.this, JoinLeague.class));
+                //finish() ?
             }
         });
 
         scoutPicks.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+            }
+        });
+
+        pickTeam.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                startActivity(new Intent(HomeActivity.this, SelectTeam.class));
+                finish();
             }
         });
 

@@ -91,7 +91,7 @@
         app:layout_constraintVertical_bias="0.185" />
 
     <Button
-        android:id="@+id/button"
+        android:id="@+id/pickTeamBtn"
         android:layout_width="146dp"
         android:layout_height="68dp"
         android:text="PICK TEAM"

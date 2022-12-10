@@ -1,11 +1,19 @@
 package com.example.fantasy_cricket_application;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
 import android.os.Bundle;
+import android.view.View;
 import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.TextView;
+import android.widget.Toast;
+
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
+import com.google.firebase.firestore.DocumentSnapshot;
+import com.google.firebase.firestore.FirebaseFirestore;
 
 public class SelectTeam extends AppCompatActivity {
 
@@ -42,12 +50,199 @@ public class SelectTeam extends AppCompatActivity {
     private TextView txtAR3;
     private TextView txtCapName;
 
+    private String emailID;
+    FirebaseFirestore db;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_select_team);
 
         //need to initialise the variables above
+        tripleCaptain = findViewById(R.id.tripleCaptainBtn);
+        doublePoints = findViewById(R.id.doubleGWPointsBtn);
+        confirmButton = findViewById(R.id.confirmSelection);
 
+        selBatsmen1 = findViewById(R.id.selectBat1);
+        selBatsmen2 = findViewById(R.id.selectBat2);
+        selBatsmen3 = findViewById(R.id.selectBat3);
+        selBatsmen4 = findViewById(R.id.selectBat4);
+
+        selBowler1 = findViewById(R.id.selectBowl1);
+        selBowler2 = findViewById(R.id.selectBowl2);
+        selBowler3 = findViewById(R.id.selectBowl3);
+
+        selWK = findViewById(R.id.selectWK);
+        selAR1 = findViewById(R.id.selectAR1);
+        selAR2 = findViewById(R.id.selectAR2);
+        selAR3 = findViewById(R.id.selectAR3);
+
+        txtBat1 = findViewById(R.id.txtSelBatsmen1);
+        txtBat2 = findViewById(R.id.txtSelBatsmen2);
+        txtBat3 = findViewById(R.id.txtSelBatsmen3);
+        txtBat4 = findViewById(R.id.txtSelBatsmen4);
+
+        txtBowl1 = findViewById(R.id.txtSelBowl1);
+        txtBowl2 = findViewById(R.id.txtSelBowl2);
+        txtBowl3 = findViewById(R.id.txtSelBowl3);
+
+        txtWK = findViewById(R.id.txtSelWK);
+        txtAR1 = findViewById(R.id.txtSelAR1);
+        txtAR2 = findViewById(R.id.txtSelAR2);
+        txtAR3 = findViewById(R.id.txtSelAR3);
+
+        txtCapName = findViewById(R.id.txtCaptainName);
+        emailID = LoginActivity.getEmail();
+        db = FirebaseFirestore.getInstance();
+
+        //need to grab the data of the team from the database
+        setCaptainData();
+        setBatsmenData();
+        setBowlerData();
+        setWKandARData();
+
+        confirmButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                if (txtCapName.getText().equals("")){
+                    Toast.makeText(SelectTeam.this, "Please select a player to be captain!", Toast.LENGTH_SHORT).show();
+                }
+                else{
+                    db.collection("teams").document(emailID).update("captainName",txtCapName.getText().toString());
+                }
+            }
+        });
+
+        selBatsmen1.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                txtCapName.setText(txtBat1.getText().toString());
+            }
+        });
+
+        selBatsmen2.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                txtCapName.setText(txtBat2.getText().toString());
+            }
+        });
+
+        selBatsmen3.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                txtCapName.setText(txtBat3.getText().toString());
+            }
+        });
+
+        selBatsmen4.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                txtCapName.setText(txtBat4.getText().toString());
+            }
+        });
+
+        selBowler1.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                txtCapName.setText(txtBowl1.getText().toString());
+            }
+        });
+
+        selBowler2.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                txtCapName.setText(txtBowl2.getText().toString());
+            }
+        });
+
+        selBowler3.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                txtCapName.setText(txtBowl3.getText().toString());
+            }
+        });
+
+        selWK.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                txtCapName.setText(txtWK.getText().toString());
+            }
+        });
+
+        selAR1.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                txtCapName.setText(txtAR1.getText().toString());
+            }
+        });
+
+        selAR2.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                txtCapName.setText(txtAR2.getText().toString());
+            }
+        });
+
+        selAR3.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                txtCapName.setText(txtAR3.getText().toString());
+            }
+        });
+
+    }
+
+    private void setCaptainData() {
+        db.collection("teams").document(emailID).get().addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
+            @Override
+            public void onComplete(@NonNull Task<DocumentSnapshot> task) {
+                DocumentSnapshot ds = task.getResult();
+                if ((ds.getString("captainName").equals("select"))){
+                    txtCapName.setText("");
+                }
+                else{
+                    txtCapName.setText(ds.getString("captainName"));
+                }
+
+            }
+        });
+    }
+
+    private void setWKandARData() {
+        db.collection("teams").document(emailID).get().addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
+            @Override
+            public void onComplete(@NonNull Task<DocumentSnapshot> task) {
+                DocumentSnapshot ds = task.getResult();
+                txtWK.setText(ds.getString("wicketKeeper"));
+                txtAR1.setText(ds.getString("allRounder1"));
+                txtAR2.setText(ds.getString("allRounder2"));
+                txtAR3.setText(ds.getString("allRounder3"));
+            }
+        });
+    }
+
+    private void setBowlerData() {
+        db.collection("teams").document(emailID).get().addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
+            @Override
+            public void onComplete(@NonNull Task<DocumentSnapshot> task) {
+                DocumentSnapshot ds = task.getResult();
+                txtBowl1.setText(ds.getString("bowler1"));
+                txtBowl2.setText(ds.getString("bowler2"));
+                txtBowl3.setText(ds.getString("bowler3"));
+            }
+        });
+    }
+
+    private void setBatsmenData() {
+        db.collection("teams").document(emailID).get().addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
+            @Override
+            public void onComplete(@NonNull Task<DocumentSnapshot> task) {
+                DocumentSnapshot ds = task.getResult();
+                txtBat1.setText(ds.getString("batsmen1"));
+                txtBat2.setText(ds.getString("batsmen2"));
+                txtBat3.setText(ds.getString("batsmen3"));
+                txtBat4.setText(ds.getString("batsmen4"));
+            }
+        });
     }
 }

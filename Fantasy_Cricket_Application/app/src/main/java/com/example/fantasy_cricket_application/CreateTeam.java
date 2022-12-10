@@ -163,6 +163,9 @@ public class CreateTeam extends AppCompatActivity {
                 }
                 //If all this passes, change the intent to home page, team name need adding?
                 //System.out.println(containsEmptyPlayer(chosenPlayers));
+                Intent startIntent = new Intent(CreateTeam.this, LoginActivity.class);
+                startActivity(startIntent);
+                finish();
             }
 
         });
