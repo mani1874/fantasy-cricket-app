@@ -15,6 +15,9 @@ import com.google.android.gms.tasks.Task;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 
+import java.util.HashMap;
+import java.util.Map;
+
 public class SelectTeam extends AppCompatActivity {
 
     private Button tripleCaptain;
@@ -113,6 +116,37 @@ public class SelectTeam extends AppCompatActivity {
             }
         });
 
+        tripleCaptain.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                db.collection("teams").document(emailID).get().addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
+                    @Override
+                    public void onComplete(@NonNull Task<DocumentSnapshot> task) {
+                        int x;
+                        DocumentSnapshot ds = task.getResult();
+                        if ((ds.getString("tripleCaptainPlayed").equals("2"))){
+                            Toast.makeText(SelectTeam.this, "Sorry you have already played 2 triple captain chips", Toast.LENGTH_SHORT).show();
+                        }
+                        else{
+                            if (doublePoints.isEnabled()){
+                                if (ds.getString("tripleCaptainPlayed") != null) {
+                                    x = Integer.parseInt(ds.getString("tripleCaptainPlayed")) + 1;
+                                    Map<String,Object> tc = new HashMap<>();
+                                    tc.put("tripleCaptain", "true");
+                                    tc.put("tripleCaptainPlayed", Integer.toString(x));
+                                    db.collection("teams").document(emailID).update(tc);
+                                    tripleCaptain.setEnabled(false);
+                                }
+                            }
+                            else{
+                                Toast.makeText(SelectTeam.this, "Double GW Points chip already in play!", Toast.LENGTH_SHORT).show();
+                            }
+                        }
+                    }
+                });
+            }
+        });
+
         selBatsmen1.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -203,7 +237,6 @@ public class SelectTeam extends AppCompatActivity {
                 else{
                     txtCapName.setText(ds.getString("captainName"));
                 }
-
             }
         });
     }
