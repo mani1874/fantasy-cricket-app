@@ -3,6 +3,7 @@ package com.example.fantasy_cricket_application;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -23,6 +24,7 @@ public class SelectTeam extends AppCompatActivity {
     private Button tripleCaptain;
     private Button doublePoints;
     private Button confirmButton;
+    private Button resetButton;
 
     private ImageView selBatsmen1;
     private ImageView selBatsmen2;
@@ -65,6 +67,7 @@ public class SelectTeam extends AppCompatActivity {
         tripleCaptain = findViewById(R.id.tripleCaptainBtn);
         doublePoints = findViewById(R.id.doubleGWPointsBtn);
         confirmButton = findViewById(R.id.confirmSelection);
+        resetButton = findViewById(R.id.resetBtn);
 
         selBatsmen1 = findViewById(R.id.selectBat1);
         selBatsmen2 = findViewById(R.id.selectBat2);
@@ -113,7 +116,18 @@ public class SelectTeam extends AppCompatActivity {
                 }
                 else{
                     db.collection("teams").document(emailID).update("captainName",txtCapName.getText().toString());
+                    startActivity(new Intent(SelectTeam.this, HomeActivity.class));
+                    finish();
                 }
+            }
+        });
+
+        resetButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                resetTripleCaptainData();
+                //reset doublepoints
+                setCaptainData();
             }
         });
 
@@ -232,6 +246,24 @@ public class SelectTeam extends AppCompatActivity {
             }
         });
 
+    }
+
+    private void resetTripleCaptainData(){
+        if (!(tripleCaptain.isEnabled())){
+            db.collection("teams").document(emailID).get().addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
+                @Override
+                public void onComplete(@NonNull Task<DocumentSnapshot> task) {
+                    int x;
+                    DocumentSnapshot ds = task.getResult();
+                    x = Integer.parseInt(ds.getString("tripleCaptainPlayed")) - 1;
+                    Map<String,Object> tc = new HashMap<>();
+                    tc.put("tripleCaptain", "false");
+                    tc.put("tripleCaptainPlayed", Integer.toString(x));
+                    db.collection("teams").document(emailID).update(tc);
+                    tripleCaptain.setEnabled(true);
+                }
+            });
+        }
     }
 
     private void setTripleCaptainData(){
