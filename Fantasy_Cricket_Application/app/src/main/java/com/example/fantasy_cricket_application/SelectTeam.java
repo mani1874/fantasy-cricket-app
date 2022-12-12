@@ -99,6 +99,7 @@ public class SelectTeam extends AppCompatActivity {
         db = FirebaseFirestore.getInstance();
 
         //need to grab the data of the team from the database
+        setTripleCaptainData();
         setCaptainData();
         setBatsmenData();
         setBowlerData();
@@ -113,6 +114,13 @@ public class SelectTeam extends AppCompatActivity {
                 else{
                     db.collection("teams").document(emailID).update("captainName",txtCapName.getText().toString());
                 }
+            }
+        });
+
+        doublePoints.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                doublePoints.setEnabled(false);
             }
         });
 
@@ -224,6 +232,23 @@ public class SelectTeam extends AppCompatActivity {
             }
         });
 
+    }
+
+    private void setTripleCaptainData(){
+        db.collection("teams").document(emailID).get().addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
+            @Override
+            public void onComplete(@NonNull Task<DocumentSnapshot> task) {
+                DocumentSnapshot ds = task.getResult();
+                if ((ds.getString("tripleCaptain") != null)){
+                    if ((ds.getString("tripleCaptain").equals("true"))){
+                        tripleCaptain.setEnabled(false);
+                    }
+                    else{
+                        tripleCaptain.setEnabled(true);
+                    }
+                }
+            }
+        });
     }
 
     private void setCaptainData() {
