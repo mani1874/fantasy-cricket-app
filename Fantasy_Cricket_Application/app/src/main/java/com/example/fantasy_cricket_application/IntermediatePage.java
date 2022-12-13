@@ -6,6 +6,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
+import android.widget.EditText;
 import android.widget.Toast;
 
 import com.google.firebase.auth.FirebaseAuth;
@@ -17,6 +18,7 @@ import java.util.Map;
 public class IntermediatePage extends AppCompatActivity {
 
     private Button createTeam;
+    private EditText teamName;
     String emailID;
     public static String budget = "100";
     public static String testPrice;
@@ -29,6 +31,7 @@ public class IntermediatePage extends AppCompatActivity {
         setContentView(R.layout.activity_intermediate_page);
 
         createTeam = findViewById(R.id.createTeam);
+        teamName = findViewById(R.id.teamNameEditText);
         emailID = getIntent().getStringExtra("emailID");
         db = FirebaseFirestore.getInstance();
         team.put("allRounder1", "select");
@@ -42,7 +45,6 @@ public class IntermediatePage extends AppCompatActivity {
         team.put("bowler2", "select");
         team.put("bowler3", "select");
         team.put("teamBudget","100");
-        team.put("teamName", "enter");
         team.put("captainName", "select");
         team.put("tripleCaptain", "false");
         team.put("tripleCaptainPlayed","0");
@@ -53,7 +55,12 @@ public class IntermediatePage extends AppCompatActivity {
         createTeam.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+                if (teamName.getText().toString().isEmpty()){
+                    Toast.makeText(IntermediatePage.this, "Please enter a team name", Toast.LENGTH_SHORT).show();
+                    return;
+                }
                 //Toast.makeText(IntermediatePage.this, "team added", Toast.LENGTH_SHORT).show();
+                team.put("teamName",teamName.getText().toString());
                 db.collection("teams").document(emailID).set(team);
                 Intent startIntent = new Intent(IntermediatePage.this, CreateTeam.class);
                 //startIntent.putExtra("emailID", emailID);

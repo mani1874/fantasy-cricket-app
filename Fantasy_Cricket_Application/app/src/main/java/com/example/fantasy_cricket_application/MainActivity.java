@@ -16,7 +16,7 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
-
+        this.setTitle("Birmingham Premier Fantasy League");
         register = findViewById(R.id.register);
         login = findViewById(R.id.login);
 

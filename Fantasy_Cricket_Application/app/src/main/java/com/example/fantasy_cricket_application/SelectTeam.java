@@ -62,7 +62,7 @@ public class SelectTeam extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_select_team);
-
+        this.setTitle("                         Select Team");
         //need to initialise the variables above
         tripleCaptain = findViewById(R.id.tripleCaptainBtn);
         doublePoints = findViewById(R.id.doubleGWPointsBtn);

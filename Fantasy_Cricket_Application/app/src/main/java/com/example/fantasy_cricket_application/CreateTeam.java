@@ -66,7 +66,7 @@ public class CreateTeam extends AppCompatActivity {
     private ArrayList<TextView> chosenPlayers; //= new ArrayList<TextView>(Arrays.asList(txtBatsmen1, txtBatsmen2, txtBatsmen3, txtBatsmen4, txtBowler1, txtBowler2, txtBowler3, txtAllRounder1, txtAllRounder2, txtAllRounder3, txtWicketKeeper));
 
     private TextView txtBudget;
-    private EditText txtName;
+    //private EditText txtName;
     private String price;
     private ImageButton refresh;
     private Button confirmTeam;
@@ -109,7 +109,7 @@ public class CreateTeam extends AppCompatActivity {
         //chosenPlayers = new ArrayList<String>(Arrays.asList(txtBatsmen1.getText().toString(), txtBatsmen2.getText().toString(), txtBatsmen3.getText().toString(), txtBatsmen4.getText().toString(), txtBowler1.getText().toString(), txtBowler2.getText().toString(), txtBowler3.getText().toString(), txtAllRounder1.getText().toString(), txtAllRounder2.getText().toString(), txtAllRounder3.getText().toString(), txtWicketKeeper.getText().toString()));
 
         txtBudget = findViewById(R.id.txtBudget);
-        txtName = findViewById(R.id.editTxtTeamName);
+        //txtName = findViewById(R.id.editTxtTeamName);
         confirmTeam = findViewById(R.id.confirmTeam);
         refresh = findViewById(R.id.refreshBudget);
 
@@ -152,10 +152,10 @@ public class CreateTeam extends AppCompatActivity {
                     return;
                 }
                 //need to check the team name has been entered
-                if (txtName.getText().toString().isEmpty()){
-                    Toast.makeText(CreateTeam.this, "Please enter a team name", Toast.LENGTH_SHORT).show();
-                    return;
-                }
+                //if (txtName.getText().toString().isEmpty()){
+                //    Toast.makeText(CreateTeam.this, "Please enter a team name", Toast.LENGTH_SHORT).show();
+                //    return;
+                //}
                 //need to check there are no duplicate players chosen
                 if (containsDuplicates(chosenPlayers)){
                     Toast.makeText(CreateTeam.this, "You have selected the same player more than once!", Toast.LENGTH_SHORT).show();
