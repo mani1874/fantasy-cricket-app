@@ -102,6 +102,7 @@ public class SelectTeam extends AppCompatActivity {
         db = FirebaseFirestore.getInstance();
 
         //need to grab the data of the team from the database
+        setDoublePointsData();
         setTripleCaptainData();
         setCaptainData();
         setBatsmenData();
@@ -126,7 +127,7 @@ public class SelectTeam extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 resetTripleCaptainData();
-                //reset doublepoints
+                resetDoublePointsData();
                 setCaptainData();
             }
         });
@@ -134,7 +135,31 @@ public class SelectTeam extends AppCompatActivity {
         doublePoints.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                doublePoints.setEnabled(false);
+                db.collection("teams").document(emailID).get().addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
+                    @Override
+                    public void onComplete(@NonNull Task<DocumentSnapshot> task) {
+                        int x;
+                        DocumentSnapshot ds = task.getResult();
+                        if ((ds.getString("doublePointsPlayed").equals("2"))){
+                            Toast.makeText(SelectTeam.this, "Sorry you have already played 2 double game week points chips", Toast.LENGTH_SHORT).show();
+                        }
+                        else{
+                            if (tripleCaptain.isEnabled()){
+                                if (ds.getString("doublePointsPlayed") != null) {
+                                    x = Integer.parseInt(ds.getString("doublePointsPlayed")) + 1;
+                                    Map<String,Object> dp = new HashMap<>();
+                                    dp.put("doublePoints", "true");
+                                    dp.put("doublePointsPlayed", Integer.toString(x));
+                                    db.collection("teams").document(emailID).update(dp);
+                                    doublePoints.setEnabled(false);
+                                }
+                            }
+                            else{
+                                Toast.makeText(SelectTeam.this, "Triple captain chip already in play!", Toast.LENGTH_SHORT).show();
+                            }
+                        }
+                    }
+                });
             }
         });
 
@@ -264,6 +289,41 @@ public class SelectTeam extends AppCompatActivity {
                 }
             });
         }
+    }
+
+    private void resetDoublePointsData(){
+        if (!(doublePoints.isEnabled())){
+            db.collection("teams").document(emailID).get().addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
+                @Override
+                public void onComplete(@NonNull Task<DocumentSnapshot> task) {
+                    int x;
+                    DocumentSnapshot ds = task.getResult();
+                    x = Integer.parseInt(ds.getString("doublePointsPlayed")) - 1;
+                    Map<String,Object> dp = new HashMap<>();
+                    dp.put("doublePoints", "false");
+                    dp.put("doublePointsPlayed", Integer.toString(x));
+                    db.collection("teams").document(emailID).update(dp);
+                    doublePoints.setEnabled(true);
+                }
+            });
+        }
+    }
+
+    private void setDoublePointsData(){
+        db.collection("teams").document(emailID).get().addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
+            @Override
+            public void onComplete(@NonNull Task<DocumentSnapshot> task) {
+                DocumentSnapshot ds = task.getResult();
+                if ((ds.getString("doublePoints") != null)){
+                    if ((ds.getString("doublePoints").equals("true"))){
+                        doublePoints.setEnabled(false);
+                    }
+                    else{
+                        doublePoints.setEnabled(true);
+                    }
+                }
+            }
+        });
     }
 
     private void setTripleCaptainData(){

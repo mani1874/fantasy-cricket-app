@@ -46,6 +46,8 @@ public class IntermediatePage extends AppCompatActivity {
         team.put("captainName", "select");
         team.put("tripleCaptain", "false");
         team.put("tripleCaptainPlayed","0");
+        team.put("doublePoints","false");
+        team.put("doublePointsPlayed","0");
         team.put("wicketKeeper", "select");
 
         createTeam.setOnClickListener(new View.OnClickListener() {
