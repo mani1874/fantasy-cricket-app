@@ -39,7 +39,6 @@ public class SelectBatsmen extends AppCompatActivity {
     private String emailID = RegisterActivity.getEmailID();
     private String batsmenSelected;
     private String price;
-    private Button test;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -48,7 +47,6 @@ public class SelectBatsmen extends AppCompatActivity {
         batsmenLV = findViewById(R.id.batsmenLV);
         //selectBatsman = findViewById(R.id.selectBatsman);
         db = FirebaseFirestore.getInstance();
-        test = findViewById(R.id.testButton);
         batsmenSelected = getIntent().getStringExtra("batsmenSelected");
         //adapter = new ArrayAdapter<Player>(
         //        this,
@@ -88,16 +86,9 @@ public class SelectBatsmen extends AppCompatActivity {
             }
         });
 
-        test.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                Toast.makeText(SelectBatsmen.this, IntermediatePage.budget, Toast.LENGTH_SHORT).show();
-            }
-        });
-
 
     }
-
+    //update the budget
     private void updateBudgetdb() {
         //update budget in db
         Map<String,Object> newBudget = new HashMap<>();

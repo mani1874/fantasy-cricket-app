@@ -8,18 +8,48 @@
 
     <TextView
         android:id="@+id/selectBowlerTV"
-        android:layout_width="268dp"
-        android:layout_height="57dp"
-        android:text="SELECT BOWLER"
-        android:textAlignment="textStart"
-        android:textSize="34sp"
+        android:layout_width="44dp"
+        android:layout_height="33dp"
+        android:text="Name"
+        android:textAlignment="center"
+        android:textSize="16sp"
         android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.496"
+        app:layout_constraintHorizontal_bias="0.068"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.023" />
+        app:layout_constraintVertical_bias="0.01" />
+
+    <TextView
+        android:id="@+id/selectBowlerTV2"
+        android:layout_width="44dp"
+        android:layout_height="33dp"
+        android:text="Club"
+        android:textAlignment="center"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.498"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.01" />
+
+    <TextView
+        android:id="@+id/selectBowlerTV3"
+        android:layout_width="44dp"
+        android:layout_height="33dp"
+        android:text="Price"
+        android:textAlignment="center"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.888"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.01" />
 
     <ListView
         android:id="@+id/bowlerLV"

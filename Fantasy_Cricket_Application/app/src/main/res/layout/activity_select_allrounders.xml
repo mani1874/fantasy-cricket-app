@@ -8,18 +8,48 @@
 
     <TextView
         android:id="@+id/selectARTV"
-        android:layout_width="377dp"
-        android:layout_height="52dp"
-        android:text="SELECT ALLROUNDERS"
-        android:textAlignment="textStart"
-        android:textSize="34sp"
+        android:layout_width="44dp"
+        android:layout_height="33dp"
+        android:text="Name"
+        android:textAlignment="viewStart"
+        android:textSize="16sp"
         android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.458"
+        app:layout_constraintHorizontal_bias="0.058"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.024" />
+        app:layout_constraintVertical_bias="0.004" />
+
+    <TextView
+        android:id="@+id/selectARTV2"
+        android:layout_width="44dp"
+        android:layout_height="33dp"
+        android:text="Club"
+        android:textAlignment="textStart"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.498"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.004" />
+
+    <TextView
+        android:id="@+id/selectARTV3"
+        android:layout_width="44dp"
+        android:layout_height="33dp"
+        android:text="Price "
+        android:textAlignment="textStart"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.899"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.004" />
 
     <ListView
         android:id="@+id/allroundersLV"

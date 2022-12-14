@@ -6,37 +6,54 @@
     android:layout_height="match_parent"
     tools:context=".SelectBatsmen">
 
+
     <TextView
         android:id="@+id/selectBatTV"
-        android:layout_width="291dp"
-        android:layout_height="50dp"
-        android:text="SELECT BATSMAN"
+        android:layout_width="44dp"
+        android:layout_height="33dp"
+        android:text="Name"
         android:textAlignment="textStart"
-        android:textSize="34sp"
+        android:textSize="16sp"
         android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.079"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.023" />
-
+        app:layout_constraintVertical_bias="0.01" />
 
     <ListView
         android:id="@+id/batsmenLV"
-        android:layout_width="411dp"
-        android:layout_height="548dp"
+        android:layout_width="410dp"
+        android:layout_height="690dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/selectBatTV" />
+        app:layout_constraintTop_toBottomOf="@id/selectBatTV"
+        app:layout_constraintVertical_bias="0.055" />
 
-    <Button
-        android:id="@+id/testButton"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="8dp"
-        android:text="Button"
+    <TextView
+        android:id="@+id/textView16"
+        android:layout_width="44dp"
+        android:layout_height="33dp"
+        android:text="Club"
+        android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.498"
-        app:layout_constraintStart_toStartOf="parent" />
+        app:layout_constraintHorizontal_bias="0.528"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.01" />
+
+    <TextView
+        android:id="@+id/textView17"
+        android:layout_width="44dp"
+        android:layout_height="33dp"
+        android:text="Price "
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.956"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.01" />
 </androidx.constraintlayout.widget.ConstraintLayout>
