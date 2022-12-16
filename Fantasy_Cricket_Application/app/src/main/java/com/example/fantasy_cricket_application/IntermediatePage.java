@@ -21,6 +21,7 @@ public class IntermediatePage extends AppCompatActivity {
     private EditText teamName;
     String emailID;
     public static String budget = "100";
+    public static String cost = "0";
     public static String testPrice;
     private FirebaseFirestore db;
     Map<String,Object> team = new HashMap<>();

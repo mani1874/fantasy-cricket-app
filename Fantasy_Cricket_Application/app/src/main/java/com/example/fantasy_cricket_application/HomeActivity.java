@@ -18,6 +18,7 @@ public class HomeActivity extends AppCompatActivity {
     private Button joinLeague;
     private Button scoutPicks;
     private Button pickTeam;
+    private Button transfers;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -29,12 +30,13 @@ public class HomeActivity extends AppCompatActivity {
         joinLeague = findViewById(R.id.joinLeague);
         scoutPicks = findViewById(R.id.scoutPicks);
         pickTeam = findViewById(R.id.pickTeamBtn);
+        transfers = findViewById(R.id.transfersBtn);
 
         createLeagueBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 startActivity(new Intent(HomeActivity.this, CreateLeague.class));
-                //finish() ?
+                finish();
             }
         });
 
@@ -44,7 +46,7 @@ public class HomeActivity extends AppCompatActivity {
                 FirebaseAuth.getInstance().signOut();
                 Toast.makeText(HomeActivity.this, "Logged out", Toast.LENGTH_SHORT).show();
                 startActivity(new Intent(HomeActivity.this, MainActivity.class));
-                //finish() ?
+                finish();
             }
         });
 
@@ -52,7 +54,7 @@ public class HomeActivity extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 startActivity(new Intent(HomeActivity.this, JoinLeague.class));
-                //finish() ?
+                finish();
             }
         });
 
@@ -66,6 +68,14 @@ public class HomeActivity extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 startActivity(new Intent(HomeActivity.this, SelectTeam.class));
+                finish();
+            }
+        });
+
+        transfers.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                startActivity(new Intent(HomeActivity.this, TransfersPage.class));
                 finish();
             }
         });

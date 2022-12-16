@@ -1,0 +1,148 @@
+package com.example.fantasy_cricket_application;
+
+import androidx.annotation.NonNull;
+import androidx.appcompat.app.AppCompatActivity;
+
+import android.os.Bundle;
+import android.widget.Button;
+import android.widget.ImageView;
+import android.widget.TextView;
+
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
+import com.google.firebase.firestore.DocumentSnapshot;
+import com.google.firebase.firestore.FirebaseFirestore;
+
+public class TransfersPage extends AppCompatActivity {
+
+    private TextView teamName;
+    private TextView txtCost;
+    private TextView txtBudget;
+    private Button confirm;
+    private ImageView refresh;
+
+    private ImageView bat1;
+    private ImageView bat2;
+    private ImageView bat3;
+    private ImageView bat4;
+    private ImageView bowl1;
+    private ImageView bowl2;
+    private ImageView bowl3;
+    private ImageView wicketKeeper1;
+    private ImageView ar1;
+    private ImageView ar2;
+    private ImageView ar3;
+
+    private TextView txtBat1;
+    private TextView txtBat2;
+    private TextView txtBat3;
+    private TextView txtBat4;
+    private TextView txtBowl1;
+    private TextView txtBowl2;
+    private TextView txtBowl3;
+    private TextView txtWicketKeeper;
+    private TextView txtAR1;
+    private TextView txtAR2;
+    private TextView txtAR3;
+
+    private String emailID;
+    FirebaseFirestore db;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_transfers_page);
+
+        teamName = findViewById(R.id.teamNameTV);
+        txtCost = findViewById(R.id.costTV);
+        txtBudget = findViewById(R.id.budgetTV);
+        confirm = findViewById(R.id.confirmTransfersBtn);
+        refresh = findViewById(R.id.refreshBtn);
+
+        bat1 = findViewById(R.id.bat1);
+        bat2 = findViewById(R.id.bat2);
+        bat3 = findViewById(R.id.bat3);
+        bat4 = findViewById(R.id.bat4);
+        bowl1 = findViewById(R.id.bowl1);
+        bowl2 = findViewById(R.id.bowl2);
+        bowl3 = findViewById(R.id.bowl3);
+        wicketKeeper1 = findViewById(R.id.wk1);
+        ar1 = findViewById(R.id.ar1);
+        ar2 = findViewById(R.id.ar2);
+        ar3 = findViewById(R.id.ar3);
+
+        txtBat1 = findViewById(R.id.txtBat1);
+        txtBat2 = findViewById(R.id.txtBat2);
+        txtBat3 = findViewById(R.id.txtBat3);
+        txtBat4 = findViewById(R.id.txtBat4);
+        txtBowl1 = findViewById(R.id.txtBowl1);
+        txtBowl2 = findViewById(R.id.txtBowl2);
+        txtBowl3 = findViewById(R.id.txtBowl3);
+        txtWicketKeeper = findViewById(R.id.txtWK1);
+        txtAR1 = findViewById(R.id.txtAR1);
+        txtAR2 = findViewById(R.id.txtAR2);
+        txtAR3 = findViewById(R.id.txtAR3);
+
+        emailID = LoginActivity.getEmail();
+        db = FirebaseFirestore.getInstance();
+
+        //set cost in txtCost TV
+        txtCost.setText(IntermediatePage.cost);
+
+        //set budget in txtBudget
+        db.collection("teams").document(emailID).get().addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
+            @Override
+            public void onComplete(@NonNull Task<DocumentSnapshot> task) {
+                DocumentSnapshot ds = task.getResult();
+                txtBudget.setText(ds.getString("teamBudget"));
+                teamName.setText(ds.getString("teamName"));
+                //txtBudget.invalidate();
+                //txtBudget.requestLayout();
+            }
+        });
+
+        //grab the data of the team from db
+        setBatsmenData();
+        setBowlerData();
+        setWKandARData();
+    }
+
+    private void setWKandARData() {
+        db.collection("teams").document(emailID).get().addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
+            @Override
+            public void onComplete(@NonNull Task<DocumentSnapshot> task) {
+                DocumentSnapshot ds = task.getResult();
+                txtWicketKeeper.setText(ds.getString("wicketKeeper"));
+                txtAR1.setText(ds.getString("allRounder1"));
+                txtAR2.setText(ds.getString("allRounder2"));
+                txtAR3.setText(ds.getString("allRounder3"));
+            }
+        });
+    }
+
+    private void setBowlerData() {
+        db.collection("teams").document(emailID).get().addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
+            @Override
+            public void onComplete(@NonNull Task<DocumentSnapshot> task) {
+                DocumentSnapshot ds = task.getResult();
+                txtBowl1.setText(ds.getString("bowler1"));
+                txtBowl2.setText(ds.getString("bowler2"));
+                txtBowl3.setText(ds.getString("bowler3"));
+            }
+        });
+    }
+
+    private void setBatsmenData() {
+        db.collection("teams").document(emailID).get().addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
+            @Override
+            public void onComplete(@NonNull Task<DocumentSnapshot> task) {
+                DocumentSnapshot ds = task.getResult();
+                txtBat1.setText(ds.getString("batsmen1"));
+                txtBat2.setText(ds.getString("batsmen2"));
+                txtBat3.setText(ds.getString("batsmen3"));
+                txtBat4.setText(ds.getString("batsmen4"));
+            }
+        });
+    }
+
+}
