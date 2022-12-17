@@ -3,15 +3,21 @@ package com.example.fantasy_cricket_application;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
+import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
+
+import java.util.HashMap;
+import java.util.Map;
 
 public class TransfersPage extends AppCompatActivity {
 
@@ -20,6 +26,7 @@ public class TransfersPage extends AppCompatActivity {
     private TextView txtBudget;
     private Button confirm;
     private ImageView refresh;
+    private String batsmenSelected;
 
     private ImageView bat1;
     private ImageView bat2;
@@ -47,6 +54,7 @@ public class TransfersPage extends AppCompatActivity {
 
     private String emailID;
     FirebaseFirestore db;
+    private String price;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -94,10 +102,18 @@ public class TransfersPage extends AppCompatActivity {
             @Override
             public void onComplete(@NonNull Task<DocumentSnapshot> task) {
                 DocumentSnapshot ds = task.getResult();
-                txtBudget.setText(ds.getString("teamBudget"));
+                IntermediatePage.budget = ds.getString("teamBudget");
+                txtBudget.setText(IntermediatePage.budget);
                 teamName.setText(ds.getString("teamName"));
                 //txtBudget.invalidate();
                 //txtBudget.requestLayout();
+            }
+        });
+
+        confirm.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Toast.makeText(TransfersPage.this, IntermediatePage.budget, Toast.LENGTH_SHORT).show();
             }
         });
 
@@ -105,6 +121,19 @@ public class TransfersPage extends AppCompatActivity {
         setBatsmenData();
         setBowlerData();
         setWKandARData();
+
+        bat1.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                batsmenSelected = "batsmen1";
+                updateBudgetBatsmen(txtBat1.getText().toString());
+                Intent startIntent = new Intent(TransfersPage.this, TransferBatsmen.class);
+                startIntent.putExtra("batsmenSelected", batsmenSelected);
+                startActivity(startIntent);
+                finish();
+            }
+        });
+
     }
 
     private void setWKandARData() {
@@ -141,6 +170,33 @@ public class TransfersPage extends AppCompatActivity {
                 txtBat2.setText(ds.getString("batsmen2"));
                 txtBat3.setText(ds.getString("batsmen3"));
                 txtBat4.setText(ds.getString("batsmen4"));
+            }
+        });
+    }
+
+    private void updateBudgetdb(){
+        //update budget in db
+        Map<String,Object> newBudget = new HashMap<>();
+        newBudget.put("teamBudget",IntermediatePage.budget);
+        db.collection("teams").document(emailID).update(newBudget);
+    }
+
+    private void updateBudgetBatsmen(String playerName){
+        db.collection("players").document(playerName).get().addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
+            @Override
+            public void onComplete(@NonNull Task<DocumentSnapshot> task) {
+                DocumentSnapshot ds = task.getResult();
+                price = ds.getString("price");
+                if (price != null) {
+                    int numPrice = Integer.parseInt(price);
+                    int numBudget = Integer.parseInt(IntermediatePage.budget) + numPrice;
+                    System.out.println(IntermediatePage.budget);
+                    IntermediatePage.budget = Integer.toString(numBudget);
+                    System.out.println(numPrice);
+                    System.out.println(IntermediatePage.budget);
+
+                    updateBudgetdb();
+                }
             }
         });
     }
