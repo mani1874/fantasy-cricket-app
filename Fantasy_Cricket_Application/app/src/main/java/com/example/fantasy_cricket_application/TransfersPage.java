@@ -118,6 +118,13 @@ public class TransfersPage extends AppCompatActivity {
             }
         });
 
+        refresh.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                txtBudget.setText(IntermediatePage.budget);
+            }
+        });
+
         //grab the data of the team from db
         setBatsmenData();
         setBowlerData();
@@ -176,6 +183,30 @@ public class TransfersPage extends AppCompatActivity {
             public void onClick(View view) {
                 bowlerSelected = "bowler1";
                 updateBudgetBowlers(txtBowl1.getText().toString());
+                Intent startIntent = new Intent(TransfersPage.this, TransferBowlers.class);
+                startIntent.putExtra("bowlerSelected", bowlerSelected);
+                startActivity(startIntent);
+                finish();
+            }
+        });
+
+        bowl2.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                bowlerSelected = "bowler2";
+                updateBudgetBowlers(txtBowl2.getText().toString());
+                Intent startIntent = new Intent(TransfersPage.this, TransferBowlers.class);
+                startIntent.putExtra("bowlerSelected", bowlerSelected);
+                startActivity(startIntent);
+                finish();
+            }
+        });
+
+        bowl3.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                bowlerSelected = "bowler3";
+                updateBudgetBowlers(txtBowl3.getText().toString());
                 Intent startIntent = new Intent(TransfersPage.this, TransferBowlers.class);
                 startIntent.putExtra("bowlerSelected", bowlerSelected);
                 startActivity(startIntent);
