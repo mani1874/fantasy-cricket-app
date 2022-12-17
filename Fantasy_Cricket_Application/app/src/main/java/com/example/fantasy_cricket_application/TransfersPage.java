@@ -134,6 +134,42 @@ public class TransfersPage extends AppCompatActivity {
             }
         });
 
+        bat2.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                batsmenSelected = "batsmen2";
+                updateBudgetBatsmen(txtBat2.getText().toString());
+                Intent startIntent = new Intent(TransfersPage.this, TransferBatsmen.class);
+                startIntent.putExtra("batsmenSelected", batsmenSelected);
+                startActivity(startIntent);
+                finish();
+            }
+        });
+
+        bat3.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                batsmenSelected = "batsmen3";
+                updateBudgetBatsmen(txtBat3.getText().toString());
+                Intent startIntent = new Intent(TransfersPage.this, TransferBatsmen.class);
+                startIntent.putExtra("batsmenSelected", batsmenSelected);
+                startActivity(startIntent);
+                finish();
+            }
+        });
+
+        bat4.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                batsmenSelected = "batsmen4";
+                updateBudgetBatsmen(txtBat4.getText().toString());
+                Intent startIntent = new Intent(TransfersPage.this, TransferBatsmen.class);
+                startIntent.putExtra("batsmenSelected", batsmenSelected);
+                startActivity(startIntent);
+                finish();
+            }
+        });
+
     }
 
     private void setWKandARData() {
