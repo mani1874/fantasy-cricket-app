@@ -102,8 +102,8 @@ public class TransfersPage extends AppCompatActivity {
             @Override
             public void onComplete(@NonNull Task<DocumentSnapshot> task) {
                 DocumentSnapshot ds = task.getResult();
-                IntermediatePage.budget = ds.getString("teamBudget");
-                txtBudget.setText(IntermediatePage.budget);
+                //IntermediatePage.budget = ds.getString("teamBudget");
+                txtBudget.setText(ds.getString("teamBudget"));
                 teamName.setText(ds.getString("teamName"));
                 //txtBudget.invalidate();
                 //txtBudget.requestLayout();

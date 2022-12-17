@@ -17,12 +17,17 @@ import android.widget.ListView;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.OnSuccessListener;
+import com.google.android.gms.tasks.Task;
+import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.QueryDocumentSnapshot;
 import com.google.firebase.firestore.QuerySnapshot;
 
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
 
 public class TransferBatsmen extends AppCompatActivity {
 
@@ -70,7 +75,7 @@ public class TransferBatsmen extends AppCompatActivity {
                 p = p.replaceAll("\\s.*", "");
                 //Toast.makeText(SelectBatsmen.this, IntermediatePage.budget, Toast.LENGTH_SHORT).show();
                 db.collection("teams").document(emailID).update(batsmenSelected,p);
-                //updateBudget(p);
+                updateBudget(p);
                 //updateBudgetdb();
                 Intent startIntent = new Intent(TransferBatsmen.this, TransfersPage.class);
                 startIntent.putExtra("batsmenSelected", batsmenSelected);
@@ -82,7 +87,29 @@ public class TransferBatsmen extends AppCompatActivity {
         testBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Toast.makeText(TransferBatsmen.this, batsmenSelected, Toast.LENGTH_SHORT).show();
+                Toast.makeText(TransferBatsmen.this, IntermediatePage.budget, Toast.LENGTH_SHORT).show();
+            }
+        });
+    }
+
+    private void updateBudget(String selectedPlayer){
+        db.collection("players").document(selectedPlayer).get().addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
+            @Override
+            public void onComplete(@NonNull Task<DocumentSnapshot> task) {
+                DocumentSnapshot ds = task.getResult();
+                price = ds.getString("price");
+                if (price != null) {
+                    int numPrice = Integer.parseInt(price);
+                    int numBudget = Integer.parseInt(IntermediatePage.budget) - numPrice;
+                    System.out.println(IntermediatePage.budget);
+                    IntermediatePage.budget = Integer.toString(numBudget);
+                    System.out.println(numPrice);
+                    System.out.println(IntermediatePage.budget);
+                    //updateBudgetdb();
+                    Map<String,Object> newBudget = new HashMap<>();
+                    newBudget.put("teamBudget",IntermediatePage.budget);
+                    db.collection("teams").document(emailID).update(newBudget);
+                }
             }
         });
     }

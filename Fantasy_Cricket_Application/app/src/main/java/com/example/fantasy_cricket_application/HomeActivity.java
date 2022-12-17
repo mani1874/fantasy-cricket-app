@@ -1,5 +1,6 @@
 package com.example.fantasy_cricket_application;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
 import android.content.Intent;
@@ -9,7 +10,11 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.Toast;
 
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.firestore.DocumentSnapshot;
+import com.google.firebase.firestore.FirebaseFirestore;
 
 public class HomeActivity extends AppCompatActivity {
 
@@ -19,6 +24,7 @@ public class HomeActivity extends AppCompatActivity {
     private Button scoutPicks;
     private Button pickTeam;
     private Button transfers;
+    FirebaseFirestore db;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -31,6 +37,15 @@ public class HomeActivity extends AppCompatActivity {
         scoutPicks = findViewById(R.id.scoutPicks);
         pickTeam = findViewById(R.id.pickTeamBtn);
         transfers = findViewById(R.id.transfersBtn);
+        db = FirebaseFirestore.getInstance();
+
+        db.collection("teams").document(LoginActivity.getEmail()).get().addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
+            @Override
+            public void onComplete(@NonNull Task<DocumentSnapshot> task) {
+                DocumentSnapshot ds = task.getResult();
+                IntermediatePage.budget = ds.getString("teamBudget");
+            }
+        });
 
         createLeagueBtn.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -61,6 +76,7 @@ public class HomeActivity extends AppCompatActivity {
         scoutPicks.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+                Toast.makeText(HomeActivity.this, IntermediatePage.budget, Toast.LENGTH_SHORT).show();
             }
         });
 
