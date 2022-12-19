@@ -28,6 +28,7 @@ public class TransfersPage extends AppCompatActivity {
     private ImageView refresh;
     private String batsmenSelected;
     private String bowlerSelected;
+    private String wicketKeeperSelected;
 
     private ImageView bat1;
     private ImageView bat2;
@@ -125,7 +126,7 @@ public class TransfersPage extends AppCompatActivity {
             }
         });
 
-        //grab the data of the team from db
+        //grab the data of team from db
         setBatsmenData();
         setBowlerData();
         setWKandARData();
@@ -177,7 +178,7 @@ public class TransfersPage extends AppCompatActivity {
                 finish();
             }
         });
-        //random comment
+
         bowl1.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -209,6 +210,18 @@ public class TransfersPage extends AppCompatActivity {
                 updateBudgetBowlers(txtBowl3.getText().toString());
                 Intent startIntent = new Intent(TransfersPage.this, TransferBowlers.class);
                 startIntent.putExtra("bowlerSelected", bowlerSelected);
+                startActivity(startIntent);
+                finish();
+            }
+        });
+
+        wicketKeeper1.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                wicketKeeperSelected = "wicketKeeper";
+                updateBudgetWicketKeepers(txtWicketKeeper.getText().toString());
+                Intent startIntent = new Intent(TransfersPage.this, TransferWK.class);
+                startIntent.putExtra("wicketKeeperSelected", wicketKeeperSelected);
                 startActivity(startIntent);
                 finish();
             }
@@ -283,6 +296,26 @@ public class TransfersPage extends AppCompatActivity {
 
     private void updateBudgetBowlers(String playerName){
         db.collection("playersBowlers").document(playerName).get().addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
+            @Override
+            public void onComplete(@NonNull Task<DocumentSnapshot> task) {
+                DocumentSnapshot ds = task.getResult();
+                price = ds.getString("price");
+                if (price != null) {
+                    int numPrice = Integer.parseInt(price);
+                    int numBudget = Integer.parseInt(IntermediatePage.budget) + numPrice;
+                    System.out.println(IntermediatePage.budget);
+                    IntermediatePage.budget = Integer.toString(numBudget);
+                    System.out.println(numPrice);
+                    System.out.println(IntermediatePage.budget);
+
+                    updateBudgetdb();
+                }
+            }
+        });
+    }
+
+    private void updateBudgetWicketKeepers(String playerName){
+        db.collection("playersWKs").document(playerName).get().addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
             @Override
             public void onComplete(@NonNull Task<DocumentSnapshot> task) {
                 DocumentSnapshot ds = task.getResult();
