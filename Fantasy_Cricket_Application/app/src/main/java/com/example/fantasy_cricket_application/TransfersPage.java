@@ -4,6 +4,7 @@ import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
 import android.content.Intent;
+import android.graphics.Color;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -65,6 +66,7 @@ public class TransfersPage extends AppCompatActivity {
     private String price;
     private ArrayList<TextView> chosenPlayers;
     private String cost;
+    private Boolean freeHitBool;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -105,7 +107,7 @@ public class TransfersPage extends AppCompatActivity {
         emailID = LoginActivity.getEmail();
         db = FirebaseFirestore.getInstance();
         chosenPlayers = new ArrayList<TextView>(Arrays.asList(txtBat1,txtBat2,txtBat3,txtBat4,txtBowl1,txtBowl2,txtBowl3,txtAR1,txtAR2,txtAR3,txtWicketKeeper));
-
+        freeHitBool = false;
         //set cost in txtCost TV
         txtCost.setText(IntermediatePage.cost);
 
@@ -283,7 +285,26 @@ public class TransfersPage extends AppCompatActivity {
         freeHit.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Toast.makeText(TransfersPage.this, HomeActivity.playersList.get(0), Toast.LENGTH_SHORT).show();
+
+                db.collection("teams").document(LoginActivity.getEmail()).get().addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
+                    @Override
+                    public void onComplete(@NonNull Task<DocumentSnapshot> task) {
+                        DocumentSnapshot ds = task.getResult();
+                        if ((ds.getString("freeHitPlayed")).equals("2")){
+                            Toast.makeText(TransfersPage.this, "Sorry you have already played 2 Free Hit chips!", Toast.LENGTH_SHORT).show();
+                        }
+                        else{
+                            if (freeHitBool){
+                                freeHit.setBackgroundColor(Color.rgb(98,0,238));
+                                freeHitBool = false;
+                            }
+                            else{
+                                freeHit.setBackgroundColor(Color.GREEN);
+                                freeHitBool = true;
+                            }
+                        }
+                    }
+                });
             }
         });
 
