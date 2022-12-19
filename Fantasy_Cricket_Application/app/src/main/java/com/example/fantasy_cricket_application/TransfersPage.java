@@ -29,6 +29,7 @@ public class TransfersPage extends AppCompatActivity {
     private String batsmenSelected;
     private String bowlerSelected;
     private String wicketKeeperSelected;
+    private String allRounderSelected;
 
     private ImageView bat1;
     private ImageView bat2;
@@ -227,6 +228,42 @@ public class TransfersPage extends AppCompatActivity {
             }
         });
 
+        ar1.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                allRounderSelected = "allRounder1";
+                updateBudgetAllRounders(txtAR1.getText().toString());
+                Intent startIntent = new Intent(TransfersPage.this, TransferAllRounders.class);
+                startIntent.putExtra("allRounderSelected", allRounderSelected);
+                startActivity(startIntent);
+                finish();
+            }
+        });
+
+        ar2.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                allRounderSelected = "allRounder2";
+                updateBudgetAllRounders(txtAR2.getText().toString());
+                Intent startIntent = new Intent(TransfersPage.this, TransferAllRounders.class);
+                startIntent.putExtra("allRounderSelected", allRounderSelected);
+                startActivity(startIntent);
+                finish();
+            }
+        });
+
+        ar3.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                allRounderSelected = "allRounder3";
+                updateBudgetAllRounders(txtAR3.getText().toString());
+                Intent startIntent = new Intent(TransfersPage.this, TransferAllRounders.class);
+                startIntent.putExtra("allRounderSelected", allRounderSelected);
+                startActivity(startIntent);
+                finish();
+            }
+        });
+
     }
 
     private void setWKandARData() {
@@ -316,6 +353,26 @@ public class TransfersPage extends AppCompatActivity {
 
     private void updateBudgetWicketKeepers(String playerName){
         db.collection("playersWKs").document(playerName).get().addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
+            @Override
+            public void onComplete(@NonNull Task<DocumentSnapshot> task) {
+                DocumentSnapshot ds = task.getResult();
+                price = ds.getString("price");
+                if (price != null) {
+                    int numPrice = Integer.parseInt(price);
+                    int numBudget = Integer.parseInt(IntermediatePage.budget) + numPrice;
+                    System.out.println(IntermediatePage.budget);
+                    IntermediatePage.budget = Integer.toString(numBudget);
+                    System.out.println(numPrice);
+                    System.out.println(IntermediatePage.budget);
+
+                    updateBudgetdb();
+                }
+            }
+        });
+    }
+
+    private void updateBudgetAllRounders(String playerName){
+        db.collection("playersAllRounders").document(playerName).get().addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
             @Override
             public void onComplete(@NonNull Task<DocumentSnapshot> task) {
                 DocumentSnapshot ds = task.getResult();
