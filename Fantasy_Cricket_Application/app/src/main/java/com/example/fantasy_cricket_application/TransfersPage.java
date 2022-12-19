@@ -125,10 +125,11 @@ public class TransfersPage extends AppCompatActivity {
         confirm.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                //ArrayList<String> strPlayers = new ArrayList<String>();
-                //strPlayers = createStringArray(chosenPlayers);
-                Toast.makeText(TransfersPage.this, calculateCost(), Toast.LENGTH_SHORT).show();
-                ///System.out.println(strPlayers.get(4));
+                //check whether free hit is selected or not
+                //update overall points with cost
+                //do validation of budget and duplicates
+                //change intent
+                updatePointsAfterCost();
             }
         });
 
@@ -439,6 +440,25 @@ public class TransfersPage extends AppCompatActivity {
             strArray.add(players.get(i).getText().toString());
         }
         return strArray;
+    }
+
+    private void updatePointsAfterCost(){
+
+        db.collection("teams").document(LoginActivity.getEmail()).get().addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
+            @Override
+            public void onComplete(@NonNull Task<DocumentSnapshot> task) {
+                DocumentSnapshot ds = task.getResult();
+                if ((ds.getString("overallPoints")) != null){
+                    int numPoints = Integer.parseInt(ds.getString("overallPoints"));
+                    int numCost = Integer.parseInt(cost);
+                    numPoints = numPoints + numCost;
+                    Map<String,Object> newPoints = new HashMap<>();
+                    newPoints.put("overallPoints", Integer.toString(numPoints));
+                    db.collection("teams").document(emailID).update(newPoints);
+                }
+            }
+        });
+
     }
 
 }
