@@ -8,6 +8,7 @@ import android.net.wifi.hotspot2.pps.HomeSp;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import com.google.android.gms.tasks.OnCompleteListener;
@@ -15,6 +16,8 @@ import com.google.android.gms.tasks.Task;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
+
+import java.util.ArrayList;
 
 public class HomeActivity extends AppCompatActivity {
 
@@ -25,6 +28,7 @@ public class HomeActivity extends AppCompatActivity {
     private Button pickTeam;
     private Button transfers;
     FirebaseFirestore db;
+    public static ArrayList<String> playersList;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -38,6 +42,7 @@ public class HomeActivity extends AppCompatActivity {
         pickTeam = findViewById(R.id.pickTeamBtn);
         transfers = findViewById(R.id.transfersBtn);
         db = FirebaseFirestore.getInstance();
+        playersList = new ArrayList<String>();
 
         db.collection("teams").document(LoginActivity.getEmail()).get().addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
             @Override
@@ -76,7 +81,7 @@ public class HomeActivity extends AppCompatActivity {
         scoutPicks.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Toast.makeText(HomeActivity.this, IntermediatePage.budget, Toast.LENGTH_SHORT).show();
+                Toast.makeText(HomeActivity.this, playersList.get(4), Toast.LENGTH_SHORT).show();
             }
         });
 
@@ -96,5 +101,28 @@ public class HomeActivity extends AppCompatActivity {
             }
         });
 
+        populateArray();
+
     }
+
+   private void populateArray(){
+       db.collection("teams").document(LoginActivity.getEmail()).get().addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
+           @Override
+           public void onComplete(@NonNull Task<DocumentSnapshot> task) {
+               DocumentSnapshot ds = task.getResult();
+               playersList.add(ds.getString("allRounder1"));
+               playersList.add(ds.getString("allRounder2"));
+               playersList.add(ds.getString("allRounder3"));
+               playersList.add(ds.getString("batsmen1"));
+               playersList.add(ds.getString("batsmen2"));
+               playersList.add(ds.getString("batsmen3"));
+               playersList.add(ds.getString("batsmen4"));
+               playersList.add(ds.getString("bowler1"));
+               playersList.add(ds.getString("bowler2"));
+               playersList.add(ds.getString("bowler3"));
+               playersList.add(ds.getString("wicketKeeper"));
+           }
+       });
+   }
+
 }

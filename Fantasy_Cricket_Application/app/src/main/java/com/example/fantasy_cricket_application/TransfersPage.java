@@ -16,8 +16,12 @@ import com.google.android.gms.tasks.Task;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Map;
+import java.util.Set;
 
 public class TransfersPage extends AppCompatActivity {
 
@@ -25,6 +29,7 @@ public class TransfersPage extends AppCompatActivity {
     private TextView txtCost;
     private TextView txtBudget;
     private Button confirm;
+    private Button freeHit;
     private ImageView refresh;
     private String batsmenSelected;
     private String bowlerSelected;
@@ -58,6 +63,8 @@ public class TransfersPage extends AppCompatActivity {
     private String emailID;
     FirebaseFirestore db;
     private String price;
+    private ArrayList<TextView> chosenPlayers;
+    private String cost;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -68,6 +75,7 @@ public class TransfersPage extends AppCompatActivity {
         txtCost = findViewById(R.id.costTV);
         txtBudget = findViewById(R.id.budgetTV);
         confirm = findViewById(R.id.confirmTransfersBtn);
+        freeHit = findViewById(R.id.freeHitBtn);
         refresh = findViewById(R.id.refreshBtn);
 
         bat1 = findViewById(R.id.bat1);
@@ -96,6 +104,7 @@ public class TransfersPage extends AppCompatActivity {
 
         emailID = LoginActivity.getEmail();
         db = FirebaseFirestore.getInstance();
+        chosenPlayers = new ArrayList<TextView>(Arrays.asList(txtBat1,txtBat2,txtBat3,txtBat4,txtBowl1,txtBowl2,txtBowl3,txtAR1,txtAR2,txtAR3,txtWicketKeeper));
 
         //set cost in txtCost TV
         txtCost.setText(IntermediatePage.cost);
@@ -116,7 +125,10 @@ public class TransfersPage extends AppCompatActivity {
         confirm.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Toast.makeText(TransfersPage.this, IntermediatePage.budget, Toast.LENGTH_SHORT).show();
+                //ArrayList<String> strPlayers = new ArrayList<String>();
+                //strPlayers = createStringArray(chosenPlayers);
+                Toast.makeText(TransfersPage.this, calculateCost(), Toast.LENGTH_SHORT).show();
+                ///System.out.println(strPlayers.get(4));
             }
         });
 
@@ -124,9 +136,12 @@ public class TransfersPage extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 txtBudget.setText(IntermediatePage.budget);
+                cost = calculateCost();
+                txtCost.setText(cost);
             }
         });
 
+        cost = calculateCost();
         //grab the data of team from db
         setBatsmenData();
         setBowlerData();
@@ -264,6 +279,13 @@ public class TransfersPage extends AppCompatActivity {
             }
         });
 
+        freeHit.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Toast.makeText(TransfersPage.this, HomeActivity.playersList.get(0), Toast.LENGTH_SHORT).show();
+            }
+        });
+
     }
 
     private void setWKandARData() {
@@ -389,6 +411,34 @@ public class TransfersPage extends AppCompatActivity {
                 }
             }
         });
+    }
+
+    private String calculateCost(){
+
+        //original team list from home activity
+        //changed team list from this activity
+        //combine lists and create set
+        //check if set is same size as original team list
+        //if size not the same then see the difference in length of lists and multiply by -4
+        //return cost
+        int transferNo = 0;
+        int cost;
+        ArrayList<String> strPlayers = new ArrayList<String>();
+        strPlayers = createStringArray(chosenPlayers);
+        strPlayers.addAll(HomeActivity.playersList);
+        Set<String> setPlayers = new HashSet<String>(strPlayers);
+        transferNo = setPlayers.size() - HomeActivity.playersList.size();
+        cost = transferNo * -4;
+        return Integer.toString(cost);
+
+    }
+
+    public ArrayList<String> createStringArray(ArrayList<TextView> players){
+        ArrayList<String> strArray = new ArrayList<String>();
+        for (int i=0; i< players.size(); i++){
+            strArray.add(players.get(i).getText().toString());
+        }
+        return strArray;
     }
 
 }

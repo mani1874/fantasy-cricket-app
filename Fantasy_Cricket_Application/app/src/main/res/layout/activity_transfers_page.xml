@@ -347,15 +347,15 @@
 
         <Button
             android:id="@+id/confirmTransfersBtn"
-            android:layout_width="124dp"
-            android:layout_height="64dp"
+            android:layout_width="108dp"
+            android:layout_height="53dp"
             android:text="Confirm"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintHorizontal_bias="0.498"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintVertical_bias="0.932" />
+            app:layout_constraintVertical_bias="0.976" />
 
         <ImageButton
             android:id="@+id/refreshBtn"
@@ -369,6 +369,18 @@
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintVertical_bias="0.066"
             app:srcCompat="@android:drawable/ic_popup_sync" />
+
+        <Button
+            android:id="@+id/freeHitBtn"
+            android:layout_width="108dp"
+            android:layout_height="53dp"
+            android:text="free hit"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.495"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.862" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
