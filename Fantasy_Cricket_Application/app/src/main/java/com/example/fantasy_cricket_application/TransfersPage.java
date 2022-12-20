@@ -127,11 +127,29 @@ public class TransfersPage extends AppCompatActivity {
         confirm.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+                //do validation of budget and duplicates
                 //check whether free hit is selected or not
                 //update overall points with cost
-                //do validation of budget and duplicates
                 //change intent
-                updatePointsAfterCost();
+                if (Integer.parseInt(IntermediatePage.budget) < 0){
+                    Toast.makeText(TransfersPage.this, "Insufficient funds to complete selection!", Toast.LENGTH_SHORT).show();
+                    return;
+                }
+
+                if (containsDuplicates(chosenPlayers)){
+                    Toast.makeText(TransfersPage.this, "You have selected the same player more than once!", Toast.LENGTH_SHORT).show();
+                    return;
+                }
+
+                if (!(freeHitBool)){
+                    updatePointsAfterCost();
+                }
+                else{
+                    updateFreeHitPlayed();
+                }
+                Intent startIntent = new Intent(TransfersPage.this, HomeActivity.class);
+                startActivity(startIntent);
+                finish();
             }
         });
 
@@ -480,6 +498,37 @@ public class TransfersPage extends AppCompatActivity {
             }
         });
 
+    }
+
+    private void updateFreeHitPlayed(){
+
+        db.collection("teams").document(LoginActivity.getEmail()).get().addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
+            @Override
+            public void onComplete(@NonNull Task<DocumentSnapshot> task) {
+                DocumentSnapshot ds = task.getResult();
+                if ((ds.getString("freeHitPlayed")) != null){
+                    int numFreeHitPlayed = Integer.parseInt((ds.getString("freeHitPlayed")));
+                    numFreeHitPlayed = numFreeHitPlayed + 1;
+                    Map<String,Object> newFHP = new HashMap<>();
+                    newFHP.put("freeHitPlayed", Integer.toString(numFreeHitPlayed));
+                    db.collection("teams").document(emailID).update(newFHP);
+                }
+            }
+        });
+
+    }
+
+    public Boolean containsDuplicates(ArrayList<TextView> players){
+        //create new string array
+        //declare hashset using array
+        //compare size of hashset and array to determine if there are any duplicates
+        ArrayList<String> strPlayers = new ArrayList<String>();
+        strPlayers = createStringArray(players);
+        Set<String> setPlayers = new HashSet<String>(strPlayers);
+        if (setPlayers.size() < strPlayers.size()){
+            return true;
+        }
+        return false;
     }
 
 }
