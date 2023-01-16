@@ -3,8 +3,10 @@ package com.example.fantasy_cricket_application;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.ListView;
@@ -24,7 +26,6 @@ public class ListLeagues extends AppCompatActivity {
     private ListView leaguesLV;
     private ArrayAdapter<String> leaguesAdapter;
     ArrayList<String> leagueNames;
-    private Button listLeagueButton;
     FirebaseFirestore db;
     private String emailID;
 
@@ -34,7 +35,6 @@ public class ListLeagues extends AppCompatActivity {
         setContentView(R.layout.activity_list_leagues);
 
         leaguesLV = findViewById(R.id.leaguesLV);
-        listLeagueButton = findViewById(R.id.listButton);
         db = FirebaseFirestore.getInstance();
         emailID = LoginActivity.getEmail();
         leagueNames = new ArrayList<>();
@@ -59,6 +59,19 @@ public class ListLeagues extends AppCompatActivity {
         });
 
         leaguesLV.setAdapter(leaguesAdapter);
+
+        leaguesLV.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+            @Override
+            public void onItemClick(AdapterView<?> adapterView, View view, int i, long l) {
+                String p = leaguesLV.getItemAtPosition(i).toString();
+                System.out.println(p);
+                Intent startIntent = new Intent(ListLeagues.this, ViewLeague.class);
+                startIntent.putExtra("leagueSelected", p);
+                startActivity(startIntent);
+                finish();
+
+            }
+        });
 
     }
 }
