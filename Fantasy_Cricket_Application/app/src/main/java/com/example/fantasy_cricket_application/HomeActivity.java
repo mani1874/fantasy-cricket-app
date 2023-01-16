@@ -27,6 +27,7 @@ public class HomeActivity extends AppCompatActivity {
     private Button scoutPicks;
     private Button pickTeam;
     private Button transfers;
+    private Button viewLeagueBtn;
     FirebaseFirestore db;
     public static ArrayList<String> playersList;
 
@@ -41,6 +42,7 @@ public class HomeActivity extends AppCompatActivity {
         scoutPicks = findViewById(R.id.scoutPicks);
         pickTeam = findViewById(R.id.pickTeamBtn);
         transfers = findViewById(R.id.transfersBtn);
+        viewLeagueBtn = findViewById(R.id.viewLeagueBtn);
         db = FirebaseFirestore.getInstance();
         playersList = new ArrayList<String>();
 
@@ -97,6 +99,14 @@ public class HomeActivity extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 startActivity(new Intent(HomeActivity.this, TransfersPage.class));
+                finish();
+            }
+        });
+
+        viewLeagueBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                startActivity(new Intent(HomeActivity.this, ListLeagues.class));
                 finish();
             }
         });

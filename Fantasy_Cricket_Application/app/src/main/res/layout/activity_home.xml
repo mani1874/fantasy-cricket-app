@@ -103,28 +103,16 @@
         app:layout_constraintVertical_bias="0.304" />
 
     <Button
-        android:id="@+id/button2"
+        android:id="@+id/viewLeagueBtn"
         android:layout_width="146dp"
         android:layout_height="68dp"
-        android:text="FIXTURES"
+        android:text="VIEW LEAGUE"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.147"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintVertical_bias="0.428" />
-
-    <Button
-        android:id="@+id/button3"
-        android:layout_width="325dp"
-        android:layout_height="51dp"
-        android:text="VIEW LEAGUE"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.493"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.927" />
 
     <Button
         android:id="@+id/button4"
@@ -185,16 +173,5 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintVertical_bias="0.702" />
-
-    <Spinner
-        android:id="@+id/spinner"
-        android:layout_width="325dp"
-        android:layout_height="35dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.511"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.807" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
