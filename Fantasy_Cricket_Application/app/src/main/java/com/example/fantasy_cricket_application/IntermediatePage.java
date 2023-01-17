@@ -20,7 +20,8 @@ public class IntermediatePage extends AppCompatActivity {
     private Button createTeam;
     private EditText teamName;
     String emailID;
-    public static String budget = "100";
+    //public static String budget = "100";
+    public static String budget;
     public static String cost = "0";
     public static String testPrice;
     private FirebaseFirestore db;
@@ -34,6 +35,7 @@ public class IntermediatePage extends AppCompatActivity {
         createTeam = findViewById(R.id.createTeam);
         teamName = findViewById(R.id.teamNameEditText);
         emailID = getIntent().getStringExtra("emailID");
+        budget = "100";
         db = FirebaseFirestore.getInstance();
         team.put("allRounder1", "select");
         team.put("allRounder2", "select");

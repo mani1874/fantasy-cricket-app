@@ -14,6 +14,9 @@ import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.QuerySnapshot;
 
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.stream.IntStream;
 
 public class ViewLeague extends AppCompatActivity {
 
@@ -23,6 +26,7 @@ public class ViewLeague extends AppCompatActivity {
     FirebaseFirestore db;
     ArrayList<String> leagueMembers;
     ArrayList<String> leagueMembersPoints;
+    Map<String,String> league;
     //private String emailID;
 
     @Override
@@ -36,48 +40,45 @@ public class ViewLeague extends AppCompatActivity {
         db = FirebaseFirestore.getInstance();
         leagueMembers = new ArrayList<>();
         leagueMembersPoints = new ArrayList<>();
+        league = new HashMap<>();
         //emailID = LoginActivity.getEmail();
 
-        //random comment
-        db.collection("leagues").whereEqualTo("leagueName", leagueSelected).get().addOnCompleteListener(new OnCompleteListener<QuerySnapshot>() {
-            @Override
-            public void onComplete(@NonNull Task<QuerySnapshot> task) {
-                DocumentSnapshot documentSnapshot = task.getResult().getDocuments().get(0);
-                leagueMembers = (ArrayList<String>) documentSnapshot.get("members");
-                PopulateLeagueMemberPoints();
-            }
-        });
+        //System.out.println(ListLeagues.leagueMembers);
+        //System.out.println(ListLeagues.leagueMemberPoints);
+        CreateHashmap();
+        System.out.println(league);
+        //combine leagueMembers and leagueMemberPoints into hashmap
+        //order the hashmap based on points of members
+        //hashmap -> listview
+
+
 
         test.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 //System.out.println(leagueSelected);
-                System.out.println(leagueMembers);
+                System.out.println(ListLeagues.leagueMembers);
             }
         });
 
         test2.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                System.out.println(leagueMembersPoints);
+                System.out.println(ListLeagues.leagueMemberPoints);
+                System.out.println(ListLeagues.leagueMemberPoints.size());
+                //CreateHashmap();
+
+                //System.out.println(league);
             }
         });
 
 
-
     }
 
-    private void PopulateLeagueMemberPoints() {
-        for (String member:leagueMembers){
-            db.collection("teams").document(member).get().addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
-                @Override
-                public void onComplete(@NonNull Task<DocumentSnapshot> task) {
-                    DocumentSnapshot ds = task.getResult();
-                    String points = ds.getString("overallPoints");
-                    leagueMembersPoints.add(points);
-                }
-            });
+    private void CreateHashmap(){
+        for (int i = 0 ; i < ListLeagues.leagueMembers.size(); i++){
+            league.put(ListLeagues.leagueMembers.get(i), ListLeagues.leagueMemberPoints.get(i));
         }
-
     }
+
 }
