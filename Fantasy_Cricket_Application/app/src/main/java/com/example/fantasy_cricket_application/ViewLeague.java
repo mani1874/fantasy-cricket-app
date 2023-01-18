@@ -3,11 +3,14 @@ package com.example.fantasy_cricket_application;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
+import android.widget.ImageView;
 import android.widget.ListView;
+import android.widget.TextView;
 
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
@@ -25,8 +28,8 @@ import java.util.stream.IntStream;
 
 public class ViewLeague extends AppCompatActivity {
 
-    private Button test;
-    private Button test2;
+    private ImageView homeButton;
+    private TextView leagueSelTV;
     private String leagueSelected;
     FirebaseFirestore db;
     ArrayList<String> leagueMembers;
@@ -42,10 +45,10 @@ public class ViewLeague extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_view_league);
 
-        test = findViewById(R.id.testButton);
-        test2 = findViewById(R.id.testButton2);
         leagueSelected = getIntent().getStringExtra("leagueSelected");
         db = FirebaseFirestore.getInstance();
+        homeButton = findViewById(R.id.homeButton);
+        leagueSelTV = findViewById(R.id.leagueSelectedTV);
         leagueMembers = new ArrayList<>();
         leagueMembersPoints = new ArrayList<>();
         league = new HashMap<>();
@@ -58,11 +61,7 @@ public class ViewLeague extends AppCompatActivity {
                 new ArrayList<String>()
         );
 
-
-        //System.out.println(ListLeagues.leagueMembers);
-        //System.out.println(ListLeagues.leagueMemberPoints);
         CreateHashmap();
-        //System.out.println(league);
 
         List<Map.Entry<String,Integer>> list = new ArrayList<>(league.entrySet());
         Collections.sort(list, new Comparator<Map.Entry<String, Integer>>() {
@@ -77,32 +76,21 @@ public class ViewLeague extends AppCompatActivity {
             String temp = (Integer.toString(i+1)) + "    " + list.get(i).toString();
             leagueArray.add(temp);
         }
-        //System.out.println(leagueArray);
+
         leagueAdapter.addAll(leagueArray);
         leagueLV.setAdapter(leagueAdapter);
 
-
-        test.setOnClickListener(new View.OnClickListener() {
+        homeButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                List<Map.Entry<String,Integer>> list = new ArrayList<>(league.entrySet());
-                Collections.sort(list, new Comparator<Map.Entry<String, Integer>>() {
-                    @Override
-                    public int compare(Map.Entry<String, Integer> e1, Map.Entry<String, Integer> e2) {
-                        return e2.getValue()- e1.getValue();
-                    }
-                });
+                Intent intent = new Intent(ViewLeague.this, HomeActivity.class);
+                startActivity(intent);
+                finish();
             }
         });
 
-        test2.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                System.out.println(ListLeagues.leagueMemberPoints);
-                System.out.println(ListLeagues.leagueMemberPoints.size());
-            }
-        });
-
+        String leagueSel = "You are viewing " + leagueSelected;
+        leagueSelTV.setText(leagueSel);
 
     }
 

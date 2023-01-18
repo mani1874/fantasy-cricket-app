@@ -10,6 +10,7 @@ import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.ImageButton;
+import android.widget.ImageView;
 import android.widget.ListView;
 
 import com.google.android.gms.tasks.OnCompleteListener;
@@ -29,6 +30,7 @@ public class ListLeagues extends AppCompatActivity {
     ArrayList<String> leagueNames;
     public static ArrayList<String> leagueMembers;
     public static ArrayList<String> leagueMemberPoints;
+    private ImageView homeBtn;
     private Button view;
     private ImageButton refreshLeague;
     FirebaseFirestore db;
@@ -39,10 +41,11 @@ public class ListLeagues extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_list_leagues);
-
+        this.setTitle("View league");
         leaguesLV = findViewById(R.id.leaguesLV);
         db = FirebaseFirestore.getInstance();
         emailID = LoginActivity.getEmail();
+        homeBtn = findViewById(R.id.homeBtn);
         view = findViewById(R.id.viewBtn);
         refreshLeague = findViewById(R.id.refreshLeagueBtn);
         leagueNames = new ArrayList<>();
@@ -86,6 +89,15 @@ public class ListLeagues extends AppCompatActivity {
                         leagueMembers = (ArrayList<String>) documentSnapshot.get("members");
                     }
                 });
+            }
+        });
+
+        homeBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(ListLeagues.this, HomeActivity.class);
+                startActivity(intent);
+                finish();
             }
         });
 
