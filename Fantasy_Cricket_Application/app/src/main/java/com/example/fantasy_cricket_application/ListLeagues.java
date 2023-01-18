@@ -86,27 +86,23 @@ public class ListLeagues extends AppCompatActivity {
                         leagueMembers = (ArrayList<String>) documentSnapshot.get("members");
                     }
                 });
-
-                //System.out.println(leagueMembers);
-                //Intent startIntent = new Intent(ListLeagues.this, ViewLeague.class);
-                //startIntent.putExtra("leagueSelected", p);
-                //startActivity(startIntent);
-                //finish();
-
             }
         });
 
         refreshLeague.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                PopulateLeagueMemberPoints();
+                try {
+                    PopulateLeagueMemberPoints();
+                } catch (InterruptedException e) {
+                    e.printStackTrace();
+                }
             }
         });
 
         view.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                //System.out.println(leagueMemberPoints);
                 Intent startIntent = new Intent(ListLeagues.this, ViewLeague.class);
                 startIntent.putExtra("leagueSelected", p);
                 startActivity(startIntent);
@@ -116,8 +112,9 @@ public class ListLeagues extends AppCompatActivity {
 
     }
 
-    private void PopulateLeagueMemberPoints() {
+    private void PopulateLeagueMemberPoints() throws InterruptedException {
         for (String member:leagueMembers){
+            Thread.sleep(500);
             db.collection("teams").document(member).get().addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
                 @Override
                 public void onComplete(@NonNull Task<DocumentSnapshot> task) {
