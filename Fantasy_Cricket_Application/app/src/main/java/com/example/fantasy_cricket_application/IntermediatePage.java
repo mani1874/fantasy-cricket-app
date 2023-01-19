@@ -31,7 +31,7 @@ public class IntermediatePage extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_intermediate_page);
-
+        this.setTitle("Birmingham Premier Fantasy League");
         createTeam = findViewById(R.id.createTeam);
         teamName = findViewById(R.id.teamNameEditText);
         emailID = getIntent().getStringExtra("emailID");
