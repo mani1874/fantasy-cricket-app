@@ -30,7 +30,7 @@ public class ListLeagues extends AppCompatActivity {
     ArrayList<String> leagueNames;
     public static ArrayList<String> leagueMembers;
     public static ArrayList<String> leagueMemberPoints;
-    private ImageView homeBtn;
+    private Button homeBackBtn;
     private Button view;
     private ImageButton refreshLeague;
     FirebaseFirestore db;
@@ -41,11 +41,11 @@ public class ListLeagues extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_list_leagues);
-        this.setTitle("View league");
+        this.setTitle("Select a league to view");
         leaguesLV = findViewById(R.id.leaguesLV);
         db = FirebaseFirestore.getInstance();
         emailID = LoginActivity.getEmail();
-        homeBtn = findViewById(R.id.homeBtn);
+        homeBackBtn = findViewById(R.id.homeViewLeagueBtn);
         view = findViewById(R.id.viewBtn);
         refreshLeague = findViewById(R.id.refreshLeagueBtn);
         leagueNames = new ArrayList<>();
@@ -92,7 +92,7 @@ public class ListLeagues extends AppCompatActivity {
             }
         });
 
-        homeBtn.setOnClickListener(new View.OnClickListener() {
+        homeBackBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 Intent intent = new Intent(ListLeagues.this, HomeActivity.class);
