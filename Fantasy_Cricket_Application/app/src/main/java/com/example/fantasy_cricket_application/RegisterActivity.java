@@ -12,6 +12,7 @@ import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Spinner;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import com.google.android.gms.tasks.OnCompleteListener;
@@ -36,6 +37,7 @@ public class RegisterActivity extends AppCompatActivity implements AdapterView.O
     private Spinner spinner;
     private String spinnerChoice;
     private Button registerButton;
+    private TextView alreadyAccount;
     private List<String> leagues = new ArrayList<>();
     private FirebaseAuth auth;
     private FirebaseFirestore db;
@@ -51,6 +53,7 @@ public class RegisterActivity extends AppCompatActivity implements AdapterView.O
         email = findViewById(R.id.email);
         password = findViewById(R.id.password);
         registerButton = findViewById(R.id.registerButton2);
+        alreadyAccount = findViewById(R.id.alreadyAccount);
         auth = FirebaseAuth.getInstance();
         spinner = findViewById(R.id.teamSpinner);
         db = FirebaseFirestore.getInstance();
@@ -78,6 +81,15 @@ public class RegisterActivity extends AppCompatActivity implements AdapterView.O
                     registerUser(txt_email, txt_password, txt_name, txt_surname, spinnerChoice, leagues);
                 }
 
+            }
+        });
+
+        alreadyAccount.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(RegisterActivity.this, MainActivity.class);
+                startActivity(intent);
+                finish();
             }
         });
 

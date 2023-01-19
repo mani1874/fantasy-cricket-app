@@ -10,7 +10,11 @@
         android:id="@+id/logoutButton"
         android:layout_width="146dp"
         android:layout_height="68dp"
-        android:text="logOut"
+        android:background="@drawable/round_btn"
+        android:fontFamily="@font/work_sans"
+        android:text="Log Out"
+        android:textAllCaps="false"
+        android:textSize="16sp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.826"
@@ -25,10 +29,10 @@
         android:text="TextView"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.157"
+        app:layout_constraintHorizontal_bias="0.054"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.101" />
+        app:layout_constraintVertical_bias="0.327" />
 
     <TextView
         android:id="@+id/textView5"
@@ -37,10 +41,10 @@
         android:text="TextView"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.156"
+        app:layout_constraintHorizontal_bias="0.945"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.313" />
+        app:layout_constraintVertical_bias="0.327" />
 
     <TextView
         android:id="@+id/textView10"
@@ -49,10 +53,9 @@
         android:text="TextView"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.856"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.1" />
+        app:layout_constraintVertical_bias="0.327" />
 
     <TextView
         android:id="@+id/textView6"
@@ -61,10 +64,10 @@
         android:text="Overall Points "
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.844"
+        app:layout_constraintHorizontal_bias="0.494"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.197" />
+        app:layout_constraintVertical_bias="0.417" />
 
     <TextView
         android:id="@+id/textView11"
@@ -73,10 +76,10 @@
         android:text="GW Points "
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.143"
+        app:layout_constraintHorizontal_bias="0.034"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.196" />
+        app:layout_constraintVertical_bias="0.417" />
 
     <TextView
         android:id="@+id/textView7"
@@ -85,16 +88,20 @@
         android:text="AVG GW Points"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.158"
+        app:layout_constraintHorizontal_bias="0.952"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.411" />
+        app:layout_constraintVertical_bias="0.418" />
 
     <Button
         android:id="@+id/pickTeamBtn"
         android:layout_width="146dp"
         android:layout_height="68dp"
-        android:text="PICK TEAM"
+        android:background="@drawable/round_btn"
+        android:fontFamily="@font/work_sans"
+        android:text="Select team"
+        android:textAllCaps="false"
+        android:textSize="16sp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.154"
@@ -106,7 +113,11 @@
         android:id="@+id/viewLeagueBtn"
         android:layout_width="146dp"
         android:layout_height="68dp"
-        android:text="VIEW LEAGUE"
+        android:background="@drawable/round_btn"
+        android:fontFamily="@font/work_sans"
+        android:text="View League"
+        android:textAllCaps="false"
+        android:textSize="16sp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.147"
@@ -118,7 +129,11 @@
         android:id="@+id/button4"
         android:layout_width="146dp"
         android:layout_height="68dp"
-        android:text="GAMEWEEK POINTS"
+        android:background="@drawable/round_btn"
+        android:fontFamily="@font/work_sans"
+        android:text="View GW Points"
+        android:textAllCaps="false"
+        android:textSize="16sp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.826"
@@ -130,7 +145,11 @@
         android:id="@+id/transfersBtn"
         android:layout_width="148dp"
         android:layout_height="66dp"
-        android:text="TRANSFERS"
+        android:background="@drawable/round_btn"
+        android:fontFamily="@font/work_sans"
+        android:text="Transfers"
+        android:textAllCaps="false"
+        android:textSize="16sp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.84"
@@ -142,7 +161,11 @@
         android:id="@+id/joinLeague"
         android:layout_width="148dp"
         android:layout_height="68dp"
-        android:text="JOIN LEAGUE"
+        android:background="@drawable/round_btn"
+        android:fontFamily="@font/work_sans"
+        android:text="Join League"
+        android:textAllCaps="false"
+        android:textSize="16sp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.14"
@@ -154,7 +177,11 @@
         android:id="@+id/createLeagueBtn"
         android:layout_width="146dp"
         android:layout_height="68dp"
-        android:text="CREATE LEAGUE"
+        android:background="@drawable/round_btn"
+        android:fontFamily="@font/work_sans"
+        android:text="Create League"
+        android:textAllCaps="false"
+        android:textSize="16sp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.841"
@@ -166,12 +193,30 @@
         android:id="@+id/scoutPicks"
         android:layout_width="146dp"
         android:layout_height="68dp"
-        android:text="SCOUT PICKS"
+        android:background="@drawable/round_btn"
+        android:fontFamily="@font/work_sans"
+        android:text="Scout Picks"
+        android:textAllCaps="false"
+        android:textSize="16sp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.154"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintVertical_bias="0.957" />
+
+    <TextView
+        android:id="@+id/loggedName"
+        android:layout_width="360dp"
+        android:layout_height="40dp"
+        android:fontFamily="@font/work_sans"
+        android:text="TextView"
+        android:textAlignment="center"
+        android:textSize="16sp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.023" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -28,6 +28,7 @@ public class HomeActivity extends AppCompatActivity {
     private Button pickTeam;
     private Button transfers;
     private Button viewLeagueBtn;
+    private TextView loggedNameTV;
     FirebaseFirestore db;
     public static ArrayList<String> playersList;
 
@@ -35,7 +36,7 @@ public class HomeActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_home);
-
+        this.setTitle("Home");
         createLeagueBtn = findViewById(R.id.createLeagueBtn);
         logout = findViewById(R.id.logoutButton);
         joinLeague = findViewById(R.id.joinLeague);
@@ -43,6 +44,7 @@ public class HomeActivity extends AppCompatActivity {
         pickTeam = findViewById(R.id.pickTeamBtn);
         transfers = findViewById(R.id.transfersBtn);
         viewLeagueBtn = findViewById(R.id.viewLeagueBtn);
+        loggedNameTV = findViewById(R.id.loggedName);
         db = FirebaseFirestore.getInstance();
         playersList = new ArrayList<String>();
 
@@ -53,6 +55,9 @@ public class HomeActivity extends AppCompatActivity {
                 IntermediatePage.budget = ds.getString("teamBudget");
             }
         });
+
+        String homeMsg = "Logged in as: " + LoginActivity.getEmail();
+        loggedNameTV.setText(homeMsg);
 
         createLeagueBtn.setOnClickListener(new View.OnClickListener() {
             @Override
