@@ -60,9 +60,9 @@ public class ViewLeague extends AppCompatActivity {
                 R.id.leagueNameTV,
                 new ArrayList<String>()
         );
+        this.setTitle(leagueSelected);
 
         CreateHashmap();
-
         List<Map.Entry<String,Integer>> list = new ArrayList<>(league.entrySet());
         Collections.sort(list, new Comparator<Map.Entry<String, Integer>>() {
             @Override

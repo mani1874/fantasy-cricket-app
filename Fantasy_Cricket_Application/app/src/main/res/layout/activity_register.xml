@@ -8,8 +8,8 @@
 
     <EditText
         android:id="@+id/email"
-        android:layout_width="403dp"
-        android:layout_height="48dp"
+        android:layout_width="413dp"
+        android:layout_height="50dp"
         android:ems="10"
         android:inputType="textEmailAddress"
         app:layout_constraintBottom_toBottomOf="parent"
@@ -17,7 +17,21 @@
         app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.439" />
+        app:layout_constraintVertical_bias="0.516" />
+
+    <TextView
+        android:id="@+id/emailTextView"
+        android:layout_width="62dp"
+        android:layout_height="33dp"
+        android:fontFamily="@font/work_sans"
+        android:text="Email"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.458" />
 
     <EditText
         android:id="@+id/password"
@@ -27,28 +41,15 @@
         android:inputType="textPassword"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.74" />
-
-    <TextView
-        android:id="@+id/emailTextView"
-        android:layout_width="62dp"
-        android:layout_height="33dp"
-        android:text="Email"
-        android:textStyle="bold"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.0"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.382" />
+        app:layout_constraintVertical_bias="0.827" />
 
     <TextView
         android:id="@+id/passwordTextView"
         android:layout_width="82dp"
         android:layout_height="42dp"
+        android:fontFamily="@font/work_sans"
         android:text="Password"
         android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="parent"
@@ -56,48 +57,66 @@
         app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.664" />
+        app:layout_constraintVertical_bias="0.747" />
 
     <Button
         android:id="@+id/registerButton2"
-        android:layout_width="350dp"
-        android:layout_height="69dp"
-        android:text="Register"
+        android:layout_width="387dp"
+        android:layout_height="55dp"
+        android:background="@drawable/round_btn"
+        android:fontFamily="@font/work_sans"
+        android:text="Sign Up"
+        android:textSize="20sp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.524"
+        app:layout_constraintHorizontal_bias="0.333"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.942" />
-
-    <TextView
-        android:id="@+id/nameTextView"
-        android:layout_width="58dp"
-        android:layout_height="32dp"
-        android:text="Name"
-        android:textStyle="bold"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.0"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.104" />
+        app:layout_constraintVertical_bias="0.975" />
 
     <EditText
         android:id="@+id/name"
-        android:layout_width="406dp"
-        android:layout_height="45dp"
+        android:layout_width="413dp"
+        android:layout_height="50dp"
         android:ems="10"
         android:inputType="textPersonName"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.153" />
+        app:layout_constraintVertical_bias="0.243" />
+
+    <TextView
+        android:id="@+id/nameTextView"
+        android:layout_width="58dp"
+        android:layout_height="32dp"
+        android:fontFamily="@font/work_sans"
+        android:text="Name"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.005"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.193" />
+
+    <EditText
+        android:id="@+id/surname"
+        android:layout_width="413dp"
+        android:layout_height="50dp"
+        android:ems="10"
+        android:inputType="textPersonName"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.387" />
 
     <TextView
         android:id="@+id/surnameTextView"
-        android:layout_width="58dp"
+        android:layout_width="70dp"
         android:layout_height="40dp"
+        android:fontFamily="@font/work_sans"
         android:text="Surname"
         android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="parent"
@@ -105,25 +124,24 @@
         app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.243" />
+        app:layout_constraintVertical_bias="0.329" />
 
-    <EditText
-        android:id="@+id/surname"
-        android:layout_width="406dp"
-        android:layout_height="42dp"
-        android:ems="10"
-        android:inputType="textPersonName"
+    <Spinner
+        android:id="@+id/teamSpinner"
+        android:layout_width="413dp"
+        android:layout_height="45dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.3" />
+        app:layout_constraintVertical_bias="0.647" />
 
     <TextView
         android:id="@+id/teamTextView"
         android:layout_width="46dp"
         android:layout_height="35dp"
+        android:fontFamily="@font/work_sans"
         android:text="Team"
         android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="parent"
@@ -131,17 +149,21 @@
         app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.525" />
+        app:layout_constraintVertical_bias="0.59" />
 
-    <Spinner
-        android:id="@+id/teamSpinner"
-        android:layout_width="406dp"
-        android:layout_height="42dp"
+    <TextView
+        android:id="@+id/textView20"
+        android:layout_width="383dp"
+        android:layout_height="70dp"
+        android:fontFamily="@font/work_sans"
+        android:text="Please sign up with name, email, team and password"
+        android:textAllCaps="false"
+        android:textSize="20sp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintHorizontal_bias="0.428"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.582" />
+        app:layout_constraintVertical_bias="0.043" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

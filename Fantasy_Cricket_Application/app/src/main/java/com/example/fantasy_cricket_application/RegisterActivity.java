@@ -45,7 +45,7 @@ public class RegisterActivity extends AppCompatActivity implements AdapterView.O
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_register);
-
+        this.setTitle("Sign Up");
         name = findViewById(R.id.name);
         surname = findViewById(R.id.surname);
         email = findViewById(R.id.email);
