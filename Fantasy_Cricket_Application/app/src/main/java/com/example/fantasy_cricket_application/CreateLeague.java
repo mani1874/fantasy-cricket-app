@@ -8,6 +8,8 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ImageView;
+import android.widget.Toast;
 
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
@@ -27,7 +29,8 @@ public class CreateLeague extends AppCompatActivity {
 
     private EditText leagueName;
     private Button createLeague;
-    private Button backButton;
+    private Button createLeagueBackBtn;
+    private ImageView createLeagueBack;
     private String owner = LoginActivity.getEmail();
     private List<String> membersArray = new ArrayList<>();
     private FirebaseFirestore db;
@@ -36,10 +39,11 @@ public class CreateLeague extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_create_league);
-
+        this.setTitle("Create league");
         leagueName = findViewById(R.id.nameEditText);
         createLeague = findViewById(R.id.createLeagueButton);
-        backButton = findViewById(R.id.createLeagueBack);
+        createLeagueBackBtn = findViewById(R.id.createLeagueBackBtn);
+        createLeagueBack = findViewById(R.id.createLeagueBackIV);
         membersArray.add(owner);
         db = FirebaseFirestore.getInstance();
 
@@ -49,15 +53,28 @@ public class CreateLeague extends AppCompatActivity {
             public void onClick(View view) {
                 String txt_leagueName = leagueName.getText().toString();
                 //Toast.makeText(CreateLeague.this, txt_leagueName, Toast.LENGTH_SHORT).show();
-                saveLeague(txt_leagueName, owner, membersArray);
-                updateLeagueCode(txt_leagueName);
-                updateUsersLeagues(owner, txt_leagueName);
+                if (txt_leagueName.isEmpty()){
+                    Toast.makeText(CreateLeague.this, "Please enter a league name", Toast.LENGTH_SHORT).show();
+                }
+                else{
+                    saveLeague(txt_leagueName, owner, membersArray);
+                    updateLeagueCode(txt_leagueName);
+                    updateUsersLeagues(owner, txt_leagueName);
+                    startActivity(new Intent(CreateLeague.this, HomeActivity.class));
+                    finish();
+                }
+            }
+        });
+
+        createLeagueBackBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
                 startActivity(new Intent(CreateLeague.this, HomeActivity.class));
                 finish();
             }
         });
 
-        backButton.setOnClickListener(new View.OnClickListener() {
+        createLeagueBack.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 startActivity(new Intent(CreateLeague.this, HomeActivity.class));
