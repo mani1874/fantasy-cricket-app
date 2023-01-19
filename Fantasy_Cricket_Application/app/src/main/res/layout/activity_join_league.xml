@@ -8,50 +8,56 @@
 
     <TextView
         android:id="@+id/textView9"
-        android:layout_width="157dp"
-        android:layout_height="34dp"
-        android:text="JOIN LEAGUE"
+        android:layout_width="224dp"
+        android:layout_height="55dp"
+        android:fontFamily="@font/work_sans"
+        android:text="League code"
+        android:textAlignment="center"
         android:textSize="24sp"
         android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.539"
+        app:layout_constraintHorizontal_bias="0.497"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.022" />
+        app:layout_constraintVertical_bias="0.473" />
 
     <TextView
         android:id="@+id/textView12"
-        android:layout_width="152dp"
-        android:layout_height="48dp"
-        android:text="LEAGUE CODE"
+        android:layout_width="370dp"
+        android:layout_height="58dp"
+        android:fontFamily="@font/work_sans"
+        android:text="Please enter the code of the league you want to join"
         android:textSize="20sp"
         android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintHorizontal_bias="0.219"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.339" />
+        app:layout_constraintVertical_bias="0.356" />
 
     <EditText
         android:id="@+id/leagueCodeEntry"
-        android:layout_width="253dp"
+        android:layout_width="392dp"
         android:layout_height="50dp"
         android:ems="10"
         android:inputType="textPersonName"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.962"
-        app:layout_constraintStart_toStartOf="@+id/textView12"
+        app:layout_constraintHorizontal_bias="0.473"
+        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.34" />
+        app:layout_constraintVertical_bias="0.584" />
 
     <Button
         android:id="@+id/joinLeagueBtn"
-        android:layout_width="144dp"
-        android:layout_height="73dp"
-        android:text="JOIN"
+        android:layout_width="391dp"
+        android:layout_height="45dp"
+        android:background="@drawable/round_btn"
+        android:fontFamily="@font/work_sans"
+        android:text="Join"
+        android:textAllCaps="false"
         android:textSize="20sp"
         android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="parent"
@@ -59,17 +65,32 @@
         app:layout_constraintHorizontal_bias="0.498"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.65" />
+        app:layout_constraintVertical_bias="0.702" />
 
     <Button
         android:id="@+id/joinLeagueBack"
-        android:layout_width="90dp"
-        android:layout_height="43dp"
-        android:text="BACK"
+        android:layout_width="391dp"
+        android:layout_height="45dp"
+        android:background="@drawable/round_btn"
+        android:fontFamily="@font/work_sans"
+        android:text="Back"
+        android:textAllCaps="false"
+        android:textSize="20sp"
+        android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.049"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="@+id/textView9"
-        app:layout_constraintVertical_bias="0.976" />
+        app:layout_constraintVertical_bias="0.612" />
+
+    <ImageView
+        android:id="@+id/imageView"
+        android:layout_width="198dp"
+        android:layout_height="162dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.061"
+        app:srcCompat="@drawable/newlogo" />
 </androidx.constraintlayout.widget.ConstraintLayout>

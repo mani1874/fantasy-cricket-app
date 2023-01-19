@@ -33,7 +33,7 @@ public class JoinLeague extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_join_league);
-
+        this.setTitle("Join league");
         leagueCodeEntry = findViewById(R.id.leagueCodeEntry);
         joinLeague = findViewById(R.id.joinLeagueBtn);
         backButton = findViewById(R.id.joinLeagueBack);
