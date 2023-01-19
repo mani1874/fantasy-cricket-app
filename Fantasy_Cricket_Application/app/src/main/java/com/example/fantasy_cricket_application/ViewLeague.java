@@ -28,8 +28,8 @@ import java.util.stream.IntStream;
 
 public class ViewLeague extends AppCompatActivity {
 
-    private ImageView homeButton;
-    private TextView leagueSelTV;
+    private Button homeButton1;
+    //private TextView leagueSelTV;
     private String leagueSelected;
     FirebaseFirestore db;
     ArrayList<String> leagueMembers;
@@ -47,8 +47,8 @@ public class ViewLeague extends AppCompatActivity {
 
         leagueSelected = getIntent().getStringExtra("leagueSelected");
         db = FirebaseFirestore.getInstance();
-        homeButton = findViewById(R.id.homeButton);
-        leagueSelTV = findViewById(R.id.leagueSelectedTV);
+        homeButton1 = findViewById(R.id.backViewLeagueBtn);
+        //leagueSelTV = findViewById(R.id.leagueSelectedTV);
         leagueMembers = new ArrayList<>();
         leagueMembersPoints = new ArrayList<>();
         league = new HashMap<>();
@@ -80,7 +80,7 @@ public class ViewLeague extends AppCompatActivity {
         leagueAdapter.addAll(leagueArray);
         leagueLV.setAdapter(leagueAdapter);
 
-        homeButton.setOnClickListener(new View.OnClickListener() {
+        homeButton1.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 Intent intent = new Intent(ViewLeague.this, HomeActivity.class);
@@ -89,8 +89,8 @@ public class ViewLeague extends AppCompatActivity {
             }
         });
 
-        String leagueSel = "You are viewing " + leagueSelected;
-        leagueSelTV.setText(leagueSel);
+        //String leagueSel = "You are viewing " + leagueSelected;
+        //leagueSelTV.setText(leagueSel);
 
     }
 
