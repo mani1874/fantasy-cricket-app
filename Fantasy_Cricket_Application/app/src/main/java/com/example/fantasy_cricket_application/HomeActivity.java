@@ -29,6 +29,10 @@ public class HomeActivity extends AppCompatActivity {
     private Button transfers;
     private Button viewLeagueBtn;
     private TextView loggedNameTV;
+    private TextView gwPoints;
+    private TextView overallPoints;
+    private String strGWPoints;
+    private String strOverallPoints;
     FirebaseFirestore db;
     public static ArrayList<String> playersList;
 
@@ -45,6 +49,8 @@ public class HomeActivity extends AppCompatActivity {
         transfers = findViewById(R.id.transfersBtn);
         viewLeagueBtn = findViewById(R.id.viewLeagueBtn);
         loggedNameTV = findViewById(R.id.loggedName);
+        gwPoints = findViewById(R.id.gwPointsTV);
+        overallPoints = findViewById(R.id.overallPointsTV);
         db = FirebaseFirestore.getInstance();
         playersList = new ArrayList<String>();
 
@@ -53,8 +59,13 @@ public class HomeActivity extends AppCompatActivity {
             public void onComplete(@NonNull Task<DocumentSnapshot> task) {
                 DocumentSnapshot ds = task.getResult();
                 IntermediatePage.budget = ds.getString("teamBudget");
+                strGWPoints = ds.getString("gwPoints");
+                strOverallPoints = ds.getString("overallPoints");
+                gwPoints.setText(strGWPoints);
+                overallPoints.setText(strOverallPoints);
             }
         });
+
 
         String homeMsg = "Logged in as: " + LoginActivity.getEmail();
         loggedNameTV.setText(homeMsg);
@@ -88,7 +99,9 @@ public class HomeActivity extends AppCompatActivity {
         scoutPicks.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Toast.makeText(HomeActivity.this, playersList.get(4), Toast.LENGTH_SHORT).show();
+                //Toast.makeText(HomeActivity.this, playersList.get(4), Toast.LENGTH_SHORT).show();
+                System.out.println(strGWPoints);
+                System.out.println(strOverallPoints);
             }
         });
 
