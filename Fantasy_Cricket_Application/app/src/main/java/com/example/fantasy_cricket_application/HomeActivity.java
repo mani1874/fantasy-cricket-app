@@ -40,7 +40,7 @@ public class HomeActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_home);
-        this.setTitle("Home");
+        this.setTitle("Home"); //setting title of page
         createLeagueBtn = findViewById(R.id.createLeagueBtn);
         logout = findViewById(R.id.logoutButton);
         joinLeague = findViewById(R.id.joinLeague);

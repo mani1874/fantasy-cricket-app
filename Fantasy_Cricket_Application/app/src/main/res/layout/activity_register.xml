@@ -8,13 +8,13 @@
 
     <EditText
         android:id="@+id/email"
-        android:layout_width="413dp"
-        android:layout_height="50dp"
+        android:layout_width="398dp"
+        android:layout_height="48dp"
         android:ems="10"
         android:inputType="textEmailAddress"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="1.0"
+        app:layout_constraintHorizontal_bias="0.769"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintVertical_bias="0.43" />
@@ -102,16 +102,16 @@
 
     <EditText
         android:id="@+id/surname"
-        android:layout_width="413dp"
-        android:layout_height="50dp"
+        android:layout_width="398dp"
+        android:layout_height="48dp"
         android:ems="10"
         android:inputType="textPersonName"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="1.0"
+        app:layout_constraintHorizontal_bias="0.461"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.306" />
+        app:layout_constraintVertical_bias="0.308" />
 
     <TextView
         android:id="@+id/surnameTextView"
