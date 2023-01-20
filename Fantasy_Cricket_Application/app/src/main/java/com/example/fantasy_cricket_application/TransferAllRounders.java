@@ -41,7 +41,7 @@ public class TransferAllRounders extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_transfer_all_rounders);
-
+        this.setTitle("Transfer all rounder");
         allRounderLV = findViewById(R.id.transferAllRoundersLV);
         db = FirebaseFirestore.getInstance();
         allRounderSelected = getIntent().getStringExtra("allRounderSelected");

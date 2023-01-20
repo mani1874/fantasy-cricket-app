@@ -72,7 +72,7 @@ public class TransfersPage extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_transfers_page);
-
+        this.setTitle("Make transfers");
         teamName = findViewById(R.id.teamNameTV);
         txtCost = findViewById(R.id.costTV);
         txtBudget = findViewById(R.id.budgetTV);
@@ -118,7 +118,9 @@ public class TransfersPage extends AppCompatActivity {
                 DocumentSnapshot ds = task.getResult();
                 //IntermediatePage.budget = ds.getString("teamBudget");
                 txtBudget.setText(ds.getString("teamBudget"));
-                teamName.setText(ds.getString("teamName"));
+                String tName = ds.getString("teamName");
+                tName = "Transfers for " + tName;
+                teamName.setText(tName);
                 //txtBudget.invalidate();
                 //txtBudget.requestLayout();
             }

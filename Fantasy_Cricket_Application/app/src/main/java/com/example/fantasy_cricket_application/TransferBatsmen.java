@@ -31,7 +31,7 @@ import java.util.Map;
 
 public class TransferBatsmen extends AppCompatActivity {
 
-    private Button testBtn;
+    //private Button testBtn;
     private String batsmenSelected;
     FirebaseFirestore db;
     private ListView transferBatsmenLV;
@@ -44,8 +44,8 @@ public class TransferBatsmen extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_transfer_batsmen);
-
-        testBtn = findViewById(R.id.testBtn);
+        this.setTitle("Transfer batsman");
+        //testBtn = findViewById(R.id.testBtn);
         batsmenSelected = getIntent().getStringExtra("batsmenSelected");
 
         db = FirebaseFirestore.getInstance();
@@ -84,12 +84,6 @@ public class TransferBatsmen extends AppCompatActivity {
             }
         });
 
-        testBtn.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                Toast.makeText(TransferBatsmen.this, IntermediatePage.budget, Toast.LENGTH_SHORT).show();
-            }
-        });
     }
 
     private void updateBudget(String selectedPlayer){

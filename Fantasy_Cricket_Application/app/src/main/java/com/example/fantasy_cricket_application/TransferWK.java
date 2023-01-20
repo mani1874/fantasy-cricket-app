@@ -41,7 +41,7 @@ public class TransferWK extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_transfer_wk);
-
+        this.setTitle("Transfer wicket keeper");
         wicketKeeperLV = findViewById(R.id.transferWKLV);
         db = FirebaseFirestore.getInstance();
         wicketKeeperSelected = getIntent().getStringExtra("wicketKeeperSelected");

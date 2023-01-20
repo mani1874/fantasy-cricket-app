@@ -41,7 +41,7 @@ public class TransferBowlers extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_transfer_bowlers);
-
+        this.setTitle("Transfer bowler");
         transferBowlersLV = findViewById(R.id.transferBowlerLV);
         db = FirebaseFirestore.getInstance();
         bowlerSelected = getIntent().getStringExtra("bowlerSelected");
