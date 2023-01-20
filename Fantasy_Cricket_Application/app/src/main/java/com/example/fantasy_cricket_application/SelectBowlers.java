@@ -42,7 +42,7 @@ public class SelectBowlers extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_select_bowlers);
-
+        this.setTitle("Select bowler");
         bowlersLV = findViewById(R.id.bowlerLV);
         db = FirebaseFirestore.getInstance();
         bowlerSelected = getIntent().getStringExtra("bowlerSelected");

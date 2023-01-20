@@ -43,7 +43,7 @@ public class SelectAllRounders extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_select_allrounders);
-
+        this.setTitle("Select all rounder");
         allRounderLV = findViewById(R.id.allroundersLV);
         //selectBatsman = findViewById(R.id.selectBatsman);
         db = FirebaseFirestore.getInstance();

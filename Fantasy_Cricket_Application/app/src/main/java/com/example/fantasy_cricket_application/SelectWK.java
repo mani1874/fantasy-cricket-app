@@ -42,7 +42,7 @@ public class SelectWK extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_select_wk);
-
+        this.setTitle("Select wicket keeper");
         wicketKeeperLV = findViewById(R.id.wicketKeeperLV);
         db = FirebaseFirestore.getInstance();
         wicketKeeperSelected = getIntent().getStringExtra("wicketKeeperSelected");
