@@ -166,7 +166,6 @@ public class TransfersPage extends AppCompatActivity {
         });
 
         //cost = calculateCost();
-        //System.out.println(cost);
         cost = "0";
         //grab the data of team from db
         setBatsmenData();

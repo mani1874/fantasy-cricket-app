@@ -100,8 +100,12 @@ public class HomeActivity extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 //Toast.makeText(HomeActivity.this, playersList.get(4), Toast.LENGTH_SHORT).show();
-                System.out.println(strGWPoints);
-                System.out.println(strOverallPoints);
+                //System.out.println(strGWPoints);
+                //System.out.println(strOverallPoints);
+
+                startActivity(new Intent(HomeActivity.this, AdminHome.class));
+                finish();
+
             }
         });
 
