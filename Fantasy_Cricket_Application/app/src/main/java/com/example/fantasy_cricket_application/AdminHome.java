@@ -162,6 +162,7 @@ public class AdminHome extends AppCompatActivity {
                         if (task.isSuccessful()){
                             for (QueryDocumentSnapshot document : task.getResult()){
                                 nameAR = (String) document.get("name");
+                                System.out.println(nameAR);
                                 updateARPoints(nameAR);
                             }
                         }
