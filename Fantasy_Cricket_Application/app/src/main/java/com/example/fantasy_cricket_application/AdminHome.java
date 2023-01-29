@@ -27,15 +27,26 @@ public class AdminHome extends AppCompatActivity {
     private Button updateWK;
     private Button updateAR;
     private Button nextGWBtn;
+    private Button updateTeamsButton;
+    private Button updateGWPointsBtn;
     FirebaseFirestore db;
     ArrayList<String> players;
     ArrayList<String> playersBowlers;
     ArrayList<String> playersWKs;
     ArrayList<String> playersAllRounders;
+    ArrayList<String> batsmen, bowlers, allRounders, wicketKeepers;
+    ArrayList<Integer> arrBatPoints = new ArrayList<>();
+    ArrayList<Integer> arrBowlPoints = new ArrayList<>();
+    ArrayList<Integer> arrARPoints = new ArrayList<>();
+    ArrayList<Integer> arrWKPoints = new ArrayList<>();
     private String runs, sixes, fours, twos;
     private String wickets, maidens, wicket_maidens;
     private String catches, stumpings, runOuts, played;
     private String arRuns, arWickets, arCatches;
+    private String allRounder1, allRounder2, allRounder3, batsmen1, batsmen2, batsmen3, batsmen4, bowler1, bowler2, bowler3, wicketKeeper;
+    private String arPoints, batPoints, bowlPoints, wkPoints;
+    public int intBatPoints;
+    public int intBowlPoints;
     private String gwPointsBat;
     private String gwPointsBowlers;
     private String gwPointsWK;
@@ -45,6 +56,10 @@ public class AdminHome extends AppCompatActivity {
     private String nameWK;
     private String nameAR;
     public String gameweekNo;
+    public int numPoints = 0; //used for batsmen
+    public int numBowlPoints = 0;
+    public int numARPoints = 0;
+    public int numWKPoints = 0;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -60,6 +75,8 @@ public class AdminHome extends AppCompatActivity {
         updateWK = findViewById(R.id.updateWKBtn);
         updateAR = findViewById(R.id.updateARBtn);
         nextGWBtn = findViewById(R.id.nextGWBtn);
+        updateTeamsButton = findViewById(R.id.updateTeamsBtn);
+        updateGWPointsBtn = findViewById(R.id.randomBtn1);
         db = FirebaseFirestore.getInstance();
 
         db.collection("user").whereEqualTo("email", "admin@hotmail.com").get().addOnCompleteListener(new OnCompleteListener<QuerySnapshot>() {
@@ -70,12 +87,49 @@ public class AdminHome extends AppCompatActivity {
             }
         });
 
+        updateGWPointsBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                /*System.out.println(arrBatPoints);
+                System.out.println(arrBowlPoints);
+                System.out.println(arrARPoints);
+                System.out.println(arrWKPoints);
+                System.out.println(arrBatPoints.get(0)+arrBowlPoints.get(0)+arrARPoints.get(0)+arrWKPoints.get(0));*/
+                db.collection("teams").get().addOnCompleteListener(new OnCompleteListener<QuerySnapshot>() {
+                    @Override
+                    public void onComplete(@NonNull Task<QuerySnapshot> task) {
+                        if (task.isSuccessful()){
+                            int i = 0;
+                            for (QueryDocumentSnapshot document : task.getResult()){
+                                try {
+                                    Thread.sleep(500);
+                                } catch (InterruptedException e) {
+                                    e.printStackTrace();
+                                }
+                                String tName = (String) document.get("teamName");
+                                String id = document.getId();
+                                int pointsTally = 0;
+                                if (tName.equals("admin123")){
+                                    continue;
+                                }
+                                pointsTally = arrBatPoints.get(i)+arrBowlPoints.get(i)+arrARPoints.get(i)+arrWKPoints.get(i);
+                                db.collection("teams").document(id).update("gwPoints",pointsTally);
+                                i++;
+                            }
+                        }
+                    }
+                });
+            }
+        });
+
         nextGWBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 int x = Integer.parseInt(gameweekNo) + 1;
                 gameweekNo = Integer.toString(x);
                 db.collection("user").document("bC23QwohqghsECqq2w6T").update("gameweekNo",gameweekNo);
+                //need to reset all chips
+
                 //need to reset all player points to 0
                 /*db.collection("players").get().addOnCompleteListener(new OnCompleteListener<QuerySnapshot>() {
                     @Override
@@ -172,6 +226,94 @@ public class AdminHome extends AppCompatActivity {
             }
         });
 
+        updateTeamsButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                db.collection("teams").get().addOnCompleteListener(new OnCompleteListener<QuerySnapshot>() {
+                    @Override
+                    public void onComplete(@NonNull Task<QuerySnapshot> task) {
+                        if (task.isSuccessful()){
+                            for (QueryDocumentSnapshot document : task.getResult()){
+                                try {
+                                    Thread.sleep(500);
+                                } catch (InterruptedException e) {
+                                    e.printStackTrace();
+                                }
+                                String teamName = (String) document.get("teamName");
+                                if (teamName.equals("admin123")){
+                                    continue;
+                                }
+                                /*if ((teamName.equals("bangerTeam"))||(teamName.equals("TeamBenn"))||(teamName.equals("teamCatterall"))){
+                                    allRounder1 = (String) document.get("allRounder1");
+                                    allRounder2 = (String) document.get("allRounder2");
+                                    allRounder3 = (String) document.get("allRounder3");
+                                    batsmen1 = (String) document.get("batsmen1");
+                                    batsmen2 = (String) document.get("batsmen2");
+                                    batsmen3 = (String) document.get("batsmen3");
+                                    batsmen4 = (String) document.get("batsmen4");
+                                    bowler1 = (String) document.get("bowler1");
+                                    bowler2 = (String) document.get("bowler2");
+                                    bowler3 = (String) document.get("bowler3");
+                                    wicketKeeper = (String) document.get("wicketKeeper");
+                                    allRounders = new ArrayList<String>(Arrays.asList(allRounder1, allRounder2, allRounder3));
+                                    batsmen = new ArrayList<String>(Arrays.asList(batsmen1, batsmen2, batsmen3, batsmen4));
+                                    bowlers = new ArrayList<String>(Arrays.asList(bowler1, bowler2, bowler3));
+                                    wicketKeepers = new ArrayList<String>(Arrays.asList(wicketKeeper));
+
+                                    //batPoints = CalculateBatPoints(batsmen);
+                                    try {
+                                        numPoints = Integer.parseInt(CalculateBatPoints(batsmen));
+                                    } catch (InterruptedException e) {
+                                        e.printStackTrace();
+                                    }
+                                }*/
+                                allRounder1 = (String) document.get("allRounder1");
+                                allRounder2 = (String) document.get("allRounder2");
+                                allRounder3 = (String) document.get("allRounder3");
+                                batsmen1 = (String) document.get("batsmen1");
+                                batsmen2 = (String) document.get("batsmen2");
+                                batsmen3 = (String) document.get("batsmen3");
+                                batsmen4 = (String) document.get("batsmen4");
+                                bowler1 = (String) document.get("bowler1");
+                                bowler2 = (String) document.get("bowler2");
+                                bowler3 = (String) document.get("bowler3");
+                                wicketKeeper = (String) document.get("wicketKeeper");
+                                allRounders = new ArrayList<String>(Arrays.asList(allRounder1, allRounder2, allRounder3));
+                                batsmen = new ArrayList<String>(Arrays.asList(batsmen1, batsmen2, batsmen3, batsmen4));
+                                bowlers = new ArrayList<String>(Arrays.asList(bowler1, bowler2, bowler3));
+                                wicketKeepers = new ArrayList<String>(Arrays.asList(wicketKeeper));
+
+                                //batPoints = CalculateBatPoints(batsmen);
+                                try {
+                                    numPoints = Integer.parseInt(CalculateBatPoints(batsmen));
+                                } catch (InterruptedException e) {
+                                    e.printStackTrace();
+                                }
+
+                                try{
+                                    numBowlPoints = Integer.parseInt(CalculateBowlPoints(bowlers));
+                                } catch (InterruptedException e){
+                                    e.printStackTrace();
+                                }
+
+                                try{
+                                    numARPoints = Integer.parseInt(CalculateARPoints(allRounders));
+                                } catch (InterruptedException e){
+                                    e.printStackTrace();
+                                }
+                                try{
+                                    numWKPoints = Integer.parseInt(CalculateWKPoints(wicketKeepers));
+                                } catch (InterruptedException e){
+                                    e.printStackTrace();
+                                }
+
+                            }
+                        }
+                    }
+                });
+            }
+        });
+
     }
 
     private void updateBatsmenPoints(String name) {
@@ -239,6 +381,93 @@ public class AdminHome extends AppCompatActivity {
             }
         });
 
+    }
+
+
+    private String CalculateBatPoints(ArrayList<String> listBat) throws InterruptedException {
+        //numPoints = 0;
+        final int[] iBat = {0};
+        for (int i=0;i<listBat.size();i++){
+            Thread.sleep(500);
+            System.out.println(listBat.get(i));
+            db.collection("players").document(listBat.get(i)).get().addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
+                @Override
+                public void onComplete(@NonNull Task<DocumentSnapshot> task) {
+                    iBat[0]++;
+                    DocumentSnapshot ds = task.getResult();
+                    numPoints = Integer.parseInt(ds.getString("gwPoints")) + numPoints;
+                    System.out.println(ds.getString("gwPoints"));
+                    if (iBat[0] ==4){
+                        //System.out.println(numPoints);
+                        arrBatPoints.add(numPoints);
+                        numPoints = 0;
+                    }
+                }
+            });
+        }
+        //System.out.println("numPoints is " + numPoints);
+        return Integer.toString(numPoints);
+    }
+
+    private String CalculateBowlPoints(ArrayList<String> listBowl) throws InterruptedException {
+        final int[] iBowl = {0};
+        for(int i=0;i<listBowl.size();i++){
+            Thread.sleep(500);
+            db.collection("playersBowlers").document(listBowl.get(i)).get().addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
+                @Override
+                public void onComplete(@NonNull Task<DocumentSnapshot> task) {
+                    iBowl[0]++;
+                    DocumentSnapshot ds = task.getResult();
+                    numBowlPoints = Integer.parseInt(ds.getString("gwPoints")) + numBowlPoints;
+                    if (iBowl[0]==3){
+                        arrBowlPoints.add(numBowlPoints);
+                        numBowlPoints = 0;
+                    }
+                }
+            });
+        }
+
+        return Integer.toString(numBowlPoints);
+    }
+
+    private String CalculateARPoints(ArrayList<String> listAR) throws InterruptedException {
+        final int[] iAR = {0};
+        for (int i=0;i<listAR.size();i++){
+            Thread.sleep(500);
+            db.collection("playersAllRounders").document(listAR.get(i)).get().addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
+                @Override
+                public void onComplete(@NonNull Task<DocumentSnapshot> task) {
+                    iAR[0]++;
+                    DocumentSnapshot ds = task.getResult();
+                    numARPoints = Integer.parseInt(ds.getString("gwPoints")) + numARPoints;
+                    if (iAR[0]==3){
+                        arrARPoints.add(numARPoints);
+                        numARPoints = 0;
+                    }
+                }
+            });
+        }
+        return Integer.toString(numARPoints);
+    }
+
+    private String CalculateWKPoints(ArrayList<String> listWK) throws InterruptedException {
+        final int[] iWK = {0};
+        for (int i=0;i<listWK.size();i++){
+            Thread.sleep(500);
+            db.collection("playersWKs").document(listWK.get(i)).get().addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
+                @Override
+                public void onComplete(@NonNull Task<DocumentSnapshot> task) {
+                    iWK[0]++;
+                    DocumentSnapshot ds = task.getResult();
+                    numWKPoints = Integer.parseInt(ds.getString("gwPoints")) + numWKPoints;
+                    if (iWK[0]==1){
+                        arrWKPoints.add(numWKPoints);
+                        numWKPoints = 0;
+                    }
+                }
+            });
+        }
+        return Integer.toString(numWKPoints);
     }
 
 }
