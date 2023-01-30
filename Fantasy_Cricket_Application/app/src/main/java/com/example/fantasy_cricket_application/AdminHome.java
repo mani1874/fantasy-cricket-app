@@ -3,12 +3,15 @@ package com.example.fantasy_cricket_application;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
+import android.widget.Toast;
 
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
+import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.Query;
@@ -32,6 +35,7 @@ public class AdminHome extends AppCompatActivity {
     private Button updateTeamsButton;
     private Button updateGWPointsBtn;
     private Button updateOverallPoints;
+    private Button adminLogOut;
     FirebaseFirestore db;
     ArrayList<String> players;
     ArrayList<String> playersBowlers;
@@ -47,6 +51,7 @@ public class AdminHome extends AppCompatActivity {
     private String catches, stumpings, runOuts, played;
     private String arRuns, arWickets, arCatches;
     private String allRounder1, allRounder2, allRounder3, batsmen1, batsmen2, batsmen3, batsmen4, bowler1, bowler2, bowler3, wicketKeeper;
+    private String tcBool, captainName;
     private String arPoints, batPoints, bowlPoints, wkPoints;
     public int intBatPoints;
     public int intBowlPoints;
@@ -68,7 +73,7 @@ public class AdminHome extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_admin_home);
-
+        this.setTitle("Admin Home");
         players = new ArrayList<String>(Arrays.asList("playersGW1", "playersGW2", "playersGW3"));
         playersBowlers = new ArrayList<String>(Arrays.asList("playersBowlersGW1", "playersBowlersGW2", "playersBowlersGW3"));
         playersWKs = new ArrayList<String>(Arrays.asList("playersWKsGW1", "playersWKsGW2", "playersWKsGW3"));
@@ -78,6 +83,7 @@ public class AdminHome extends AppCompatActivity {
         updateWK = findViewById(R.id.updateWKBtn);
         updateAR = findViewById(R.id.updateARBtn);
         nextGWBtn = findViewById(R.id.nextGWBtn);
+        adminLogOut = findViewById(R.id.adminLogOutBtn);
         updateTeamsButton = findViewById(R.id.updateTeamsBtn);
         updateGWPointsBtn = findViewById(R.id.randomBtn1);
         updateOverallPoints = findViewById(R.id.updateOverallGWBtn);
@@ -88,6 +94,16 @@ public class AdminHome extends AppCompatActivity {
             public void onComplete(@NonNull Task<QuerySnapshot> task) {
                 DocumentSnapshot documentSnapshot = task.getResult().getDocuments().get(0);
                 gameweekNo = (String) documentSnapshot.get("gameweekNo");
+            }
+        });
+
+        adminLogOut.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                FirebaseAuth.getInstance().signOut();
+                Toast.makeText(AdminHome.this, "Logged out", Toast.LENGTH_SHORT).show();
+                startActivity(new Intent(AdminHome.this, MainActivity.class));
+                finish();
             }
         });
 
@@ -247,6 +263,8 @@ public class AdminHome extends AppCompatActivity {
                                 if (teamName.equals("admin123")){
                                     continue;
                                 }
+                                tcBool = (String) document.get("tripleCaptain");
+                                captainName = (String) document.get("captainName");
                                 allRounder1 = (String) document.get("allRounder1");
                                 allRounder2 = (String) document.get("allRounder2");
                                 allRounder3 = (String) document.get("allRounder3");
@@ -265,24 +283,24 @@ public class AdminHome extends AppCompatActivity {
 
                                 //batPoints = CalculateBatPoints(batsmen);
                                 try {
-                                    numPoints = Integer.parseInt(CalculateBatPoints(batsmen));
+                                    numPoints = Integer.parseInt(CalculateBatPoints(batsmen,captainName,tcBool));
                                 } catch (InterruptedException e) {
                                     e.printStackTrace();
                                 }
 
                                 try{
-                                    numBowlPoints = Integer.parseInt(CalculateBowlPoints(bowlers));
+                                    numBowlPoints = Integer.parseInt(CalculateBowlPoints(bowlers,captainName,tcBool));
                                 } catch (InterruptedException e){
                                     e.printStackTrace();
                                 }
 
                                 try{
-                                    numARPoints = Integer.parseInt(CalculateARPoints(allRounders));
+                                    numARPoints = Integer.parseInt(CalculateARPoints(allRounders,captainName,tcBool));
                                 } catch (InterruptedException e){
                                     e.printStackTrace();
                                 }
                                 try{
-                                    numWKPoints = Integer.parseInt(CalculateWKPoints(wicketKeepers));
+                                    numWKPoints = Integer.parseInt(CalculateWKPoints(wicketKeepers,captainName,tcBool));
                                 } catch (InterruptedException e){
                                     e.printStackTrace();
                                 }
@@ -302,6 +320,7 @@ public class AdminHome extends AppCompatActivity {
                     public void onComplete(@NonNull Task<QuerySnapshot> task) {
                         if (task.isSuccessful()){
                             for (QueryDocumentSnapshot document : task.getResult()){
+                                int tempPoints = 0;
                                 String tName = (String) document.get("teamName");
                                 String id = document.getId();
                                 if (tName.equals("admin123")){
@@ -309,7 +328,13 @@ public class AdminHome extends AppCompatActivity {
                                 }
                                 String gwPoints = (String) document.get("gwPoints");
                                 String overallPoints = (String) document.get("overallPoints");
-                                int tempPoints = Integer.parseInt(gwPoints) + Integer.parseInt(overallPoints);
+                                String doubleP = (String) document.get("doublePoints");
+                                if (doubleP.equals("true")){
+                                    tempPoints = (Integer.parseInt(gwPoints)*2) + Integer.parseInt(overallPoints);
+                                }
+                                else{
+                                    tempPoints = Integer.parseInt(gwPoints) + Integer.parseInt(overallPoints);
+                                }
                                 db.collection("teams").document(id).update("overallPoints",Integer.toString(tempPoints));
                             }
                         }
@@ -388,7 +413,7 @@ public class AdminHome extends AppCompatActivity {
     }
 
 
-    private String CalculateBatPoints(ArrayList<String> listBat) throws InterruptedException {
+    private String CalculateBatPoints(ArrayList<String> listBat, String capName, String tripCBool) throws InterruptedException {
         //numPoints = 0;
         final int[] iBat = {0};
         for (int i=0;i<listBat.size();i++){
@@ -399,7 +424,12 @@ public class AdminHome extends AppCompatActivity {
                 public void onComplete(@NonNull Task<DocumentSnapshot> task) {
                     iBat[0]++;
                     DocumentSnapshot ds = task.getResult();
-                    numPoints = Integer.parseInt(ds.getString("gwPoints")) + numPoints;
+                    if ((listBat.get(iBat[0]-1).equals(capName)) && ((tripCBool).equals("true"))){
+                        numPoints = (Integer.parseInt(ds.getString("gwPoints"))*3) + numPoints;
+                    }
+                    else{
+                        numPoints = Integer.parseInt(ds.getString("gwPoints")) + numPoints;
+                    }
                     System.out.println(ds.getString("gwPoints"));
                     if (iBat[0] ==4){
                         //System.out.println(numPoints);
@@ -413,7 +443,7 @@ public class AdminHome extends AppCompatActivity {
         return Integer.toString(numPoints);
     }
 
-    private String CalculateBowlPoints(ArrayList<String> listBowl) throws InterruptedException {
+    private String CalculateBowlPoints(ArrayList<String> listBowl, String capName, String tripCBool) throws InterruptedException {
         final int[] iBowl = {0};
         for(int i=0;i<listBowl.size();i++){
             Thread.sleep(500);
@@ -422,7 +452,12 @@ public class AdminHome extends AppCompatActivity {
                 public void onComplete(@NonNull Task<DocumentSnapshot> task) {
                     iBowl[0]++;
                     DocumentSnapshot ds = task.getResult();
-                    numBowlPoints = Integer.parseInt(ds.getString("gwPoints")) + numBowlPoints;
+                    if ((listBowl.get(iBowl[0]-1)).equals(capName) && (tripCBool.equals("true"))){
+                        numBowlPoints = (Integer.parseInt(ds.getString("gwPoints"))*3) + numBowlPoints;
+                    }
+                    else{
+                        numBowlPoints = Integer.parseInt(ds.getString("gwPoints")) + numBowlPoints;
+                    }
                     if (iBowl[0]==3){
                         arrBowlPoints.add(numBowlPoints);
                         numBowlPoints = 0;
@@ -434,7 +469,7 @@ public class AdminHome extends AppCompatActivity {
         return Integer.toString(numBowlPoints);
     }
 
-    private String CalculateARPoints(ArrayList<String> listAR) throws InterruptedException {
+    private String CalculateARPoints(ArrayList<String> listAR, String capName, String tripCBool) throws InterruptedException {
         final int[] iAR = {0};
         for (int i=0;i<listAR.size();i++){
             Thread.sleep(500);
@@ -443,7 +478,12 @@ public class AdminHome extends AppCompatActivity {
                 public void onComplete(@NonNull Task<DocumentSnapshot> task) {
                     iAR[0]++;
                     DocumentSnapshot ds = task.getResult();
-                    numARPoints = Integer.parseInt(ds.getString("gwPoints")) + numARPoints;
+                    if ((listAR.get(iAR[0]-1).equals(capName)) && (tripCBool.equals("true"))){
+                        numARPoints = (Integer.parseInt(ds.getString("gwPoints"))*3) + numARPoints;
+                    }
+                    else{
+                        numARPoints = Integer.parseInt(ds.getString("gwPoints")) + numARPoints;
+                    }
                     if (iAR[0]==3){
                         arrARPoints.add(numARPoints);
                         numARPoints = 0;
@@ -454,7 +494,7 @@ public class AdminHome extends AppCompatActivity {
         return Integer.toString(numARPoints);
     }
 
-    private String CalculateWKPoints(ArrayList<String> listWK) throws InterruptedException {
+    private String CalculateWKPoints(ArrayList<String> listWK, String capName, String tripCBool) throws InterruptedException {
         final int[] iWK = {0};
         for (int i=0;i<listWK.size();i++){
             Thread.sleep(500);
@@ -463,7 +503,13 @@ public class AdminHome extends AppCompatActivity {
                 public void onComplete(@NonNull Task<DocumentSnapshot> task) {
                     iWK[0]++;
                     DocumentSnapshot ds = task.getResult();
-                    numWKPoints = Integer.parseInt(ds.getString("gwPoints")) + numWKPoints;
+                    if ((listWK.get(iWK[0]-1).equals(capName)) && (tripCBool.equals("true"))){
+                        numWKPoints = (Integer.parseInt(ds.getString("gwPoints"))*3) + numWKPoints;
+                    }
+                    else{
+                        numWKPoints = Integer.parseInt(ds.getString("gwPoints")) + numWKPoints;
+                    }
+
                     if (iWK[0]==1){
                         arrWKPoints.add(numWKPoints);
                         numWKPoints = 0;
@@ -475,8 +521,7 @@ public class AdminHome extends AppCompatActivity {
     }
 
     private void resetChips(){
-        //set double points to false
-        //set triple captain to false
+
         db.collection("teams").get().addOnCompleteListener(new OnCompleteListener<QuerySnapshot>() {
             @Override
             public void onComplete(@NonNull Task<QuerySnapshot> task) {
