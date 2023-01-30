@@ -19,6 +19,8 @@ import org.checkerframework.checker.units.qual.A;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Map;
 
 public class AdminHome extends AppCompatActivity {
 
@@ -29,6 +31,7 @@ public class AdminHome extends AppCompatActivity {
     private Button nextGWBtn;
     private Button updateTeamsButton;
     private Button updateGWPointsBtn;
+    private Button updateOverallPoints;
     FirebaseFirestore db;
     ArrayList<String> players;
     ArrayList<String> playersBowlers;
@@ -77,6 +80,7 @@ public class AdminHome extends AppCompatActivity {
         nextGWBtn = findViewById(R.id.nextGWBtn);
         updateTeamsButton = findViewById(R.id.updateTeamsBtn);
         updateGWPointsBtn = findViewById(R.id.randomBtn1);
+        updateOverallPoints = findViewById(R.id.updateOverallGWBtn);
         db = FirebaseFirestore.getInstance();
 
         db.collection("user").whereEqualTo("email", "admin@hotmail.com").get().addOnCompleteListener(new OnCompleteListener<QuerySnapshot>() {
@@ -113,7 +117,7 @@ public class AdminHome extends AppCompatActivity {
                                     continue;
                                 }
                                 pointsTally = arrBatPoints.get(i)+arrBowlPoints.get(i)+arrARPoints.get(i)+arrWKPoints.get(i);
-                                db.collection("teams").document(id).update("gwPoints",pointsTally);
+                                db.collection("teams").document(id).update("gwPoints",Integer.toString(pointsTally));
                                 i++;
                             }
                         }
@@ -129,7 +133,7 @@ public class AdminHome extends AppCompatActivity {
                 gameweekNo = Integer.toString(x);
                 db.collection("user").document("bC23QwohqghsECqq2w6T").update("gameweekNo",gameweekNo);
                 //need to reset all chips
-
+                resetChips();
                 //need to reset all player points to 0
                 /*db.collection("players").get().addOnCompleteListener(new OnCompleteListener<QuerySnapshot>() {
                     @Override
@@ -243,30 +247,6 @@ public class AdminHome extends AppCompatActivity {
                                 if (teamName.equals("admin123")){
                                     continue;
                                 }
-                                /*if ((teamName.equals("bangerTeam"))||(teamName.equals("TeamBenn"))||(teamName.equals("teamCatterall"))){
-                                    allRounder1 = (String) document.get("allRounder1");
-                                    allRounder2 = (String) document.get("allRounder2");
-                                    allRounder3 = (String) document.get("allRounder3");
-                                    batsmen1 = (String) document.get("batsmen1");
-                                    batsmen2 = (String) document.get("batsmen2");
-                                    batsmen3 = (String) document.get("batsmen3");
-                                    batsmen4 = (String) document.get("batsmen4");
-                                    bowler1 = (String) document.get("bowler1");
-                                    bowler2 = (String) document.get("bowler2");
-                                    bowler3 = (String) document.get("bowler3");
-                                    wicketKeeper = (String) document.get("wicketKeeper");
-                                    allRounders = new ArrayList<String>(Arrays.asList(allRounder1, allRounder2, allRounder3));
-                                    batsmen = new ArrayList<String>(Arrays.asList(batsmen1, batsmen2, batsmen3, batsmen4));
-                                    bowlers = new ArrayList<String>(Arrays.asList(bowler1, bowler2, bowler3));
-                                    wicketKeepers = new ArrayList<String>(Arrays.asList(wicketKeeper));
-
-                                    //batPoints = CalculateBatPoints(batsmen);
-                                    try {
-                                        numPoints = Integer.parseInt(CalculateBatPoints(batsmen));
-                                    } catch (InterruptedException e) {
-                                        e.printStackTrace();
-                                    }
-                                }*/
                                 allRounder1 = (String) document.get("allRounder1");
                                 allRounder2 = (String) document.get("allRounder2");
                                 allRounder3 = (String) document.get("allRounder3");
@@ -307,6 +287,30 @@ public class AdminHome extends AppCompatActivity {
                                     e.printStackTrace();
                                 }
 
+                            }
+                        }
+                    }
+                });
+            }
+        });
+
+        updateOverallPoints.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                db.collection("teams").get().addOnCompleteListener(new OnCompleteListener<QuerySnapshot>() {
+                    @Override
+                    public void onComplete(@NonNull Task<QuerySnapshot> task) {
+                        if (task.isSuccessful()){
+                            for (QueryDocumentSnapshot document : task.getResult()){
+                                String tName = (String) document.get("teamName");
+                                String id = document.getId();
+                                if (tName.equals("admin123")){
+                                    continue;
+                                }
+                                String gwPoints = (String) document.get("gwPoints");
+                                String overallPoints = (String) document.get("overallPoints");
+                                int tempPoints = Integer.parseInt(gwPoints) + Integer.parseInt(overallPoints);
+                                db.collection("teams").document(id).update("overallPoints",Integer.toString(tempPoints));
                             }
                         }
                     }
@@ -468,6 +472,25 @@ public class AdminHome extends AppCompatActivity {
             });
         }
         return Integer.toString(numWKPoints);
+    }
+
+    private void resetChips(){
+        //set double points to false
+        //set triple captain to false
+        db.collection("teams").get().addOnCompleteListener(new OnCompleteListener<QuerySnapshot>() {
+            @Override
+            public void onComplete(@NonNull Task<QuerySnapshot> task) {
+                if (task.isSuccessful()){
+                    for (QueryDocumentSnapshot document : task.getResult()){
+                        String id = document.getId();
+                        Map<String,Object> resetChips = new HashMap<>();
+                        resetChips.put("tripleCaptain","false");
+                        resetChips.put("doublePoints","false");
+                        db.collection("teams").document(id).update(resetChips);
+                    }
+                }
+            }
+        });
     }
 
 }
