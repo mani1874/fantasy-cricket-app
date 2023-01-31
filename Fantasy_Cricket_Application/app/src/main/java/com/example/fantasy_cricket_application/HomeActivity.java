@@ -31,8 +31,10 @@ public class HomeActivity extends AppCompatActivity {
     private TextView loggedNameTV;
     private TextView gwPoints;
     private TextView overallPoints;
+    private TextView avgPoints;
     private String strGWPoints;
     private String strOverallPoints;
+    private String strAvgPoints;
     FirebaseFirestore db;
     public static ArrayList<String> playersList;
 
@@ -51,6 +53,7 @@ public class HomeActivity extends AppCompatActivity {
         loggedNameTV = findViewById(R.id.loggedName);
         gwPoints = findViewById(R.id.gwPointsTV);
         overallPoints = findViewById(R.id.overallPointsTV);
+        avgPoints = findViewById(R.id.avgPointsTV);
         db = FirebaseFirestore.getInstance();
         playersList = new ArrayList<String>();
 
@@ -66,6 +69,14 @@ public class HomeActivity extends AppCompatActivity {
             }
         });
 
+        db.collection("user").document("bC23QwohqghsECqq2w6T").get().addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
+            @Override
+            public void onComplete(@NonNull Task<DocumentSnapshot> task) {
+                DocumentSnapshot ds = task.getResult();
+                strAvgPoints = ds.getString("gwAverage");
+                avgPoints.setText(strAvgPoints);
+            }
+        });
 
         String homeMsg = "Logged in as: " + LoginActivity.getEmail();
         loggedNameTV.setText(homeMsg);
@@ -99,12 +110,10 @@ public class HomeActivity extends AppCompatActivity {
         scoutPicks.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                //Toast.makeText(HomeActivity.this, playersList.get(4), Toast.LENGTH_SHORT).show();
+                Toast.makeText(HomeActivity.this, "yet to be implemented", Toast.LENGTH_SHORT).show();
                 //System.out.println(strGWPoints);
                 //System.out.println(strOverallPoints);
 
-                startActivity(new Intent(HomeActivity.this, AdminHome.class));
-                finish();
 
             }
         });
