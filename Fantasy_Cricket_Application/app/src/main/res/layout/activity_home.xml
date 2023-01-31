@@ -145,7 +145,7 @@
         app:layout_constraintVertical_bias="0.678" />
 
     <Button
-        android:id="@+id/button4"
+        android:id="@+id/viewGWPointsBtn"
         android:layout_width="146dp"
         android:layout_height="68dp"
         android:background="@drawable/round_btn"
