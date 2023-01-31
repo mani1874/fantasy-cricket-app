@@ -148,8 +148,8 @@ public class AdminHome extends AppCompatActivity {
                 int x = Integer.parseInt(gameweekNo) + 1;
                 gameweekNo = Integer.toString(x);
                 db.collection("user").document("bC23QwohqghsECqq2w6T").update("gameweekNo",gameweekNo);
-                //need to reset all chips
                 resetChips();
+                CalculateGWAverage();
                 //need to reset all player points to 0
                 /*db.collection("players").get().addOnCompleteListener(new OnCompleteListener<QuerySnapshot>() {
                     @Override
@@ -537,5 +537,31 @@ public class AdminHome extends AppCompatActivity {
             }
         });
     }
+
+    private void CalculateGWAverage(){
+        final int[] points = {0};
+        final int[] count = {0};
+        db.collection("teams").get().addOnCompleteListener(new OnCompleteListener<QuerySnapshot>() {
+            @Override
+            public void onComplete(@NonNull Task<QuerySnapshot> task) {
+
+                if (task.isSuccessful()){
+                    for (QueryDocumentSnapshot document : task.getResult()){
+                        if (document.get("gwPoints") != null){
+                            points[0] = Integer.parseInt((String) document.get("gwPoints")) + points[0];
+                            count[0]++;
+                        }
+                    }
+                    Average(points[0], count[0]);
+                }
+            }
+        });
+    }
+
+    private void Average(int point, int i) {
+        db.collection("user").document("bC23QwohqghsECqq2w6T").update("gwAverage",Integer.toString(point/(i-1)));
+    }
+
+
 
 }
