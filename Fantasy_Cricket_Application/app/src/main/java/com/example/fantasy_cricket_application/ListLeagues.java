@@ -36,6 +36,7 @@ public class ListLeagues extends AppCompatActivity {
     FirebaseFirestore db;
     private String emailID;
     private String p;
+    private String code;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -87,6 +88,7 @@ public class ListLeagues extends AppCompatActivity {
                     public void onComplete(@NonNull Task<QuerySnapshot> task) {
                         DocumentSnapshot documentSnapshot = task.getResult().getDocuments().get(0);
                         leagueMembers = (ArrayList<String>) documentSnapshot.get("members");
+                        code = (String) documentSnapshot.get("code");
                     }
                 });
             }
@@ -117,6 +119,7 @@ public class ListLeagues extends AppCompatActivity {
             public void onClick(View view) {
                 Intent startIntent = new Intent(ListLeagues.this, ViewLeague.class);
                 startIntent.putExtra("leagueSelected", p);
+                startIntent.putExtra("code", code);
                 startActivity(startIntent);
                 finish();
             }

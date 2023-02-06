@@ -31,6 +31,7 @@ public class ViewLeague extends AppCompatActivity {
     private Button homeButton1;
     //private TextView leagueSelTV;
     private String leagueSelected;
+    private String code;
     FirebaseFirestore db;
     ArrayList<String> leagueMembers;
     ArrayList<String> leagueMembersPoints;
@@ -38,6 +39,7 @@ public class ViewLeague extends AppCompatActivity {
     ArrayList<String> leagueArray;
     private ListView leagueLV;
     private ArrayAdapter<String> leagueAdapter;
+    private TextView leagueCodeTV;
 
 
     @Override
@@ -46,6 +48,7 @@ public class ViewLeague extends AppCompatActivity {
         setContentView(R.layout.activity_view_league);
 
         leagueSelected = getIntent().getStringExtra("leagueSelected");
+        code = getIntent().getStringExtra("code");
         db = FirebaseFirestore.getInstance();
         homeButton1 = findViewById(R.id.backViewLeagueBtn);
         //leagueSelTV = findViewById(R.id.leagueSelectedTV);
@@ -53,6 +56,8 @@ public class ViewLeague extends AppCompatActivity {
         leagueMembersPoints = new ArrayList<>();
         league = new HashMap<>();
         leagueArray = new ArrayList<>();
+        leagueCodeTV = findViewById(R.id.leaguecodeTV);
+        leagueCodeTV.setText(code);
         leagueLV = findViewById(R.id.leagueLV);
         leagueAdapter = new ArrayAdapter<String>(
                 this,
