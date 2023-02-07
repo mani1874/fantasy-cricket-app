@@ -89,7 +89,7 @@ public class HomeActivity extends AppCompatActivity {
                 startActivity(new Intent(HomeActivity.this, ViewGWPoints.class));
                 finish();
             }
-        });
+        });//random comment
 
         createLeagueBtn.setOnClickListener(new View.OnClickListener() {
             @Override
