@@ -12,12 +12,18 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.gms.tasks.Task;
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.firestore.CollectionReference;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.QuerySnapshot;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.List;
 
 public class HomeActivity extends AppCompatActivity {
 
@@ -37,6 +43,11 @@ public class HomeActivity extends AppCompatActivity {
     private String strOverallPoints;
     private String strAvgPoints;
     FirebaseFirestore db;
+    CollectionReference collectionReferenceBatsmen, collectionReferenceBowlers, collectionReferenceWKs, collectionReferenceARs;
+    static List<String> highestValueDocumentIDsPlayers;
+    static List<String> highestValueDocumentIDsBowlers;
+    static List<String> highestValueDocumentIDsWKs;
+    static List<String> highestValueDocumentIDsARs;
     public static ArrayList<String> playersList;
 
     @Override
@@ -57,6 +68,15 @@ public class HomeActivity extends AppCompatActivity {
         overallPoints = findViewById(R.id.overallPointsTV);
         avgPoints = findViewById(R.id.avgPointsTV);
         db = FirebaseFirestore.getInstance();
+        highestValueDocumentIDsPlayers = new ArrayList<>();
+        highestValueDocumentIDsBowlers = new ArrayList<>();
+        highestValueDocumentIDsWKs = new ArrayList<>();
+        highestValueDocumentIDsARs = new ArrayList<>();
+        collectionReferenceBatsmen = db.collection("players");
+        collectionReferenceBowlers = db.collection("playersBowlers");
+        collectionReferenceWKs = db.collection("playersWKs");
+        collectionReferenceARs = db.collection("playersAllRounders");
+
         playersList = new ArrayList<String>();
 
         db.collection("teams").document(LoginActivity.getEmail()).get().addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
@@ -89,7 +109,7 @@ public class HomeActivity extends AppCompatActivity {
                 startActivity(new Intent(HomeActivity.this, ViewGWPoints.class));
                 finish();
             }
-        });//random comment
+        });
 
         createLeagueBtn.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -120,9 +140,13 @@ public class HomeActivity extends AppCompatActivity {
         scoutPicks.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Toast.makeText(HomeActivity.this, "yet to be implemented", Toast.LENGTH_SHORT).show();
-
-
+                //Toast.makeText(HomeActivity.this, "yet to be implemented", Toast.LENGTH_SHORT).show();
+                BatsmenTOW();
+                BowlersTOW();
+                WicketKeepersTOW();
+                AllRoundersTOW();
+                startActivity(new Intent(HomeActivity.this, TeamOfWeek.class));
+                finish();
             }
         });
 
@@ -171,6 +195,86 @@ public class HomeActivity extends AppCompatActivity {
                playersList.add(ds.getString("bowler3"));
                playersList.add(ds.getString("wicketKeeper"));
            }
+       });
+   }
+
+   private void BatsmenTOW(){
+       collectionReferenceBatsmen.get().addOnSuccessListener(new OnSuccessListener<QuerySnapshot>() {
+           @Override
+           public void onSuccess(QuerySnapshot queryDocumentSnapshots) {
+               List<DocumentSnapshot> documentSnapshots = queryDocumentSnapshots.getDocuments();
+               Collections.sort(documentSnapshots, new Comparator<DocumentSnapshot>() {
+                   @Override
+                   public int compare(DocumentSnapshot document1, DocumentSnapshot document2) {
+                       return document2.getLong("numPoints").compareTo(document1.getLong("numPoints"));
+                   }
+               });
+               //List<String> highestValueDocumentIDs = new ArrayList<>();
+               for (int i = 0; i < 4 && i < documentSnapshots.size(); i++) {
+                   highestValueDocumentIDsPlayers.add(documentSnapshots.get(i).getId());
+               }
+           }
+
+       });
+   }
+
+   private void BowlersTOW(){
+       collectionReferenceBowlers.get().addOnSuccessListener(new OnSuccessListener<QuerySnapshot>() {
+           @Override
+           public void onSuccess(QuerySnapshot queryDocumentSnapshots) {
+               List<DocumentSnapshot> documentSnapshots = queryDocumentSnapshots.getDocuments();
+               Collections.sort(documentSnapshots, new Comparator<DocumentSnapshot>() {
+                   @Override
+                   public int compare(DocumentSnapshot document1, DocumentSnapshot document2) {
+                       return document2.getLong("numPoints").compareTo(document1.getLong("numPoints"));
+                   }
+               });
+               //List<String> highestValueDocumentIDs = new ArrayList<>();
+               for (int i = 0; i < 3 && i < documentSnapshots.size(); i++) {
+                   highestValueDocumentIDsBowlers.add(documentSnapshots.get(i).getId());
+               }
+           }
+
+       });
+   }
+
+   private void WicketKeepersTOW(){
+       collectionReferenceWKs.get().addOnSuccessListener(new OnSuccessListener<QuerySnapshot>() {
+           @Override
+           public void onSuccess(QuerySnapshot queryDocumentSnapshots) {
+               List<DocumentSnapshot> documentSnapshots = queryDocumentSnapshots.getDocuments();
+               Collections.sort(documentSnapshots, new Comparator<DocumentSnapshot>() {
+                   @Override
+                   public int compare(DocumentSnapshot document1, DocumentSnapshot document2) {
+                       return document2.getLong("numPoints").compareTo(document1.getLong("numPoints"));
+                   }
+               });
+               //List<String> highestValueDocumentIDs = new ArrayList<>();
+               for (int i = 0; i < 1 && i < documentSnapshots.size(); i++) {
+                   highestValueDocumentIDsWKs.add(documentSnapshots.get(i).getId());
+               }
+           }
+
+       });
+   }
+
+   private void AllRoundersTOW(){
+       collectionReferenceARs.get().addOnSuccessListener(new OnSuccessListener<QuerySnapshot>() {
+           @Override
+           public void onSuccess(QuerySnapshot queryDocumentSnapshots) {
+               List<DocumentSnapshot> documentSnapshots = queryDocumentSnapshots.getDocuments();
+               Collections.sort(documentSnapshots, new Comparator<DocumentSnapshot>() {
+                   @Override
+                   public int compare(DocumentSnapshot document1, DocumentSnapshot document2) {
+                       return document2.getLong("numPoints").compareTo(document1.getLong("numPoints"));
+                   }
+               });
+               //List<String> highestValueDocumentIDs = new ArrayList<>();
+               for (int i = 0; i < 3 && i < documentSnapshots.size(); i++) {
+                   highestValueDocumentIDsARs.add(documentSnapshots.get(i).getId());
+               }
+           }
+
        });
    }
 

@@ -356,7 +356,10 @@ public class AdminHome extends AppCompatActivity {
                 fours = ds.getString("fours");
                 twos = ds.getString("twos");
                 gwPointsBat = Integer.toString((Integer.parseInt(runs) * 2) + (Integer.parseInt(sixes) * 3) + (Integer.parseInt(fours) * 2) + (Integer.parseInt(twos)));
-                db.collection("players").document(name).update("gwPoints",gwPointsBat);
+                Map<String,Object> updateBat = new HashMap<>();
+                updateBat.put("gwPoints",gwPointsBat);
+                updateBat.put("numPoints",Integer.parseInt(gwPointsBat));
+                db.collection("players").document(name).update(updateBat);
             }
         });
 
@@ -372,7 +375,10 @@ public class AdminHome extends AppCompatActivity {
                 maidens = ds.getString("maidens");
                 wicket_maidens = ds.getString("wicket_maidens");
                 gwPointsBowlers = Integer.toString((Integer.parseInt(wickets) * 2) + (Integer.parseInt(maidens)) + (Integer.parseInt(wicket_maidens) * 3));
-                db.collection("playersBowlers").document(name).update("gwPoints",gwPointsBowlers);
+                Map<String,Object> updateBowl = new HashMap<>();
+                updateBowl.put("gwPoints",gwPointsBowlers);
+                updateBowl.put("numPoints",Integer.parseInt(gwPointsBowlers));
+                db.collection("playersBowlers").document(name).update(updateBowl);
             }
         });
 
@@ -390,7 +396,10 @@ public class AdminHome extends AppCompatActivity {
                 runOuts = ds.getString("runOuts");
                 played = ds.getString("played");
                 gwPointsWK = Integer.toString((Integer.parseInt(catches) * 10) + (Integer.parseInt(stumpings) * 15) + (Integer.parseInt(runOuts) * 10) + Integer.parseInt(played));
-                db.collection("playersWKs").document(name).update("gwPoints",gwPointsWK);
+                Map<String,Object> updateWK = new HashMap<>();
+                updateWK.put("gwPoints",gwPointsWK);
+                updateWK.put("numPoints",Integer.parseInt(gwPointsWK));
+                db.collection("playersWKs").document(name).update(updateWK);
             }
         });
 
@@ -406,7 +415,10 @@ public class AdminHome extends AppCompatActivity {
                 arWickets = ds.getString("wickets");
                 arCatches = ds.getString("catches");
                 gwPointsAR = Integer.toString((Integer.parseInt(arRuns) * 2) + (Integer.parseInt(arWickets) * 10) + (Integer.parseInt(arCatches)));
-                db.collection("playersAllRounders").document(name).update("gwPoints",gwPointsAR);
+                Map<String,Object> updateAR = new HashMap<>();
+                updateAR.put("gwPoints",gwPointsAR);
+                updateAR.put("numPoints",Integer.parseInt(gwPointsAR));
+                db.collection("playersAllRounders").document(name).update(updateAR);
             }
         });
 
