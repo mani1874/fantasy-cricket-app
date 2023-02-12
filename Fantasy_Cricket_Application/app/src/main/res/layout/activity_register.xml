@@ -62,12 +62,13 @@
 
     <Button
         android:id="@+id/registerButton2"
-        android:layout_width="387dp"
-        android:layout_height="55dp"
+        android:layout_width="384dp"
+        android:layout_height="51dp"
         android:background="@drawable/round_btn"
         android:fontFamily="@font/work_sans"
         android:text="Sign Up"
         android:textSize="20sp"
+        app:backgroundTint="@null"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.416"
@@ -175,9 +176,9 @@
         android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="1.0"
+        app:layout_constraintHorizontal_bias="0.695"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.902" />
+        app:layout_constraintVertical_bias="0.893" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
