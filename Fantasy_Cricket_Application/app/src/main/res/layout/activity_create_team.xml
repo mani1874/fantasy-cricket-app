@@ -8,8 +8,8 @@
 
     <ImageView
         android:id="@+id/batsmen1"
-        android:layout_width="78dp"
-        android:layout_height="57dp"
+        android:layout_width="83dp"
+        android:layout_height="65dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.048"
@@ -20,20 +20,20 @@
 
     <ImageView
         android:id="@+id/batsmen2"
-        android:layout_width="78dp"
-        android:layout_height="57dp"
+        android:layout_width="83dp"
+        android:layout_height="65dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.366"
+        app:layout_constraintHorizontal_bias="0.332"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.194"
+        app:layout_constraintVertical_bias="0.193"
         app:srcCompat="@drawable/batsmen" />
 
     <ImageView
         android:id="@+id/batsmen3"
-        android:layout_width="78dp"
-        android:layout_height="57dp"
+        android:layout_width="83dp"
+        android:layout_height="65dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.66"
@@ -44,8 +44,8 @@
 
     <ImageView
         android:id="@+id/batsmen4"
-        android:layout_width="78dp"
-        android:layout_height="57dp"
+        android:layout_width="83dp"
+        android:layout_height="65dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.951"
@@ -56,224 +56,232 @@
 
     <TextView
         android:id="@+id/txtBatsmen1"
-        android:layout_width="80dp"
+        android:layout_width="84dp"
         android:layout_height="21dp"
+        android:background="@drawable/borderedtv"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.045"
+        app:layout_constraintHorizontal_bias="0.048"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.276" />
+        app:layout_constraintVertical_bias="0.284" />
 
     <TextView
         android:id="@+id/txtBowler1"
-        android:layout_width="80dp"
+        android:layout_width="89dp"
         android:layout_height="21dp"
+        android:background="@drawable/borderedtv"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.126"
+        app:layout_constraintHorizontal_bias="0.111"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.454" />
+        app:layout_constraintTop_toTopOf="parent" />
 
     <TextView
         android:id="@+id/txtWicketKeeper"
-        android:layout_width="80dp"
+        android:layout_width="89dp"
         android:layout_height="21dp"
+        android:background="@drawable/borderedtv"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.501"
+        app:layout_constraintHorizontal_bias="0.512"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.63" />
+        app:layout_constraintVertical_bias="0.677" />
 
     <TextView
         android:id="@+id/txtAllrounder1"
-        android:layout_width="80dp"
+        android:layout_width="89dp"
         android:layout_height="21dp"
+        android:background="@drawable/borderedtv"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.126"
+        app:layout_constraintHorizontal_bias="0.108"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.777" />
+        app:layout_constraintVertical_bias="0.857" />
 
     <TextView
         android:id="@+id/txtAllrounder2"
-        android:layout_width="80dp"
+        android:layout_width="89dp"
         android:layout_height="21dp"
+        android:background="@drawable/borderedtv"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.507"
+        app:layout_constraintHorizontal_bias="0.512"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.777" />
+        app:layout_constraintVertical_bias="0.857" />
 
     <TextView
         android:id="@+id/txtAllrounder3"
-        android:layout_width="80dp"
+        android:layout_width="89dp"
         android:layout_height="21dp"
+        android:background="@drawable/borderedtv"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.888"
+        app:layout_constraintHorizontal_bias="0.903"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.777" />
+        app:layout_constraintVertical_bias="0.857" />
 
     <TextView
         android:id="@+id/txtBowler2"
-        android:layout_width="80dp"
+        android:layout_width="89dp"
         android:layout_height="21dp"
+        android:background="@drawable/borderedtv"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.501"
+        app:layout_constraintHorizontal_bias="0.512"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.454" />
+        app:layout_constraintTop_toTopOf="parent" />
 
     <TextView
         android:id="@+id/txtBowler3"
-        android:layout_width="80dp"
+        android:layout_width="89dp"
         android:layout_height="21dp"
+        android:background="@drawable/borderedtv"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.894"
+        app:layout_constraintHorizontal_bias="0.903"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.454" />
+        app:layout_constraintTop_toTopOf="parent" />
 
     <TextView
         android:id="@+id/txtBatsmen2"
-        android:layout_width="82dp"
-        android:layout_height="22dp"
+        android:layout_width="84dp"
+        android:layout_height="21dp"
+        android:background="@drawable/borderedtv"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.365"
+        app:layout_constraintHorizontal_bias="0.333"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.275" />
+        app:layout_constraintVertical_bias="0.284" />
 
     <TextView
         android:id="@+id/txtBatsmen3"
-        android:layout_width="77dp"
-        android:layout_height="23dp"
+        android:layout_width="84dp"
+        android:layout_height="21dp"
+        android:background="@drawable/borderedtv"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.661"
+        app:layout_constraintHorizontal_bias="0.663"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.275" />
+        app:layout_constraintVertical_bias="0.284" />
 
     <TextView
         android:id="@+id/txtBatsmen4"
-        android:layout_width="77dp"
-        android:layout_height="23dp"
+        android:layout_width="84dp"
+        android:layout_height="21dp"
+        android:background="@drawable/borderedtv"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.952"
+        app:layout_constraintHorizontal_bias="0.954"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.275" />
+        app:layout_constraintVertical_bias="0.284" />
 
     <ImageView
         android:id="@+id/bowler1"
-        android:layout_width="78dp"
-        android:layout_height="57dp"
+        android:layout_width="83dp"
+        android:layout_height="65dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.126"
+        app:layout_constraintHorizontal_bias="0.112"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.382"
+        app:layout_constraintVertical_bias="0.42"
         app:srcCompat="@drawable/bowler" />
 
     <ImageView
         android:id="@+id/bowler2"
-        android:layout_width="78dp"
-        android:layout_height="57dp"
+        android:layout_width="83dp"
+        android:layout_height="65dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.498"
+        app:layout_constraintHorizontal_bias="0.496"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.382"
+        app:layout_constraintVertical_bias="0.42"
         app:srcCompat="@drawable/bowler" />
 
     <ImageView
         android:id="@+id/bowler3"
-        android:layout_width="78dp"
-        android:layout_height="57dp"
+        android:layout_width="83dp"
+        android:layout_height="65dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.894"
+        app:layout_constraintHorizontal_bias="0.887"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.382"
+        app:layout_constraintVertical_bias="0.42"
         app:srcCompat="@drawable/bowler" />
 
     <ImageView
         android:id="@+id/wicketKeeper"
-        android:layout_width="78dp"
-        android:layout_height="57dp"
+        android:layout_width="83dp"
+        android:layout_height="65dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.498"
+        app:layout_constraintHorizontal_bias="0.496"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.566"
+        app:layout_constraintVertical_bias="0.609"
         app:srcCompat="@drawable/wicketkeeper" />
 
     <ImageView
         android:id="@+id/allRounder1"
-        android:layout_width="78dp"
-        android:layout_height="57dp"
+        android:layout_width="83dp"
+        android:layout_height="65dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.126"
+        app:layout_constraintHorizontal_bias="0.109"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.721"
+        app:layout_constraintVertical_bias="0.797"
         app:srcCompat="@drawable/allrounder" />
 
     <ImageView
         android:id="@+id/allRounder2"
-        android:layout_width="78dp"
-        android:layout_height="57dp"
+        android:layout_width="83dp"
+        android:layout_height="65dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.504"
+        app:layout_constraintHorizontal_bias="0.503"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.721"
+        app:layout_constraintVertical_bias="0.797"
         app:srcCompat="@drawable/allrounder" />
 
     <ImageView
         android:id="@+id/allRounder3"
-        android:layout_width="78dp"
-        android:layout_height="57dp"
+        android:layout_width="83dp"
+        android:layout_height="65dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.888"
+        app:layout_constraintHorizontal_bias="0.887"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.721"
+        app:layout_constraintVertical_bias="0.797"
         app:srcCompat="@drawable/allrounder" />
 
     <Button
         android:id="@+id/confirmTeam"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:background="@drawable/curved_btn"
         android:fontFamily="@font/work_sans"
         android:text="Confirm"
-        android:background="@drawable/curved_btn"
         android:textAllCaps="false"
         android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.498"
+        app:layout_constraintHorizontal_bias="0.517"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.961" />
+        app:layout_constraintVertical_bias="0.976" />
 
     <TextView
         android:id="@+id/textView18"
@@ -296,7 +304,6 @@
         android:layout_width="55dp"
         android:layout_height="37dp"
         android:fontFamily="@font/work_sans"
-        android:text="0"
         android:textAlignment="center"
         android:textSize="24sp"
         android:textStyle="bold"
