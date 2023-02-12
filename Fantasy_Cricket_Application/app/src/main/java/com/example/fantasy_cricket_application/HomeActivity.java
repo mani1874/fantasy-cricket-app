@@ -35,6 +35,7 @@ public class HomeActivity extends AppCompatActivity {
     private Button transfers;
     private Button viewLeagueBtn;
     private Button viewGWPointsBtn;
+    private Button fixturesBtn;
     private TextView loggedNameTV;
     private TextView gwPoints;
     private TextView overallPoints;
@@ -42,6 +43,7 @@ public class HomeActivity extends AppCompatActivity {
     private String strGWPoints;
     private String strOverallPoints;
     private String strAvgPoints;
+    public static String gwNo;
     FirebaseFirestore db;
     CollectionReference collectionReferenceBatsmen, collectionReferenceBowlers, collectionReferenceWKs, collectionReferenceARs;
     static List<String> highestValueDocumentIDsPlayers;
@@ -63,6 +65,7 @@ public class HomeActivity extends AppCompatActivity {
         transfers = findViewById(R.id.transfersBtn);
         viewLeagueBtn = findViewById(R.id.viewLeagueBtn);
         viewGWPointsBtn = findViewById(R.id.viewGWPointsBtn);
+        fixturesBtn = findViewById(R.id.fixturesBtn);
         loggedNameTV = findViewById(R.id.loggedName);
         gwPoints = findViewById(R.id.gwPointsTV);
         overallPoints = findViewById(R.id.overallPointsTV);
@@ -96,6 +99,7 @@ public class HomeActivity extends AppCompatActivity {
             public void onComplete(@NonNull Task<DocumentSnapshot> task) {
                 DocumentSnapshot ds = task.getResult();
                 strAvgPoints = ds.getString("gwAverage");
+                gwNo = ds.getString("gameweekNo");
                 avgPoints.setText(strAvgPoints);
             }
         });
@@ -170,6 +174,14 @@ public class HomeActivity extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 startActivity(new Intent(HomeActivity.this, ListLeagues.class));
+                finish();
+            }
+        });
+
+        fixturesBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                startActivity(new Intent(HomeActivity.this, Fixtures.class));
                 finish();
             }
         });

@@ -4,9 +4,11 @@ import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
 import android.content.Intent;
+import android.graphics.Color;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import com.google.android.gms.tasks.OnCompleteListener;
@@ -40,6 +42,7 @@ public class TeamOfWeek extends AppCompatActivity {
     private TextView teamAR1;
     private TextView teamAR2;
     private TextView teamAR3;
+    private ImageView b1;
     FirebaseFirestore db;
 
 
@@ -61,6 +64,8 @@ public class TeamOfWeek extends AppCompatActivity {
         teamAR1 = findViewById(R.id.teamAR1TV);
         teamAR2 = findViewById(R.id.teamAR2TV);
         teamAR3 = findViewById(R.id.teamAR3TV);
+        //b1 = findViewById(R.id.b1);
+        //b1.setColorFilter(Color.rgb(0,0,255));
         db = FirebaseFirestore.getInstance();
 
 
