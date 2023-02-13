@@ -44,7 +44,7 @@ public class Fixtures extends AppCompatActivity {
     private TextView wolverhamptonPremiumTV;
 
     FirebaseFirestore db;
-    ArrayList<String> fixNo = new ArrayList<>(Arrays.asList("fixture1","fixture2"));
+    ArrayList<String> fixNo = new ArrayList<>(Arrays.asList("fixture1","fixture2","fixture3"));
     ArrayList<TextView> teamFixtures;
     ArrayList<TextView> teamPremiums;
     ArrayList<String> teams = new ArrayList<>(Arrays.asList("Barnt_Green","Halesowen","Kidderminister","Moseley","Ombersley","Shrewsbury","Smethwick","Wolverhampton"));
@@ -86,7 +86,17 @@ public class Fixtures extends AppCompatActivity {
                     int i = 0;
                     for (QueryDocumentSnapshot document : task.getResult()){
                         String fix = (String) document.get(fixNo.get(Integer.parseInt(HomeActivity.gwNo)));
-                        long results = (long) document.get("w1Result") + (long) document.get("w2Result");
+                        long results = 0;
+                        if ((Integer.parseInt(HomeActivity.gwNo) == 0)){
+                            results = (long) document.get("w1Result") + (long) document.get("w2Result");
+                        }
+                        else if ((Integer.parseInt(HomeActivity.gwNo) == 1)){
+                            results = (long) document.get("w2Result") + (long) document.get("w3Result");
+                        }
+                        else{
+                            results = (long) document.get("w3Result") + (long) document.get("w4Result");
+                        }
+
                         String premium = (String) document.get("premiumPlayer");
 
                         if ((results == 4)||(results == 3)){
