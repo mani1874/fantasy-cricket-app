@@ -30,7 +30,6 @@ public class CreateLeague extends AppCompatActivity {
     private EditText leagueName;
     private Button createLeague;
     private Button createLeagueBackBtn;
-    private ImageView createLeagueBack;
     private String owner = LoginActivity.getEmail();
     private List<String> membersArray = new ArrayList<>();
     private FirebaseFirestore db;
@@ -43,7 +42,6 @@ public class CreateLeague extends AppCompatActivity {
         leagueName = findViewById(R.id.nameEditText);
         createLeague = findViewById(R.id.createLeagueButton);
         createLeagueBackBtn = findViewById(R.id.createLeagueBackBtn);
-        createLeagueBack = findViewById(R.id.createLeagueBackIV);
         membersArray.add(owner);
         db = FirebaseFirestore.getInstance();
 
@@ -67,14 +65,6 @@ public class CreateLeague extends AppCompatActivity {
         });
 
         createLeagueBackBtn.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                startActivity(new Intent(CreateLeague.this, HomeActivity.class));
-                finish();
-            }
-        });
-
-        createLeagueBack.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 startActivity(new Intent(CreateLeague.this, HomeActivity.class));

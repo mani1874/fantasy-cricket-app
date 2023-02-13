@@ -61,8 +61,8 @@ public class ViewLeague extends AppCompatActivity {
         leagueLV = findViewById(R.id.leagueLV);
         leagueAdapter = new ArrayAdapter<String>(
                 this,
-                R.layout.textcenter,
-                R.id.leagueNameTV,
+                R.layout.textleagueview,
+                R.id.leaguenameView,
                 new ArrayList<String>()
         );
         this.setTitle(leagueSelected);

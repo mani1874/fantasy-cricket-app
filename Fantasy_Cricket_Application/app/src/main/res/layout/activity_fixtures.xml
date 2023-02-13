@@ -8,28 +8,29 @@
 
     <TextView
         android:id="@+id/kidderministerFixTV"
-        android:layout_width="135dp"
+        android:layout_width="131dp"
         android:layout_height="27dp"
         android:fontFamily="@font/work_sans"
-        android:textAlignment="viewStart"
+        android:textAlignment="center"
         android:textAllCaps="false"
         android:textColor="#FFFFFF"
         android:textSize="16sp"
         android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.481"
+        app:layout_constraintHorizontal_bias="0.525"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintVertical_bias="0.349" />
 
     <TextView
         android:id="@+id/textView28"
-        android:layout_width="137dp"
+        android:layout_width="131dp"
         android:layout_height="27dp"
+        android:background="@drawable/borderedtv"
         android:fontFamily="@font/work_sans"
         android:text="Wolverhampton"
-        android:textAlignment="viewStart"
+        android:textAlignment="center"
         android:textAllCaps="false"
         android:textSize="16sp"
         android:textStyle="bold"
@@ -42,11 +43,12 @@
 
     <TextView
         android:id="@+id/textView10"
-        android:layout_width="122dp"
+        android:layout_width="131dp"
         android:layout_height="27dp"
+        android:background="@drawable/borderedtv"
         android:fontFamily="@font/work_sans"
         android:text="Smethwick"
-        android:textAlignment="viewStart"
+        android:textAlignment="center"
         android:textAllCaps="false"
         android:textSize="16sp"
         android:textStyle="bold"
@@ -59,11 +61,12 @@
 
     <TextView
         android:id="@+id/fixTVName"
-        android:layout_width="133dp"
+        android:layout_width="131dp"
         android:layout_height="27dp"
+        android:background="@drawable/borderedtv"
         android:fontFamily="@font/work_sans"
         android:text="Barnt Green"
-        android:textAlignment="viewStart"
+        android:textAlignment="center"
         android:textAllCaps="false"
         android:textSize="16sp"
         android:textStyle="bold"
@@ -76,11 +79,12 @@
 
     <TextView
         android:id="@+id/textView22"
-        android:layout_width="117dp"
+        android:layout_width="131dp"
         android:layout_height="27dp"
+        android:background="@drawable/borderedtv"
         android:fontFamily="@font/work_sans"
         android:text="Halesowen"
-        android:textAlignment="viewStart"
+        android:textAlignment="center"
         android:textAllCaps="false"
         android:textSize="16sp"
         android:textStyle="bold"
@@ -93,11 +97,12 @@
 
     <TextView
         android:id="@+id/textView24"
-        android:layout_width="137dp"
+        android:layout_width="131dp"
         android:layout_height="27dp"
+        android:background="@drawable/borderedtv"
         android:fontFamily="@font/work_sans"
         android:text="Kidderminister"
-        android:textAlignment="viewStart"
+        android:textAlignment="center"
         android:textAllCaps="false"
         android:textSize="16sp"
         android:textStyle="bold"
@@ -110,11 +115,12 @@
 
     <TextView
         android:id="@+id/textView25"
-        android:layout_width="90dp"
+        android:layout_width="131dp"
         android:layout_height="27dp"
+        android:background="@drawable/borderedtv"
         android:fontFamily="@font/work_sans"
         android:text="Moseley"
-        android:textAlignment="viewStart"
+        android:textAlignment="center"
         android:textAllCaps="false"
         android:textSize="16sp"
         android:textStyle="bold"
@@ -127,11 +133,12 @@
 
     <TextView
         android:id="@+id/textView26"
-        android:layout_width="117dp"
+        android:layout_width="131dp"
         android:layout_height="27dp"
+        android:background="@drawable/borderedtv"
         android:fontFamily="@font/work_sans"
         android:text="Ombersley"
-        android:textAlignment="viewStart"
+        android:textAlignment="center"
         android:textAllCaps="false"
         android:textSize="16sp"
         android:textStyle="bold"
@@ -144,11 +151,12 @@
 
     <TextView
         android:id="@+id/textView27"
-        android:layout_width="125dp"
+        android:layout_width="131dp"
         android:layout_height="27dp"
+        android:background="@drawable/borderedtv"
         android:fontFamily="@font/work_sans"
         android:text="Shrewsbury"
-        android:textAlignment="viewStart"
+        android:textAlignment="center"
         android:textAllCaps="false"
         android:textSize="16sp"
         android:textStyle="bold"
@@ -161,126 +169,126 @@
 
     <TextView
         android:id="@+id/barntGreenFixTV"
-        android:layout_width="135dp"
+        android:layout_width="131dp"
         android:layout_height="27dp"
         android:fontFamily="@font/work_sans"
-        android:textAlignment="viewStart"
+        android:textAlignment="center"
         android:textAllCaps="false"
         android:textColor="#FFFFFF"
         android:textSize="16sp"
         android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.481"
+        app:layout_constraintHorizontal_bias="0.518"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintVertical_bias="0.14" />
 
     <TextView
         android:id="@+id/halesowenFixTV"
-        android:layout_width="135dp"
+        android:layout_width="131dp"
         android:layout_height="27dp"
         android:fontFamily="@font/work_sans"
-        android:textAlignment="viewStart"
+        android:textAlignment="center"
         android:textAllCaps="false"
         android:textColor="#FFFFFF"
         android:textSize="16sp"
         android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.481"
+        app:layout_constraintHorizontal_bias="0.518"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintVertical_bias="0.241" />
 
     <TextView
         android:id="@+id/moseleyFixTV"
-        android:layout_width="135dp"
+        android:layout_width="131dp"
         android:layout_height="27dp"
         android:fontFamily="@font/work_sans"
-        android:textAlignment="viewStart"
+        android:textAlignment="center"
         android:textAllCaps="false"
         android:textColor="#FFFFFF"
         android:textSize="16sp"
         android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.496"
+        app:layout_constraintHorizontal_bias="0.518"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintVertical_bias="0.457" />
 
     <TextView
         android:id="@+id/ombersleyFixTV"
-        android:layout_width="135dp"
+        android:layout_width="131dp"
         android:layout_height="29dp"
         android:fontFamily="@font/work_sans"
-        android:textAlignment="viewStart"
+        android:textAlignment="center"
         android:textAllCaps="false"
         android:textColor="#FFFFFF"
         android:textSize="16sp"
         android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.481"
+        app:layout_constraintHorizontal_bias="0.532"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintVertical_bias="0.561" />
 
     <TextView
         android:id="@+id/shrewsburyFixTV"
-        android:layout_width="135dp"
+        android:layout_width="131dp"
         android:layout_height="27dp"
         android:fontFamily="@font/work_sans"
-        android:textAlignment="viewStart"
+        android:textAlignment="center"
         android:textAllCaps="false"
         android:textColor="#FFFFFF"
         android:textSize="16sp"
         android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.481"
+        app:layout_constraintHorizontal_bias="0.532"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintVertical_bias="0.667" />
 
     <TextView
         android:id="@+id/smethwickFixTV"
-        android:layout_width="135dp"
+        android:layout_width="131dp"
         android:layout_height="27dp"
         android:fontFamily="@font/work_sans"
-        android:textAlignment="viewStart"
+        android:textAlignment="center"
         android:textAllCaps="false"
         android:textColor="#FFFFFF"
         android:textSize="16sp"
         android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.481"
+        app:layout_constraintHorizontal_bias="0.539"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintVertical_bias="0.769" />
 
     <TextView
         android:id="@+id/wolverhamptonFixTV"
-        android:layout_width="135dp"
+        android:layout_width="131dp"
         android:layout_height="27dp"
         android:fontFamily="@font/work_sans"
-        android:textAlignment="viewStart"
+        android:textAlignment="center"
         android:textAllCaps="false"
         android:textColor="#FFFFFF"
         android:textSize="16sp"
         android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.481"
+        app:layout_constraintHorizontal_bias="0.539"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintVertical_bias="0.86" />
 
     <TextView
         android:id="@+id/bgPremiumTV"
-        android:layout_width="133dp"
+        android:layout_width="120dp"
         android:layout_height="27dp"
         android:fontFamily="@font/work_sans"
         android:textAlignment="viewStart"
@@ -295,7 +303,7 @@
 
     <TextView
         android:id="@+id/halesowenPremiumTV"
-        android:layout_width="133dp"
+        android:layout_width="120dp"
         android:layout_height="27dp"
         android:fontFamily="@font/work_sans"
         android:textAlignment="viewStart"
@@ -310,7 +318,7 @@
 
     <TextView
         android:id="@+id/kidderministerPremiumTV"
-        android:layout_width="133dp"
+        android:layout_width="120dp"
         android:layout_height="27dp"
         android:fontFamily="@font/work_sans"
         android:textAlignment="viewStart"
@@ -325,7 +333,7 @@
 
     <TextView
         android:id="@+id/moseleyPremiumTV"
-        android:layout_width="133dp"
+        android:layout_width="120dp"
         android:layout_height="27dp"
         android:fontFamily="@font/work_sans"
         android:textAlignment="viewStart"
@@ -340,7 +348,7 @@
 
     <TextView
         android:id="@+id/ombersleyPremiumTV"
-        android:layout_width="133dp"
+        android:layout_width="120dp"
         android:layout_height="27dp"
         android:fontFamily="@font/work_sans"
         android:textAlignment="viewStart"
@@ -355,7 +363,7 @@
 
     <TextView
         android:id="@+id/smethwickPremiumTV"
-        android:layout_width="133dp"
+        android:layout_width="120dp"
         android:layout_height="27dp"
         android:fontFamily="@font/work_sans"
         android:textAlignment="viewStart"
@@ -370,7 +378,7 @@
 
     <TextView
         android:id="@+id/wolverhamptonPremiumTV"
-        android:layout_width="133dp"
+        android:layout_width="120dp"
         android:layout_height="27dp"
         android:fontFamily="@font/work_sans"
         android:textAlignment="viewStart"
@@ -385,7 +393,7 @@
 
     <TextView
         android:id="@+id/shrewsburyPremiumTV"
-        android:layout_width="133dp"
+        android:layout_width="120dp"
         android:layout_height="27dp"
         android:fontFamily="@font/work_sans"
         android:textAlignment="viewStart"
@@ -402,46 +410,50 @@
         android:id="@+id/textView29"
         android:layout_width="131dp"
         android:layout_height="29dp"
+        android:background="@drawable/borderedtv"
         android:fontFamily="@font/work_sans"
         android:text="Team"
-        android:textSize="20sp"
+        android:textAlignment="center"
+        android:textSize="18sp"
         android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.048" />
+        app:layout_constraintVertical_bias="0.022" />
 
     <TextView
         android:id="@+id/textView30"
         android:layout_width="131dp"
         android:layout_height="29dp"
+        android:background="@drawable/borderedtv"
         android:fontFamily="@font/work_sans"
         android:text="Fixture"
-        android:textSize="20sp"
+        android:textAlignment="center"
+        android:textSize="18sp"
         android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.503"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.048" />
+        app:layout_constraintVertical_bias="0.022" />
 
     <TextView
         android:id="@+id/textView32"
         android:layout_width="131dp"
         android:layout_height="29dp"
+        android:background="@drawable/borderedtv"
         android:fontFamily="@font/work_sans"
         android:text="Recommender"
         android:textSize="18sp"
         android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.971"
+        app:layout_constraintHorizontal_bias="1.0"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.048" />
+        app:layout_constraintVertical_bias="0.022" />
 
     <Button
         android:id="@+id/fixtureBack"
