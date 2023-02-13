@@ -3,6 +3,7 @@ package com.example.fantasy_cricket_application;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
+import android.app.Dialog;
 import android.content.Intent;
 import android.graphics.Color;
 import android.os.Bundle;
@@ -20,11 +21,13 @@ import com.google.firebase.firestore.QuerySnapshot;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 
 public class Fixtures extends AppCompatActivity {
 
     private TextView team1;
     private Button fixtureBack;
+    private Button fixtureList;
     private TextView barntGreenFix;
     private TextView halesowenFix;
     private TextView kidderministerFix;
@@ -45,10 +48,11 @@ public class Fixtures extends AppCompatActivity {
 
     FirebaseFirestore db;
     ArrayList<String> fixNo = new ArrayList<>(Arrays.asList("fixture1","fixture2","fixture3"));
+    List<String> topPlayerPicks;
     ArrayList<TextView> teamFixtures;
     ArrayList<TextView> teamPremiums;
     ArrayList<String> teams = new ArrayList<>(Arrays.asList("Barnt_Green","Halesowen","Kidderminister","Moseley","Ombersley","Shrewsbury","Smethwick","Wolverhampton"));
-
+    ArrayList<String> teamPremPlayers = new ArrayList<>(Arrays.asList("Josh Banton","Eddie Rhodes","Matt Pardoe","Abraash Khan","Daryl Mitchell","Will Parton","Bilal Shafayat","Kieron Patel"));
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -57,6 +61,7 @@ public class Fixtures extends AppCompatActivity {
 
         team1 = findViewById(R.id.fixTVName);
         fixtureBack = findViewById(R.id.fixtureBack);
+        fixtureList = findViewById(R.id.fixtureList);
         barntGreenFix = findViewById(R.id.barntGreenFixTV);
         halesowenFix = findViewById(R.id.halesowenFixTV);
         kidderministerFix = findViewById(R.id.kidderministerFixTV);
@@ -65,7 +70,7 @@ public class Fixtures extends AppCompatActivity {
         shrewsburyFix = findViewById(R.id.shrewsburyFixTV);
         smethwickFix = findViewById(R.id.smethwickFixTV);
         wolverhamptonFix = findViewById(R.id.wolverhamptonFixTV);
-
+        topPlayerPicks = new ArrayList<>();
         bgPremiumTV = findViewById(R.id.bgPremiumTV);
         halesowenPremiumTV = findViewById(R.id.halesowenPremiumTV);
         kidderministerPremiumTV = findViewById(R.id.kidderministerPremiumTV);
@@ -109,6 +114,7 @@ public class Fixtures extends AppCompatActivity {
                             teamFixtures.get(teams.indexOf(fix)).setBackgroundColor(Color.parseColor("#808080"));
                             teamFixtures.get(i).setText(fix);
                             teamPremiums.get(i).setText(premium);
+                            topPlayerPicks.add(teamPremPlayers.get(teams.indexOf(fix)));
                             i++;
                         }
 
@@ -116,6 +122,7 @@ public class Fixtures extends AppCompatActivity {
                             teamFixtures.get(teams.indexOf(fix)).setBackgroundColor(Color.parseColor("#0F9D58"));
                             teamFixtures.get(i).setText(fix);
                             teamPremiums.get(i).setText(premium);
+                            topPlayerPicks.add(teamPremPlayers.get(teams.indexOf(fix)));
                             i++;
                         }
 
@@ -141,7 +148,24 @@ public class Fixtures extends AppCompatActivity {
             }
         });
 
-
+        fixtureList.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                ShowDialogBox();
+            }
+        });
 
     }
+
+    private void ShowDialogBox(){
+        Dialog dialog = new Dialog(Fixtures.this);
+        dialog.setCancelable(true);
+        dialog.setContentView(R.layout.fixturedialog);
+
+        TextView topPicks = dialog.findViewById(R.id.picks);
+        topPicks.setText(String.join(", ", topPlayerPicks));
+
+        dialog.show();
+    }
+
 }

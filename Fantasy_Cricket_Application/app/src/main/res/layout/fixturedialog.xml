@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="400dp"
+    android:layout_height="200dp"
+    android:layout_margin="16dp">
+
+    <TextView
+        android:id="@+id/titleTP"
+        android:layout_width="wrap_content"
+        android:layout_height="51dp"
+        android:fontFamily="@font/work_sans"
+        android:text="This week's top picks"
+        android:textAlignment="center"
+        android:textSize="30sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/messageTP"
+        android:layout_width="314dp"
+        android:layout_height="46dp"
+        android:layout_below="@+id/titleTP"
+        android:layout_marginTop="1dp"
+        android:fontFamily="@font/work_sans"
+        android:text="All of these players are playing in favourable fixtures:"
+        android:textSize="16sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/picks"
+        android:layout_width="370dp"
+        android:layout_height="87dp"
+        android:layout_below="@+id/messageTP"
+        android:fontFamily="@font/work_sans"
+        android:textSize="14sp"
+        android:textStyle="bold" />
+
+</RelativeLayout>
