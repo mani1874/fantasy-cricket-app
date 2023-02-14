@@ -163,7 +163,7 @@ public class Fixtures extends AppCompatActivity {
         dialog.setContentView(R.layout.fixturedialog);
 
         TextView topPicks = dialog.findViewById(R.id.picks);
-        topPicks.setText(String.join(", ", topPlayerPicks));
+        topPicks.setText(String.join(", ", topPlayerPicks));//random comment
 
         dialog.show();
     }
