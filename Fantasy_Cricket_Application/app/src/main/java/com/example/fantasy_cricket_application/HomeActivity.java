@@ -3,6 +3,7 @@ package com.example.fantasy_cricket_application;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
+import android.app.Dialog;
 import android.content.Intent;
 import android.net.wifi.hotspot2.pps.HomeSp;
 import android.os.Bundle;
@@ -36,6 +37,7 @@ public class HomeActivity extends AppCompatActivity {
     private Button viewLeagueBtn;
     private Button viewGWPointsBtn;
     private Button fixturesBtn;
+    private Button playerStatsBtn;
     private TextView loggedNameTV;
     private TextView gwPoints;
     private TextView overallPoints;
@@ -68,6 +70,7 @@ public class HomeActivity extends AppCompatActivity {
         viewLeagueBtn = findViewById(R.id.viewLeagueBtn);
         viewGWPointsBtn = findViewById(R.id.viewGWPointsBtn);
         fixturesBtn = findViewById(R.id.fixturesBtn);
+        playerStatsBtn = findViewById(R.id.playerStatsBtn);
         loggedNameTV = findViewById(R.id.loggedName);
         gwPoints = findViewById(R.id.gwPointsTV);
         overallPoints = findViewById(R.id.overallPointsTV);
@@ -215,6 +218,13 @@ public class HomeActivity extends AppCompatActivity {
             }
         });
 
+        playerStatsBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                ShowDialogBox();
+            }
+        });
+
         populateArray();
 
     }
@@ -317,6 +327,24 @@ public class HomeActivity extends AppCompatActivity {
            }
 
        });
+   }
+
+   private void ShowDialogBox(){
+        Dialog statsDialog = new Dialog(HomeActivity.this);
+        statsDialog.setCancelable(true);
+        statsDialog.setContentView(R.layout.stats_dialog);
+
+        Button openersBtn = statsDialog.findViewById(R.id.openersInfoBtn);
+
+        openersBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                startActivity(new Intent(HomeActivity.this, Openers.class));
+                finish();
+            }
+        });
+
+        statsDialog.show();
    }
 
 }

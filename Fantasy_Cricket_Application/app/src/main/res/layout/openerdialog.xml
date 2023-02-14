@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="400dp"
+    android:layout_height="210dp">
+
+    <TextView
+        android:id="@+id/openerTitleTV"
+        android:layout_width="387dp"
+        android:layout_height="47dp"
+        android:fontFamily="@font/work_sans"
+
+        android:textAlignment="viewStart"
+        android:textSize="20sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/oBatTV"
+        android:layout_width="314dp"
+        android:layout_height="35dp"
+        android:layout_below="@+id/openerTitleTV"
+        android:layout_marginTop="0dp"
+        android:fontFamily="@font/work_sans"
+        android:text="The opening batsmen are:"
+        android:textSize="16sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/oBatsmenTV"
+        android:layout_width="314dp"
+        android:layout_height="40dp"
+        android:layout_below="@+id/oBatTV"
+        android:fontFamily="@font/work_sans"
+        android:textSize="16sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/oBowlTV"
+        android:layout_width="314dp"
+        android:layout_height="35dp"
+        android:layout_below="@+id/oBatsmenTV"
+        android:fontFamily="@font/work_sans"
+        android:text="The opening bowlers are:"
+        android:textSize="16sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/oBowlersTV"
+        android:layout_width="314dp"
+        android:layout_height="40dp"
+        android:layout_below="@+id/oBowlTV"
+        android:fontFamily="@font/work_sans"
+        android:textSize="16sp"
+        android:textStyle="bold" />
+
+</RelativeLayout>

@@ -7,7 +7,7 @@
     android:layout_margin="16dp">
 
     <TextView
-        android:id="@+id/titleTP"
+        android:id="@+id/openerTitleTV"
         android:layout_width="wrap_content"
         android:layout_height="51dp"
         android:fontFamily="@font/work_sans"
@@ -20,7 +20,7 @@
         android:id="@+id/messageTP"
         android:layout_width="314dp"
         android:layout_height="46dp"
-        android:layout_below="@+id/titleTP"
+        android:layout_below="@+id/openerTitleTV"
         android:layout_marginTop="1dp"
         android:fontFamily="@font/work_sans"
         android:text="All of these players are playing in favourable fixtures:"
