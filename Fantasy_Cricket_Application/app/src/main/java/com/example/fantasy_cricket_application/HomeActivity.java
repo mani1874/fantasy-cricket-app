@@ -40,6 +40,8 @@ public class HomeActivity extends AppCompatActivity {
     private TextView gwPoints;
     private TextView overallPoints;
     private TextView avgPoints;
+    private TextView gwNoTV;
+    private TextView gwDeadlineTV;
     private String strGWPoints;
     private String strOverallPoints;
     private String strAvgPoints;
@@ -70,6 +72,8 @@ public class HomeActivity extends AppCompatActivity {
         gwPoints = findViewById(R.id.gwPointsTV);
         overallPoints = findViewById(R.id.overallPointsTV);
         avgPoints = findViewById(R.id.avgPointsTV);
+        gwNoTV = findViewById(R.id.gwNoTV);
+        gwDeadlineTV = findViewById(R.id.gwDeadlineTV);
         db = FirebaseFirestore.getInstance();
         highestValueDocumentIDsPlayers = new ArrayList<>();
         highestValueDocumentIDsBowlers = new ArrayList<>();
@@ -100,12 +104,37 @@ public class HomeActivity extends AppCompatActivity {
                 DocumentSnapshot ds = task.getResult();
                 strAvgPoints = ds.getString("gwAverage");
                 gwNo = ds.getString("gameweekNo");
+                String temp1 = "Gameweek " + Integer.toString(Integer.parseInt(gwNo)+1);
+                gwNoTV.setText(temp1);
                 avgPoints.setText(strAvgPoints);
+                String temp;
+
+                if (Integer.parseInt(gwNo) == 0){
+                    temp = "Next gameweek deadline @ " + ds.getString("gw1Deadline");
+                    gwDeadlineTV.setText(temp);
+                }
+
+                else if (Integer.parseInt(gwNo) == 1){
+                    temp = "Next gameweek deadline @ " + ds.getString("gw2Deadline");
+                    gwDeadlineTV.setText(temp);
+                }
+
+                else if (Integer.parseInt(gwNo) == 2){
+                    temp = "Next gameweek deadline @ " + ds.getString("gw3Deadline");
+                    gwDeadlineTV.setText(temp);
+                }
+
+                else{
+                    temp = "Next gameweek deadline @ " + ds.getString("gw4Deadline");
+                    gwDeadlineTV.setText(temp);
+                }
+
             }
         });
 
         String homeMsg = "Logged in as: " + LoginActivity.getEmail();
         loggedNameTV.setText(homeMsg);
+
 
         viewGWPointsBtn.setOnClickListener(new View.OnClickListener() {
             @Override
