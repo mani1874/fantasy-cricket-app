@@ -27,7 +27,7 @@ public class Openers extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_openers);
-        this.setTitle("Openers");
+        this.setTitle("Openers");//random comment
 
         bgOpenersBtn = findViewById(R.id.bgOpenersBtn);
         halesowenOpenersBtn = findViewById(R.id.halesOpenersBtn);

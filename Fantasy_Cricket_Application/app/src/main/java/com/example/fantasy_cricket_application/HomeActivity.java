@@ -335,11 +335,20 @@ public class HomeActivity extends AppCompatActivity {
         statsDialog.setContentView(R.layout.stats_dialog);
 
         Button openersBtn = statsDialog.findViewById(R.id.openersInfoBtn);
+        Button playerStats = statsDialog.findViewById(R.id.playerStatsDialogBtn);
 
         openersBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 startActivity(new Intent(HomeActivity.this, Openers.class));
+                finish();
+            }
+        });
+
+        playerStats.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                startActivity(new Intent(HomeActivity.this, PlayerStats.class));
                 finish();
             }
         });
