@@ -4,24 +4,47 @@ import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
 import android.content.Intent;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.gms.tasks.Task;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.QuerySnapshot;
+import com.google.firebase.storage.FileDownloadTask;
+import com.google.firebase.storage.FirebaseStorage;
+import com.google.firebase.storage.StorageReference;
 
 import org.checkerframework.checker.units.qual.A;
 
+import java.io.File;
+import java.io.IOException;
+import java.net.MalformedURLException;
+import java.net.URL;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
 public class ViewGWPoints extends AppCompatActivity {
+
+    private ImageView imgBat1;
+    private ImageView imgBat2;
+    private ImageView imgBat3;
+    private ImageView imgBat4;
+    private ImageView imgBowl1;
+    private ImageView imgBowl2;
+    private ImageView imgBowl3;
+    private ImageView imgWK;
+    private ImageView imgAR1;
+    private ImageView imgAR2;
+    private ImageView imgAR3;
 
     private TextView txtBat1Name;
     private TextView txtBat2Name;
@@ -54,12 +77,26 @@ public class ViewGWPoints extends AppCompatActivity {
     private Button viewHome;
 
     FirebaseFirestore db;
+    FirebaseStorage storage;
+    StorageReference storageReference;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_view_gwpoints);
         this.setTitle("View gameweek points");
+        imgBat1 = findViewById(R.id.imgBat1);
+        imgBat2 = findViewById(R.id.imgBat2);
+        imgBat3 = findViewById(R.id.imgBat3);
+        imgBat4 = findViewById(R.id.imgBat4);
+        imgBowl1 = findViewById(R.id.imgBowl1);
+        imgBowl2 = findViewById(R.id.imgBowl2);
+        imgBowl3 = findViewById(R.id.imgBowl3);
+        imgWK = findViewById(R.id.imgWK);
+        imgAR1 = findViewById(R.id.imgAR1);
+        imgAR2 = findViewById(R.id.imgAR2);
+        imgAR3 = findViewById(R.id.imgAR3);
+
         txtBat1Name = findViewById(R.id.txtViewBat1);
         txtBat2Name = findViewById(R.id.txtViewBat2);
         txtBat3Name = findViewById(R.id.txtViewBat3);
@@ -91,22 +128,223 @@ public class ViewGWPoints extends AppCompatActivity {
 
 
         db = FirebaseFirestore.getInstance();
+        storage = FirebaseStorage.getInstance();
 
         db.collection("teams").document(LoginActivity.getEmail()).get().addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
             @Override
             public void onComplete(@NonNull Task<DocumentSnapshot> task) {
                 DocumentSnapshot ds = task.getResult();
-                txtBat1Name.setText(ds.getString("batsmen1"));
-                txtBat2Name.setText(ds.getString("batsmen2"));
-                txtBat3Name.setText(ds.getString("batsmen3"));
-                txtBat4Name.setText(ds.getString("batsmen4"));
-                txtBowl1Name.setText(ds.getString("bowler1"));
-                txtBowl2Name.setText(ds.getString("bowler2"));
-                txtBowl3Name.setText(ds.getString("bowler3"));
-                txtWKName.setText(ds.getString("wicketKeeper"));
-                txtAR1Name.setText(ds.getString("allRounder1"));
-                txtAR2Name.setText(ds.getString("allRounder2"));
-                txtAR3Name.setText(ds.getString("allRounder3"));
+
+
+                if ((ds.getString("batsmen1") != null)){
+                    String bat1 = ds.getString("batsmen1");
+                    txtBat1Name.setText(bat1);
+                    String location = "playersImages/" + bat1 + ".jpg";
+                    storageReference = storage.getReference(location);
+                    try {
+                        File localFile = File.createTempFile("tempfile",".jpg");
+                        storageReference.getFile(localFile).addOnSuccessListener(new OnSuccessListener<FileDownloadTask.TaskSnapshot>() {
+                            @Override
+                            public void onSuccess(FileDownloadTask.TaskSnapshot taskSnapshot) {
+                                Bitmap bitmap = BitmapFactory.decodeFile(localFile.getAbsolutePath());
+                                imgBat1.setImageBitmap(bitmap);
+                            }
+                        });
+                    } catch (IOException e) {
+                        e.printStackTrace();
+                    }
+
+                }
+
+                if ((ds.getString("batsmen2")) != null){
+                    String bat2 = ds.getString("batsmen2");
+                    txtBat2Name.setText(bat2);
+                    String location = "playersImages/" + bat2 + ".jpg";
+                    storageReference = storage.getReference(location);
+                    try {
+                        File localFile = File.createTempFile("tempfile",".jpg");
+                        storageReference.getFile(localFile).addOnSuccessListener(new OnSuccessListener<FileDownloadTask.TaskSnapshot>() {
+                            @Override
+                            public void onSuccess(FileDownloadTask.TaskSnapshot taskSnapshot) {
+                                Bitmap bitmap = BitmapFactory.decodeFile(localFile.getAbsolutePath());
+                                imgBat2.setImageBitmap(bitmap);
+                            }
+                        });
+                    } catch (IOException e) {
+                        e.printStackTrace();
+                    }
+                }
+
+                if ((ds.getString("batsmen3")) != null){
+                    String bat3 = ds.getString("batsmen3");
+                    txtBat3Name.setText(bat3);
+                    String location = "playersImages/" + bat3 + ".jpg";
+                    storageReference = storage.getReference(location);
+                    try {
+                        File localFile = File.createTempFile("tempfile",".jpg");
+                        storageReference.getFile(localFile).addOnSuccessListener(new OnSuccessListener<FileDownloadTask.TaskSnapshot>() {
+                            @Override
+                            public void onSuccess(FileDownloadTask.TaskSnapshot taskSnapshot) {
+                                Bitmap bitmap = BitmapFactory.decodeFile(localFile.getAbsolutePath());
+                                imgBat3.setImageBitmap(bitmap);
+                            }
+                        });
+                    } catch (IOException e) {
+                        e.printStackTrace();
+                    }
+                }
+
+                if ((ds.getString("batsmen4")) != null){
+                    String bat4 = ds.getString("batsmen4");
+                    txtBat4Name.setText(bat4);
+                    String location = "playersImages/" + bat4 + ".jpg";
+                    storageReference = storage.getReference(location);
+                    try {
+                        File localFile = File.createTempFile("tempfile",".jpg");
+                        storageReference.getFile(localFile).addOnSuccessListener(new OnSuccessListener<FileDownloadTask.TaskSnapshot>() {
+                            @Override
+                            public void onSuccess(FileDownloadTask.TaskSnapshot taskSnapshot) {
+                                Bitmap bitmap = BitmapFactory.decodeFile(localFile.getAbsolutePath());
+                                imgBat4.setImageBitmap(bitmap);
+                            }
+                        });
+                    } catch (IOException e) {
+                        e.printStackTrace();
+                    }
+                }
+
+                if ((ds.getString("bowler1")) != null){
+                    String bowler1 = ds.getString("bowler1");
+                    txtBowl1Name.setText(bowler1);
+                    String location = "playersBowlersImages/" + bowler1 + ".jpg";
+                    storageReference = storage.getReference(location);
+                    try {
+                        File localFile = File.createTempFile("tempfile",".jpg");
+                        storageReference.getFile(localFile).addOnSuccessListener(new OnSuccessListener<FileDownloadTask.TaskSnapshot>() {
+                            @Override
+                            public void onSuccess(FileDownloadTask.TaskSnapshot taskSnapshot) {
+                                Bitmap bitmap = BitmapFactory.decodeFile(localFile.getAbsolutePath());
+                                imgBowl1.setImageBitmap(bitmap);
+                            }
+                        });
+                    } catch (IOException e) {
+                        e.printStackTrace();
+                    }
+                }
+
+                if ((ds.getString("bowler2")) != null){
+                    String bowler2 = ds.getString("bowler2");
+                    txtBowl2Name.setText(bowler2);
+                    String location = "playersBowlersImages/" + bowler2 + ".jpg";
+                    storageReference = storage.getReference(location);
+                    try {
+                        File localFile = File.createTempFile("tempfile",".jpg");
+                        storageReference.getFile(localFile).addOnSuccessListener(new OnSuccessListener<FileDownloadTask.TaskSnapshot>() {
+                            @Override
+                            public void onSuccess(FileDownloadTask.TaskSnapshot taskSnapshot) {
+                                Bitmap bitmap = BitmapFactory.decodeFile(localFile.getAbsolutePath());
+                                imgBowl2.setImageBitmap(bitmap);
+                            }
+                        });
+                    } catch (IOException e) {
+                        e.printStackTrace();
+                    }
+                }
+
+                if ((ds.getString("bowler3")) != null){
+                    String bowler3 = ds.getString("bowler3");
+                    txtBowl3Name.setText(bowler3);
+                    String location = "playersBowlersImages/" + bowler3 + ".jpg";
+                    storageReference = storage.getReference(location);
+                    try {
+                        File localFile = File.createTempFile("tempfile",".jpg");
+                        storageReference.getFile(localFile).addOnSuccessListener(new OnSuccessListener<FileDownloadTask.TaskSnapshot>() {
+                            @Override
+                            public void onSuccess(FileDownloadTask.TaskSnapshot taskSnapshot) {
+                                Bitmap bitmap = BitmapFactory.decodeFile(localFile.getAbsolutePath());
+                                imgBowl3.setImageBitmap(bitmap);
+                            }
+                        });
+                    } catch (IOException e) {
+                        e.printStackTrace();
+                    }
+                }
+
+                if ((ds.getString("wicketKeeper")) != null){
+                    String wk = ds.getString("wicketKeeper");
+                    txtWKName.setText(wk);
+                    String location = "playersWKImages/" + wk + ".jpg";
+                    storageReference = storage.getReference(location);
+                    try {
+                        File localFile = File.createTempFile("tempfile",".jpg");
+                        storageReference.getFile(localFile).addOnSuccessListener(new OnSuccessListener<FileDownloadTask.TaskSnapshot>() {
+                            @Override
+                            public void onSuccess(FileDownloadTask.TaskSnapshot taskSnapshot) {
+                                Bitmap bitmap = BitmapFactory.decodeFile(localFile.getAbsolutePath());
+                                imgWK.setImageBitmap(bitmap);
+                            }
+                        });
+                    } catch (IOException e) {
+                        e.printStackTrace();
+                    }
+                }
+
+                if ((ds.getString("allRounder1")) != null){
+                    String ar1 = ds.getString("allRounder1");
+                    txtAR1Name.setText(ar1);
+                    String location = "playersARImages/" + ar1 + ".jpg";
+                    storageReference = storage.getReference(location);
+                    try {
+                        File localFile = File.createTempFile("tempfile",".jpg");
+                        storageReference.getFile(localFile).addOnSuccessListener(new OnSuccessListener<FileDownloadTask.TaskSnapshot>() {
+                            @Override
+                            public void onSuccess(FileDownloadTask.TaskSnapshot taskSnapshot) {
+                                Bitmap bitmap = BitmapFactory.decodeFile(localFile.getAbsolutePath());
+                                imgAR1.setImageBitmap(bitmap);
+                            }
+                        });
+                    } catch (IOException e) {
+                        e.printStackTrace();
+                    }
+                }
+
+                if ((ds.getString("allRounder2")) != null){
+                    String ar2 = ds.getString("allRounder2");
+                    txtAR2Name.setText(ar2);
+                    String location = "playersARImages/" + ar2 + ".jpg";
+                    storageReference = storage.getReference(location);
+                    try {
+                        File localFile = File.createTempFile("tempfile",".jpg");
+                        storageReference.getFile(localFile).addOnSuccessListener(new OnSuccessListener<FileDownloadTask.TaskSnapshot>() {
+                            @Override
+                            public void onSuccess(FileDownloadTask.TaskSnapshot taskSnapshot) {
+                                Bitmap bitmap = BitmapFactory.decodeFile(localFile.getAbsolutePath());
+                                imgAR2.setImageBitmap(bitmap);
+                            }
+                        });
+                    } catch (IOException e) {
+                        e.printStackTrace();
+                    }
+                }
+
+                if ((ds.getString("allRounder3")) != null){
+                    String ar3 = ds.getString("allRounder3");
+                    txtAR3Name.setText(ar3);
+                    String location = "playersARImages/" + ar3 + ".jpg";
+                    storageReference = storage.getReference(location);
+                    try {
+                        File localFile = File.createTempFile("tempfile",".jpg");
+                        storageReference.getFile(localFile).addOnSuccessListener(new OnSuccessListener<FileDownloadTask.TaskSnapshot>() {
+                            @Override
+                            public void onSuccess(FileDownloadTask.TaskSnapshot taskSnapshot) {
+                                Bitmap bitmap = BitmapFactory.decodeFile(localFile.getAbsolutePath());
+                                imgAR3.setImageBitmap(bitmap);
+                            }
+                        });
+                    } catch (IOException e) {
+                        e.printStackTrace();
+                    }
+                }
             }
         });
 

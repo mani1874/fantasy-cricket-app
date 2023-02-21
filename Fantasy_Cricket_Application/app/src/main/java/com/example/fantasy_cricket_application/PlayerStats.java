@@ -19,7 +19,7 @@ public class PlayerStats extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_player_stats);
-        this.setTitle("Player Statistics");
+        this.setTitle("Player Statistics"); //random comment
 
         batsmenStats = findViewById(R.id.batsmenStatsBtn);
         bowlerStats = findViewById(R.id.bowlerStatsBtn);
