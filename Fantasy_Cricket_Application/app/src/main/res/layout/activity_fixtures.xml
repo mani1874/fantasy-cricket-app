@@ -475,16 +475,33 @@
         android:layout_height="50dp"
         android:background="@drawable/round_btn"
         android:fontFamily="@font/work_sans"
-        android:text="Picks"
+        android:text="Picks based on premiums"
         android:textAllCaps="false"
         android:textSize="16sp"
         android:textStyle="bold"
         app:backgroundTint="@null"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.527"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.856" />
+        app:layout_constraintVertical_bias="0.794" />
+
+    <Button
+        android:id="@+id/testerBtn"
+        android:layout_width="387dp"
+        android:layout_height="50dp"
+        android:background="@drawable/round_btn"
+        android:fontFamily="@font/work_sans"
+        android:text="Picks based on points"
+        android:textAllCaps="false"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        app:backgroundTint="@null"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.498"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.884" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

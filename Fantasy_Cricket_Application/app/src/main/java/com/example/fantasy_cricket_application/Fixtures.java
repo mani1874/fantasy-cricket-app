@@ -28,6 +28,7 @@ public class Fixtures extends AppCompatActivity {
     private TextView team1;
     private Button fixtureBack;
     private Button fixtureList;
+    private Button fixtureTester;
     private TextView barntGreenFix;
     private TextView halesowenFix;
     private TextView kidderministerFix;
@@ -53,6 +54,10 @@ public class Fixtures extends AppCompatActivity {
     ArrayList<TextView> teamPremiums;
     ArrayList<String> teams = new ArrayList<>(Arrays.asList("Barnt_Green","Halesowen","Kidderminister","Moseley","Ombersley","Shrewsbury","Smethwick","Wolverhampton"));
     ArrayList<String> teamPremPlayers = new ArrayList<>(Arrays.asList("Josh Banton","Eddie Rhodes","Matt Pardoe","Abraash Khan","Daryl Mitchell","Will Parton","Bilal Shafayat","Kieron Patel"));
+    ArrayList<String> inFormTeams;
+    ArrayList<String> halesowenPlayers, barntGreenPlayers, moseleyPlayers, kidderministerPlayers, ombersleyPlayers, shrewsburyPlayers, smethwickPlayers, wolverhamptonPlayers;
+    ArrayList<String> picks;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -62,6 +67,7 @@ public class Fixtures extends AppCompatActivity {
         team1 = findViewById(R.id.fixTVName);
         fixtureBack = findViewById(R.id.fixtureBack);
         fixtureList = findViewById(R.id.fixtureList);
+        fixtureTester = findViewById(R.id.testerBtn);
         barntGreenFix = findViewById(R.id.barntGreenFixTV);
         halesowenFix = findViewById(R.id.halesowenFixTV);
         kidderministerFix = findViewById(R.id.kidderministerFixTV);
@@ -83,6 +89,16 @@ public class Fixtures extends AppCompatActivity {
 
         teamFixtures = new ArrayList<>(Arrays.asList(barntGreenFix,halesowenFix,kidderministerFix,moseleyFix,ombersleyFix,shrewsburyFix,smethwickFix,wolverhamptonFix));
         teamPremiums = new ArrayList<>(Arrays.asList(bgPremiumTV,halesowenPremiumTV,kidderministerPremiumTV,moseleyPremiumTV,ombersleyPremiumTV,shrewsburyPremiumTV,smethwickPremiumTV,wolverhamptonPremiumTV));
+        inFormTeams = new ArrayList<String>();
+        halesowenPlayers = new ArrayList<String>();
+        barntGreenPlayers = new ArrayList<String>();
+        moseleyPlayers = new ArrayList<String>();
+        kidderministerPlayers = new ArrayList<String>();
+        ombersleyPlayers = new ArrayList<String>();
+        shrewsburyPlayers = new ArrayList<String>();
+        smethwickPlayers = new ArrayList<String>();
+        wolverhamptonPlayers = new ArrayList<String>();
+        picks = new ArrayList<String>();
 
         db.collection("fixtures").get().addOnCompleteListener(new OnCompleteListener<QuerySnapshot>() {
             @Override
@@ -115,6 +131,7 @@ public class Fixtures extends AppCompatActivity {
                             teamFixtures.get(i).setText(fix);
                             teamPremiums.get(i).setText(premium);
                             topPlayerPicks.add(teamPremPlayers.get(teams.indexOf(fix)));
+                            inFormTeams.add(fix);
                             i++;
                         }
 
@@ -123,6 +140,7 @@ public class Fixtures extends AppCompatActivity {
                             teamFixtures.get(i).setText(fix);
                             teamPremiums.get(i).setText(premium);
                             topPlayerPicks.add(teamPremPlayers.get(teams.indexOf(fix)));
+                            inFormTeams.add(fix);
                             i++;
                         }
 
@@ -143,7 +161,6 @@ public class Fixtures extends AppCompatActivity {
         team1.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                //team1.setBackgroundColor(Color.parseColor("#0F9D58"));
 
             }
         });
@@ -155,7 +172,214 @@ public class Fixtures extends AppCompatActivity {
             }
         });
 
+        fixtureTester.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+
+                for (int i = 0; i < HomeActivity.highestValueDocumentIDsPlayers.size(); i++) {
+                    db.collection("players").document(HomeActivity.highestValueDocumentIDsPlayers.get(i)).get().addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
+                        @Override
+                        public void onComplete(@NonNull Task<DocumentSnapshot> task) {
+                            DocumentSnapshot ds = task.getResult();
+                            String s = ds.getString("club");
+                            if (s.equals("Halesowen")) {
+                                halesowenPlayers.add(ds.getString("name"));
+                            }
+                            if (s.equals("Barnt_Green")) {
+                                barntGreenPlayers.add(ds.getString("name"));
+                            }
+                            if (s.equals("Moseley")) {
+                                moseleyPlayers.add(ds.getString("name"));
+                            }
+                            if (s.equals("Kidderminister")) {
+                                kidderministerPlayers.add(ds.getString("name"));
+                            }
+                            if (s.equals("Ombersley")) {
+                                ombersleyPlayers.add(ds.getString("name"));
+                            }
+                            if (s.equals("Shrewsbury")) {
+                                shrewsburyPlayers.add(ds.getString("name"));
+                            }
+                            if (s.equals("Smethwick")) {
+                                smethwickPlayers.add(ds.getString("name"));
+                            }
+                            if (s.equals("Wolverhampton")) {
+                                wolverhamptonPlayers.add(ds.getString("name"));
+                            }
+
+                        }
+                    });
+                }
+
+                for (int y = 0; y < HomeActivity.highestValueDocumentIDsBowlers.size(); y++) {
+                    db.collection("playersBowlers").document(HomeActivity.highestValueDocumentIDsBowlers.get(y)).get().addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
+                        @Override
+                        public void onComplete(@NonNull Task<DocumentSnapshot> task) {
+                            DocumentSnapshot dsBowl = task.getResult();
+                            String bowl = dsBowl.getString("club");
+                            if (bowl.equals("Halesowen")) {
+                                halesowenPlayers.add(dsBowl.getString("name"));
+                            }
+                            if (bowl.equals("Barnt_Green")){
+                                barntGreenPlayers.add(dsBowl.getString("name"));
+                            }
+                            if (bowl.equals("Moseley")){
+                                moseleyPlayers.add(dsBowl.getString("name"));
+                            }
+                            if (bowl.equals("Kidderminister")){
+                                kidderministerPlayers.add(dsBowl.getString("name"));
+                            }
+                            if (bowl.equals("Ombersley")){
+                                ombersleyPlayers.add(dsBowl.getString("name"));
+                            }
+                            if (bowl.equals("Shrewsbury")){
+                                shrewsburyPlayers.add(dsBowl.getString("name"));
+                            }
+                            if (bowl.equals("Smethwick")){
+                                smethwickPlayers.add(dsBowl.getString("name"));
+                            }
+                            if (bowl.equals("Wolverhampton")){
+                                wolverhamptonPlayers.add(dsBowl.getString("name"));
+                            }
+                        }
+                    });
+                }
+
+                for (int z=0; z<HomeActivity.highestValueDocumentIDsWKs.size(); z++)
+                    db.collection("playersWKs").document(HomeActivity.highestValueDocumentIDsWKs.get(z)).get().addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
+                        @Override
+                        public void onComplete(@NonNull Task<DocumentSnapshot> task) {
+                            DocumentSnapshot dsWK = task.getResult();
+                            String wk = dsWK.getString("club");
+                            if (wk.equals("Halesowen")){
+                                halesowenPlayers.add(dsWK.getString("name"));
+                            }
+                            if (wk.equals("Barnt_Green")){
+                                barntGreenPlayers.add(dsWK.getString("name"));
+                            }
+                            if (wk.equals("Moseley")){
+                                moseleyPlayers.add(dsWK.getString("name"));
+                            }
+                            if (wk.equals("Kidderminister")){
+                                kidderministerPlayers.add(dsWK.getString("name"));
+                            }
+                            if (wk.equals("Ombersley")){
+                                ombersleyPlayers.add(dsWK.getString("name"));
+                            }
+                            if (wk.equals("Shrewsbury")){
+                                shrewsburyPlayers.add(dsWK.getString("name"));
+                            }
+                            if (wk.equals("Smethwick")){
+                                ombersleyPlayers.add(dsWK.getString("name"));
+                            }
+                            if (wk.equals("Wolverhampton")){
+                                wolverhamptonPlayers.add(dsWK.getString("name"));
+                            }
+                        }
+                    });
+
+                for (int x=0; x<HomeActivity.highestValueDocumentIDsARs.size(); x++){
+                    db.collection("playersAllRounders").document(HomeActivity.highestValueDocumentIDsARs.get(x)).get().addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
+                        @Override
+                        public void onComplete(@NonNull Task<DocumentSnapshot> task) {
+                            DocumentSnapshot dsAR = task.getResult();
+                            String ar = dsAR.getString("club");
+                            if (ar.equals("Halesowen")){
+                                halesowenPlayers.add(dsAR.getString("name"));
+                            }
+                            if (ar.equals("Barnt_Green")){
+                                barntGreenPlayers.add(dsAR.getString("name"));
+                            }
+                            if (ar.equals("Moseley")){
+                                moseleyPlayers.add(dsAR.getString("name"));
+                            }
+                            if (ar.equals("Ombersley")){
+                                ombersleyPlayers.add(dsAR.getString("name"));
+                            }
+                            if (ar.equals("Kidderminister")){
+                                kidderministerPlayers.add(dsAR.getString("name"));
+                            }
+                            if (ar.equals("Shrewsbury")){
+                                shrewsburyPlayers.add(dsAR.getString("name"));
+                            }
+                            if (ar.equals("Smethwick")){
+                                smethwickPlayers.add(dsAR.getString("name"));
+                            }
+                            if (ar.equals("Wolverhampton")){
+                                wolverhamptonPlayers.add(dsAR.getString("name"));
+                            }
+                        }
+                    });
+                }
+                ShowPlayersDialogBox();
+                }
+
+        });
+
     }
+
+    private void ShowRecommendationDialog(ArrayList<String> picks){
+        Dialog dialog = new Dialog(Fixtures.this);
+        dialog.setCancelable(true);
+        dialog.setContentView(R.layout.recommenderdialog);
+        TextView title = dialog.findViewById(R.id.openerTitleTV1);
+        TextView topPicks = dialog.findViewById(R.id.picks1);
+
+        title.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                topPicks.setText(String.join(", ", picks));
+            }
+        });
+
+        dialog.show();
+    }
+
+    private void ShowPlayersDialogBox(){
+        picks.clear();
+        Dialog dialog = new Dialog(Fixtures.this);
+        dialog.setCancelable(true);
+        dialog.setContentView(R.layout.playersdialog);
+        Button playersDialogBtn = dialog.findViewById(R.id.playersDialogBtn);
+        //picks.clear();
+
+        if (inFormTeams.contains("Halesowen")){
+            picks.addAll(halesowenPlayers);
+        }
+        if (inFormTeams.contains("Barnt_Green")){
+            picks.addAll(barntGreenPlayers);
+        }
+        if (inFormTeams.contains("Moseley")){
+            picks.addAll(moseleyPlayers);
+        }
+        if (inFormTeams.contains("Kidderminister")){
+            picks.addAll(kidderministerPlayers);
+        }
+        if (inFormTeams.contains("Ombersley")){
+            picks.addAll(ombersleyPlayers);
+        }
+        if (inFormTeams.contains("Shrewsbury")){
+            picks.addAll(shrewsburyPlayers);
+        }
+        if (inFormTeams.contains("Smethwick")){
+            picks.addAll(smethwickPlayers);
+        }
+        if (inFormTeams.contains("Wolverhampton")){
+            picks.addAll(wolverhamptonPlayers);
+        }
+
+        playersDialogBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                ShowRecommendationDialog(picks);
+            }
+        });
+
+
+
+        dialog.show();
+    }
+
 
     private void ShowDialogBox(){
         Dialog dialog = new Dialog(Fixtures.this);

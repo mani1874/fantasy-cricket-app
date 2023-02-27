@@ -213,6 +213,10 @@ public class HomeActivity extends AppCompatActivity {
         fixturesBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+                BatsmenTOW();
+                BowlersTOW();
+                WicketKeepersTOW();
+                AllRoundersTOW();
                 startActivity(new Intent(HomeActivity.this, Fixtures.class));
                 finish();
             }
