@@ -13,6 +13,10 @@ public class PlayerStats extends AppCompatActivity {
     private Button bowlerStats;
     private Button wkStats;
     private Button allRoundersStats;
+    private Button batsmenGWStats;
+    private Button bowlerGWStats;
+    private Button allRounderGWStats;
+    private Button wkGWStats;
     private Button playerStatsBack;
 
     @Override
@@ -25,6 +29,10 @@ public class PlayerStats extends AppCompatActivity {
         bowlerStats = findViewById(R.id.bowlerStatsBtn);
         wkStats = findViewById(R.id.WKStatsBtn);
         allRoundersStats = findViewById(R.id.ARStatsBtn);
+        batsmenGWStats = findViewById(R.id.batsmenStatsBtn2);
+        bowlerGWStats = findViewById(R.id.bowlerStatsBtn2);
+        allRounderGWStats = findViewById(R.id.ARStatsBtn2);
+        wkGWStats = findViewById(R.id.WKStatsBtn2);
         playerStatsBack = findViewById(R.id.statsBackBtn);
 
         batsmenStats.setOnClickListener(new View.OnClickListener() {
@@ -62,6 +70,42 @@ public class PlayerStats extends AppCompatActivity {
             public void onClick(View view) {
                 Intent startIntent = new Intent(PlayerStats.this, ViewPlayerStats.class);
                 startIntent.putExtra("positionSelected","playersAllRounders");
+                startActivity(startIntent);
+                finish();
+            }
+        });
+
+        batsmenGWStats.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent startIntent = new Intent(PlayerStats.this, ViewBatsmenGWStats.class);
+                startActivity(startIntent);
+                finish();
+            }
+        });
+
+        bowlerGWStats.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent startIntent = new Intent(PlayerStats.this, ViewBowlerGWStats.class);
+                startActivity(startIntent);
+                finish();
+            }
+        });
+
+        wkGWStats.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent startIntent = new Intent(PlayerStats.this, ViewWKGWStats.class);
+                startActivity(startIntent);
+                finish();
+            }
+        });
+
+        allRounderGWStats.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent startIntent = new Intent(PlayerStats.this, ViewAllRounderGWStats.class);
                 startActivity(startIntent);
                 finish();
             }

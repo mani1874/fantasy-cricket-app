@@ -36,7 +36,7 @@ public class ViewPlayerStats extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_view_player_stats);
-        this.setTitle("View player statistics");
+        this.setTitle("View general player statistics");
 
         db = FirebaseFirestore.getInstance();
         positionSelected = getIntent().getStringExtra("positionSelected");

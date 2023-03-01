@@ -12,16 +12,17 @@
         android:layout_height="71dp"
         android:background="@drawable/curved_btn"
         android:fontFamily="@font/work_sans"
-        android:text="Batsmen"
+        android:text="General batsmen stats"
         android:textAllCaps="false"
-        android:textSize="20sp"
+        android:textSize="14sp"
         android:textStyle="bold"
         app:backgroundTint="@null"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.13"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.185" />
+        app:layout_constraintVertical_bias="0.183" />
 
     <Button
         android:id="@+id/bowlerStatsBtn"
@@ -29,17 +30,35 @@
         android:layout_height="71dp"
         android:background="@drawable/curved_btn"
         android:fontFamily="@font/work_sans"
-        android:text="Bowlers"
+        android:text="General bowlers stats"
         android:textAllCaps="false"
-        android:textSize="20sp"
+        android:textSize="14sp"
         android:textStyle="bold"
         app:backgroundTint="@null"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.501"
+        app:layout_constraintHorizontal_bias="0.13"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.359" />
+        app:layout_constraintVertical_bias="0.362" />
+
+    <Button
+        android:id="@+id/bowlerStatsBtn2"
+        android:layout_width="150dp"
+        android:layout_height="71dp"
+        android:background="@drawable/curved_btn"
+        android:fontFamily="@font/work_sans"
+        android:text="Bowlers GW stats"
+        android:textAllCaps="false"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        app:backgroundTint="@null"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.835"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.362" />
 
     <Button
         android:id="@+id/WKStatsBtn"
@@ -47,17 +66,35 @@
         android:layout_height="71dp"
         android:background="@drawable/curved_btn"
         android:fontFamily="@font/work_sans"
-        android:text="WKs"
+        android:text="General WK stats"
         android:textAllCaps="false"
-        android:textSize="20sp"
+        android:textSize="14sp"
         android:textStyle="bold"
         app:backgroundTint="@null"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.501"
+        app:layout_constraintHorizontal_bias="0.13"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.542" />
+        app:layout_constraintVertical_bias="0.545" />
+
+    <Button
+        android:id="@+id/WKStatsBtn2"
+        android:layout_width="150dp"
+        android:layout_height="71dp"
+        android:background="@drawable/curved_btn"
+        android:fontFamily="@font/work_sans"
+        android:text="WK GW stats"
+        android:textAllCaps="false"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        app:backgroundTint="@null"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.835"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.545" />
 
     <Button
         android:id="@+id/ARStatsBtn"
@@ -65,17 +102,35 @@
         android:layout_height="71dp"
         android:background="@drawable/curved_btn"
         android:fontFamily="@font/work_sans"
-        android:text="ARs"
+        android:text="General AR stats"
         android:textAllCaps="false"
-        android:textSize="20sp"
+        android:textSize="14sp"
         android:textStyle="bold"
         app:backgroundTint="@null"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.501"
+        app:layout_constraintHorizontal_bias="0.13"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.715" />
+        app:layout_constraintVertical_bias="0.718" />
+
+    <Button
+        android:id="@+id/ARStatsBtn2"
+        android:layout_width="150dp"
+        android:layout_height="71dp"
+        android:background="@drawable/curved_btn"
+        android:fontFamily="@font/work_sans"
+        android:text="AR GW stats"
+        android:textAllCaps="false"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        app:backgroundTint="@null"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.835"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.718" />
 
     <TextView
         android:id="@+id/textView35"
@@ -106,4 +161,21 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintVertical_bias="0.976" />
+
+    <Button
+        android:id="@+id/batsmenStatsBtn2"
+        android:layout_width="150dp"
+        android:layout_height="71dp"
+        android:background="@drawable/curved_btn"
+        android:fontFamily="@font/work_sans"
+        android:text="Batsmen GW stats"
+        android:textAllCaps="false"
+        android:textStyle="bold"
+        app:backgroundTint="@null"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.835"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.183" />
 </androidx.constraintlayout.widget.ConstraintLayout>
