@@ -17,6 +17,7 @@ import com.google.android.gms.tasks.Task;
 import com.google.firebase.auth.AuthResult;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.firestore.DocumentSnapshot;
+import com.google.firebase.firestore.FirebaseFirestore;
 
 public class LoginActivity extends AppCompatActivity {
 
@@ -26,7 +27,8 @@ public class LoginActivity extends AppCompatActivity {
     private Button login;
     private TextView signUp;
     private FirebaseAuth auth;
-
+    private FirebaseFirestore db;
+    private String update;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -38,6 +40,15 @@ public class LoginActivity extends AppCompatActivity {
         login = findViewById(R.id.loginButton);
         signUp = findViewById(R.id.signUpTV);
         auth = FirebaseAuth.getInstance();
+        db = FirebaseFirestore.getInstance();
+        db.collection("user").document("bC23QwohqghsECqq2w6T").get().addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
+            @Override
+            public void onComplete(@NonNull Task<DocumentSnapshot> task) {
+                DocumentSnapshot ds = task.getResult();
+                update = ds.getString("update");
+            }
+        });
+
 
         login.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -84,9 +95,17 @@ public class LoginActivity extends AppCompatActivity {
                         finish();
                     }
                     else{
-                        Toast.makeText(LoginActivity.this, "Login Successful", Toast.LENGTH_SHORT).show();
-                        startActivity(new Intent(LoginActivity.this, HomeActivity.class));
-                        finish();
+                        if (update.equals("true")){
+                            Toast.makeText(LoginActivity.this, "Login Successful", Toast.LENGTH_SHORT).show();
+                            startActivity(new Intent(LoginActivity.this, UpdateHome.class));
+                            finish();
+                        }
+
+                        else{
+                            Toast.makeText(LoginActivity.this, "Login Successful", Toast.LENGTH_SHORT).show();
+                            startActivity(new Intent(LoginActivity.this, HomeActivity.class));
+                            finish();
+                        }
                     }
                 }
                 else{

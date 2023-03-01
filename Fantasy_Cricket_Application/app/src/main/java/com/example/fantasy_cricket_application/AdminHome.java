@@ -150,20 +150,7 @@ public class AdminHome extends AppCompatActivity {
                 db.collection("user").document("bC23QwohqghsECqq2w6T").update("gameweekNo",gameweekNo);
                 resetChips();
                 CalculateGWAverage();
-                //need to reset all player points to 0
-                /*db.collection("players").get().addOnCompleteListener(new OnCompleteListener<QuerySnapshot>() {
-                    @Override
-                    public void onComplete(@NonNull Task<QuerySnapshot> task) {
-                        if (task.isSuccessful()){
-                            for (QueryDocumentSnapshot document : task.getResult()){
-                                String doc = (String) document.get("name");
-                                if (doc != null){
-                                    db.collection("players").document(doc).update("gwPoints", "0");
-                                }
-                            }
-                        }
-                    }
-                });*/
+                UpdateFinished();
             }
         });
 
@@ -183,7 +170,7 @@ public class AdminHome extends AppCompatActivity {
                         }
                     }
                 });
-
+                UpdateStarted();
             }
         });
 
@@ -574,6 +561,12 @@ public class AdminHome extends AppCompatActivity {
         db.collection("user").document("bC23QwohqghsECqq2w6T").update("gwAverage",Integer.toString(point/(i-1)));
     }
 
+    private void UpdateStarted(){
+        db.collection("user").document("bC23QwohqghsECqq2w6T").update("update","true");
+    }
 
+    private void UpdateFinished(){
+        db.collection("user").document("bC23QwohqghsECqq2w6T").update("update","false");
+    }
 
 }
