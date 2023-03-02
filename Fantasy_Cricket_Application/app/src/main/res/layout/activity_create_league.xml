@@ -41,8 +41,8 @@
 
     <Button
         android:id="@+id/createLeagueButton"
-        android:layout_width="391dp"
-        android:layout_height="45dp"
+        android:layout_width="394dp"
+        android:layout_height="51dp"
         android:background="@drawable/round_btn"
         android:fontFamily="@font/work_sans"
         android:text="Create"
@@ -50,19 +50,21 @@
         android:textAllCaps="false"
         android:textSize="20sp"
         android:textStyle="bold"
+        app:backgroundTint="@null"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.685"
-        app:backgroundTint="@null"/>
+        app:layout_constraintVertical_bias="0.685" />
 
     <EditText
         android:id="@+id/nameEditText"
-        android:layout_width="405dp"
+        android:layout_width="390dp"
         android:layout_height="61dp"
         android:ems="10"
+        android:fontFamily="@font/work_sans"
         android:inputType="textPersonName"
+        android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -72,19 +74,19 @@
     <Button
         android:id="@+id/createLeagueBackBtn"
         android:layout_width="391dp"
-        android:layout_height="45dp"
+        android:layout_height="51dp"
         android:background="@drawable/round_btn"
         android:fontFamily="@font/work_sans"
         android:text="Back"
         android:textAllCaps="false"
         android:textSize="20sp"
         android:textStyle="bold"
+        app:backgroundTint="@null"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.79"
-        app:backgroundTint="@null"/>
+        app:layout_constraintVertical_bias="0.79" />
 
     <ImageView
         android:id="@+id/imageView"
