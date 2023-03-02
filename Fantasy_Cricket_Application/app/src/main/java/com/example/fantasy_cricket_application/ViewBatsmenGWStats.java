@@ -43,7 +43,7 @@ public class ViewBatsmenGWStats extends AppCompatActivity {
         adapter = new ViewBatsmenGWStats.PlayerAdapter(this, new ArrayList<BatsmenGW>());
         backBtn = findViewById(R.id.batsmengwBackBtn);
 
-        db.collection(collection.get(Integer.parseInt(HomeActivity.gwNo))).get().addOnSuccessListener(new OnSuccessListener<QuerySnapshot>() {
+        db.collection(collection.get(Integer.parseInt(HomeActivity.gwNo)-1)).get().addOnSuccessListener(new OnSuccessListener<QuerySnapshot>() {
             @Override
             public void onSuccess(QuerySnapshot queryDocumentSnapshots) {
                 for (QueryDocumentSnapshot qdoc : queryDocumentSnapshots){

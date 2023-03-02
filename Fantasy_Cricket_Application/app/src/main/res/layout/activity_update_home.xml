@@ -8,8 +8,8 @@
 
     <TextView
         android:id="@+id/textView55"
-        android:layout_width="413dp"
-        android:layout_height="60dp"
+        android:layout_width="396dp"
+        android:layout_height="89dp"
         android:fontFamily="@font/work_sans"
         android:text="Gameweek update is taking place"
         android:textAlignment="center"
@@ -51,8 +51,8 @@
 
     <Button
         android:id="@+id/updateLOBtn"
-        android:layout_width="392dp"
-        android:layout_height="52dp"
+        android:layout_width="377dp"
+        android:layout_height="50dp"
         android:background="@drawable/round_btn"
         android:fontFamily="@font/work_sans"
         android:text="Log Out"

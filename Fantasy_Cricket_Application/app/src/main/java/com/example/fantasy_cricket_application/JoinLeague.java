@@ -49,7 +49,7 @@ public class JoinLeague extends AppCompatActivity {
                     Toast.makeText(JoinLeague.this, "You haven't entered a code!", Toast.LENGTH_SHORT).show();
                 } else {
                     joinLeagueWithCode(userEmail, txt_leagueCodeEntry);
-                    updateUsersLeagues(userEmail, txt_leagueCodeEntry);
+                    //updateUsersLeagues(userEmail, txt_leagueCodeEntry);
                     startActivity(new Intent(JoinLeague.this, HomeActivity.class));
                     finish();
                 }
@@ -107,6 +107,7 @@ public class JoinLeague extends AppCompatActivity {
             public void onComplete(@NonNull Task<Void> task) {
                 if (task.isSuccessful()){
                     Toast.makeText(JoinLeague.this, "You have successfully entered this league!", Toast.LENGTH_SHORT).show();
+                    updateUsersLeagues(userEmail, txt_leagueCodeEntry);
                 }
                 else{
                     Toast.makeText(JoinLeague.this, "Unable to enter league", Toast.LENGTH_SHORT).show();

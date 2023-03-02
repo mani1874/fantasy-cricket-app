@@ -35,6 +35,13 @@ public class PlayerStats extends AppCompatActivity {
         wkGWStats = findViewById(R.id.WKStatsBtn2);
         playerStatsBack = findViewById(R.id.statsBackBtn);
 
+        if (HomeActivity.gwNo.equals("0")){
+            batsmenGWStats.setEnabled(false);
+            bowlerGWStats.setEnabled(false);
+            allRounderGWStats.setEnabled(false);
+            wkGWStats.setEnabled(false);
+        }
+
         batsmenStats.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {

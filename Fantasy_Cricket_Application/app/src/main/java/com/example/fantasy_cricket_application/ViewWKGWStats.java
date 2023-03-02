@@ -45,7 +45,7 @@ public class ViewWKGWStats extends AppCompatActivity {
         db = FirebaseFirestore.getInstance();
         adapter = new ViewWKGWStats.PlayerAdapter(this, new ArrayList<WicketKeeperGW>());
 
-        db.collection(collection.get(Integer.parseInt(HomeActivity.gwNo))).get().addOnSuccessListener(new OnSuccessListener<QuerySnapshot>() {
+        db.collection(collection.get(Integer.parseInt(HomeActivity.gwNo)-1)).get().addOnSuccessListener(new OnSuccessListener<QuerySnapshot>() {
             @Override
             public void onSuccess(QuerySnapshot queryDocumentSnapshots) {
                 for (QueryDocumentSnapshot qdoc : queryDocumentSnapshots){

@@ -44,7 +44,7 @@ public class ViewBowlerGWStats extends AppCompatActivity {
         adapter = new ViewBowlerGWStats.PlayerAdapter(this, new ArrayList<BowlerGW>());
         bowlerGWBack = findViewById(R.id.bowlGWBackBtn);
 
-        db.collection(collection.get(Integer.parseInt(HomeActivity.gwNo))).get().addOnSuccessListener(new OnSuccessListener<QuerySnapshot>() {
+        db.collection(collection.get(Integer.parseInt(HomeActivity.gwNo)-1)).get().addOnSuccessListener(new OnSuccessListener<QuerySnapshot>() {
             @Override
             public void onSuccess(QuerySnapshot queryDocumentSnapshots) {
                 for (QueryDocumentSnapshot qdoc : queryDocumentSnapshots){

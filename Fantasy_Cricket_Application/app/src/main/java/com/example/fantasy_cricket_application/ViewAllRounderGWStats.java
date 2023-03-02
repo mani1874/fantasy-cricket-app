@@ -43,14 +43,14 @@ public class ViewAllRounderGWStats extends AppCompatActivity {
         arGWStatsBack = findViewById(R.id.arGWStatsBackBtn);
         adapter = new ViewAllRounderGWStats.PlayerAdapter(this, new ArrayList<AllRounderGW>());
 
-        db.collection(collection.get(Integer.parseInt(HomeActivity.gwNo))).get().addOnSuccessListener(new OnSuccessListener<QuerySnapshot>() {
+        db.collection(collection.get(Integer.parseInt(HomeActivity.gwNo)-1)).get().addOnSuccessListener(new OnSuccessListener<QuerySnapshot>() {
             @Override
             public void onSuccess(QuerySnapshot queryDocumentSnapshots) {
                 for (QueryDocumentSnapshot qdoc : queryDocumentSnapshots){
                     AllRounderGW p = qdoc.toObject(ViewAllRounderGWStats.AllRounderGW.class);
                     players.add(p);
                 }
-                adapter.addAll(players); //random comment
+                adapter.addAll(players);
             }
         });
 
