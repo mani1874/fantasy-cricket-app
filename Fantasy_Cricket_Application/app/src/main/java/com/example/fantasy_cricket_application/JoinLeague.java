@@ -71,7 +71,8 @@ public class JoinLeague extends AppCompatActivity {
             public void onComplete(@NonNull Task<QuerySnapshot> task) {
                 if (task.isSuccessful()){
                     for (QueryDocumentSnapshot document : task.getResult()){
-                        nameLeague = document.get("leagueName").toString();
+                        //nameLeague = document.get("leagueName");
+                        nameLeague = document.getString("leagueName");
                     }
                 }
             }
