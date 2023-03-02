@@ -53,7 +53,7 @@
 
     <Button
         android:id="@+id/joinLeagueBtn"
-        android:layout_width="391dp"
+        android:layout_width="385dp"
         android:layout_height="51dp"
         android:background="@drawable/round_btn"
         android:fontFamily="@font/work_sans"
@@ -71,7 +71,7 @@
 
     <Button
         android:id="@+id/joinLeagueBack"
-        android:layout_width="391dp"
+        android:layout_width="385dp"
         android:layout_height="51dp"
         android:background="@drawable/round_btn"
         android:fontFamily="@font/work_sans"
