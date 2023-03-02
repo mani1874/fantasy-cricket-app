@@ -109,7 +109,7 @@ public class TeamOfWeek extends AppCompatActivity {
                 //System.out.println(HomeActivity.highestValueDocumentIDsARs);
 
                 String bat1 = HomeActivity.highestValueDocumentIDsPlayers.get(0);
-                teamBat1.setText(bat1);
+                teamBat1.setText(bat1.replaceAll("_"," "));
                 String locationB1 = "playersImages/" + bat1 + ".jpg";
                 storageReference = storage.getReference(locationB1);
                 try {
@@ -126,7 +126,7 @@ public class TeamOfWeek extends AppCompatActivity {
                 }
 
                 String bat2 = HomeActivity.highestValueDocumentIDsPlayers.get(1);
-                teamBat2.setText(bat2);
+                teamBat2.setText(bat2.replaceAll("_"," "));
                 String locationB2 = "playersImages/" + bat2 + ".jpg";
                 storageReference = storage.getReference(locationB2);
                 try {
@@ -143,7 +143,7 @@ public class TeamOfWeek extends AppCompatActivity {
                 }
 
                 String bat3 = HomeActivity.highestValueDocumentIDsPlayers.get(2);
-                teamBat3.setText(bat3);
+                teamBat3.setText(bat3.replaceAll("_"," "));
                 String locationB3 = "playersImages/" + bat3 + ".jpg";
                 storageReference = storage.getReference(locationB3);
                 try {
@@ -160,7 +160,7 @@ public class TeamOfWeek extends AppCompatActivity {
                 }
 
                 String bat4 = HomeActivity.highestValueDocumentIDsPlayers.get(3);
-                teamBat4.setText(bat4);
+                teamBat4.setText(bat4.replaceAll("_"," "));
                 String locationB4 = "playersImages/" + bat4 + ".jpg";
                 storageReference = storage.getReference(locationB4);
                 try {
@@ -177,7 +177,7 @@ public class TeamOfWeek extends AppCompatActivity {
                 }
 
                 String bowler1 = HomeActivity.highestValueDocumentIDsBowlers.get(0);
-                teamBowl1.setText(bowler1);
+                teamBowl1.setText(bowler1.replaceAll("_"," "));
                 String locationBowl1 = "playersBowlersImages/" + bowler1 + ".jpg";
                 storageReference = storage.getReference(locationBowl1);
                 try {
@@ -194,7 +194,7 @@ public class TeamOfWeek extends AppCompatActivity {
                 }
 
                 String bowler2 = HomeActivity.highestValueDocumentIDsBowlers.get(1);
-                teamBowl2.setText(bowler2);
+                teamBowl2.setText(bowler2.replaceAll("_"," "));
                 String locationBowl2 = "playersBowlersImages/" + bowler2 + ".jpg";
                 storageReference = storage.getReference(locationBowl2);
                 try {
@@ -211,7 +211,7 @@ public class TeamOfWeek extends AppCompatActivity {
                 }
 
                 String bowler3 = HomeActivity.highestValueDocumentIDsBowlers.get(2);
-                teamBowl3.setText(bowler3);
+                teamBowl3.setText(bowler3.replaceAll("_"," "));
                 String locationBowl3 = "playersBowlersImages/" + bowler3 + ".jpg";
                 storageReference = storage.getReference(locationBowl3);
                 try {
@@ -228,7 +228,7 @@ public class TeamOfWeek extends AppCompatActivity {
                 }
 
                 String wk = HomeActivity.highestValueDocumentIDsWKs.get(0);
-                teamWK.setText(wk);
+                teamWK.setText(wk.replaceAll("_"," "));
                 String locationWK = "playersWKImages/" + wk + ".jpg";
                 storageReference = storage.getReference(locationWK);
                 try {
@@ -245,7 +245,7 @@ public class TeamOfWeek extends AppCompatActivity {
                 }
 
                 String ar1 = HomeActivity.highestValueDocumentIDsARs.get(0);
-                teamAR1.setText(ar1);
+                teamAR1.setText(ar1.replaceAll("_"," "));
                 String locationAR1 = "playersARImages/" + ar1 + ".jpg";
                 storageReference = storage.getReference(locationAR1);
                 try {
@@ -262,7 +262,7 @@ public class TeamOfWeek extends AppCompatActivity {
                 }
 
                 String ar2 = HomeActivity.highestValueDocumentIDsARs.get(1);
-                teamAR2.setText(ar2);
+                teamAR2.setText(ar2.replaceAll("_"," "));
                 String locationAR2 = "playersARImages/" + ar2 + ".jpg";
                 storageReference = storage.getReference(locationAR2);
                 try {
@@ -279,7 +279,7 @@ public class TeamOfWeek extends AppCompatActivity {
                 }
 
                 String ar3 = HomeActivity.highestValueDocumentIDsARs.get(2);
-                teamAR3.setText(ar3);
+                teamAR3.setText(ar3.replaceAll("_"," "));
                 String locationAR3 = "playersARImages/" + ar3 + ".jpg";
                 storageReference = storage.getReference(locationAR3);
                 try {

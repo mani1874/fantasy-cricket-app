@@ -138,7 +138,7 @@ public class ViewGWPoints extends AppCompatActivity {
 
                 if ((ds.getString("batsmen1") != null)){
                     String bat1 = ds.getString("batsmen1");
-                    txtBat1Name.setText(bat1);
+                    txtBat1Name.setText(bat1.replaceAll("_"," "));
                     String location = "playersImages/" + bat1 + ".jpg";
                     storageReference = storage.getReference(location);
                     try {
@@ -158,7 +158,7 @@ public class ViewGWPoints extends AppCompatActivity {
 
                 if ((ds.getString("batsmen2")) != null){
                     String bat2 = ds.getString("batsmen2");
-                    txtBat2Name.setText(bat2);
+                    txtBat2Name.setText(bat2.replaceAll("_"," "));
                     String location = "playersImages/" + bat2 + ".jpg";
                     storageReference = storage.getReference(location);
                     try {
@@ -177,7 +177,7 @@ public class ViewGWPoints extends AppCompatActivity {
 
                 if ((ds.getString("batsmen3")) != null){
                     String bat3 = ds.getString("batsmen3");
-                    txtBat3Name.setText(bat3);
+                    txtBat3Name.setText(bat3.replaceAll("_"," "));
                     String location = "playersImages/" + bat3 + ".jpg";
                     storageReference = storage.getReference(location);
                     try {
@@ -196,7 +196,7 @@ public class ViewGWPoints extends AppCompatActivity {
 
                 if ((ds.getString("batsmen4")) != null){
                     String bat4 = ds.getString("batsmen4");
-                    txtBat4Name.setText(bat4);
+                    txtBat4Name.setText(bat4.replaceAll("_"," "));
                     String location = "playersImages/" + bat4 + ".jpg";
                     storageReference = storage.getReference(location);
                     try {
@@ -215,7 +215,7 @@ public class ViewGWPoints extends AppCompatActivity {
 
                 if ((ds.getString("bowler1")) != null){
                     String bowler1 = ds.getString("bowler1");
-                    txtBowl1Name.setText(bowler1);
+                    txtBowl1Name.setText(bowler1.replaceAll("_"," "));
                     String location = "playersBowlersImages/" + bowler1 + ".jpg";
                     storageReference = storage.getReference(location);
                     try {
@@ -234,7 +234,7 @@ public class ViewGWPoints extends AppCompatActivity {
 
                 if ((ds.getString("bowler2")) != null){
                     String bowler2 = ds.getString("bowler2");
-                    txtBowl2Name.setText(bowler2);
+                    txtBowl2Name.setText(bowler2.replaceAll("_"," "));
                     String location = "playersBowlersImages/" + bowler2 + ".jpg";
                     storageReference = storage.getReference(location);
                     try {
@@ -253,7 +253,7 @@ public class ViewGWPoints extends AppCompatActivity {
 
                 if ((ds.getString("bowler3")) != null){
                     String bowler3 = ds.getString("bowler3");
-                    txtBowl3Name.setText(bowler3);
+                    txtBowl3Name.setText(bowler3.replaceAll("_"," "));
                     String location = "playersBowlersImages/" + bowler3 + ".jpg";
                     storageReference = storage.getReference(location);
                     try {
@@ -272,7 +272,7 @@ public class ViewGWPoints extends AppCompatActivity {
 
                 if ((ds.getString("wicketKeeper")) != null){
                     String wk = ds.getString("wicketKeeper");
-                    txtWKName.setText(wk);
+                    txtWKName.setText(wk.replaceAll("_"," "));
                     String location = "playersWKImages/" + wk + ".jpg";
                     storageReference = storage.getReference(location);
                     try {
@@ -291,7 +291,7 @@ public class ViewGWPoints extends AppCompatActivity {
 
                 if ((ds.getString("allRounder1")) != null){
                     String ar1 = ds.getString("allRounder1");
-                    txtAR1Name.setText(ar1);
+                    txtAR1Name.setText(ar1.replaceAll("_"," "));
                     String location = "playersARImages/" + ar1 + ".jpg";
                     storageReference = storage.getReference(location);
                     try {
@@ -310,7 +310,7 @@ public class ViewGWPoints extends AppCompatActivity {
 
                 if ((ds.getString("allRounder2")) != null){
                     String ar2 = ds.getString("allRounder2");
-                    txtAR2Name.setText(ar2);
+                    txtAR2Name.setText(ar2.replaceAll("_"," "));
                     String location = "playersARImages/" + ar2 + ".jpg";
                     storageReference = storage.getReference(location);
                     try {
@@ -329,7 +329,7 @@ public class ViewGWPoints extends AppCompatActivity {
 
                 if ((ds.getString("allRounder3")) != null){
                     String ar3 = ds.getString("allRounder3");
-                    txtAR3Name.setText(ar3);
+                    txtAR3Name.setText(ar3.replaceAll("_"," "));
                     String location = "playersARImages/" + ar3 + ".jpg";
                     storageReference = storage.getReference(location);
                     try {
