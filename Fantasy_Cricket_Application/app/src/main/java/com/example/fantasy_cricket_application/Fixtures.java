@@ -18,6 +18,8 @@ import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.QueryDocumentSnapshot;
 import com.google.firebase.firestore.QuerySnapshot;
 
+import org.checkerframework.checker.units.qual.A;
+
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -53,7 +55,7 @@ public class Fixtures extends AppCompatActivity {
     ArrayList<TextView> teamFixtures;
     ArrayList<TextView> teamPremiums;
     ArrayList<String> teams = new ArrayList<>(Arrays.asList("Barnt_Green","Halesowen","Kidderminister","Moseley","Ombersley","Shrewsbury","Smethwick","Wolverhampton"));
-    ArrayList<String> teamPremPlayers = new ArrayList<>(Arrays.asList("Josh Banton","Eddie Rhodes","Matt Pardoe","Abraash Khan","Daryl Mitchell","Will Parton","Bilal Shafayat","Kieron Patel"));
+    ArrayList<String> teamPremPlayers = new ArrayList<>(Arrays.asList("josh banton","eddie rhodes","matt pardoe","abraash khan","daryl mitchell","will parton","bilal shafayat","kieron patel"));
     ArrayList<String> inFormTeams;
     ArrayList<String> halesowenPlayers, barntGreenPlayers, moseleyPlayers, kidderministerPlayers, ombersleyPlayers, shrewsburyPlayers, smethwickPlayers, wolverhamptonPlayers;
     ArrayList<String> picks;
@@ -371,7 +373,8 @@ public class Fixtures extends AppCompatActivity {
         playersDialogBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                ShowRecommendationDialog(picks);
+
+                ShowRecommendationDialog(RemoveUnderscores(picks));
             }
         });
 
@@ -390,6 +393,14 @@ public class Fixtures extends AppCompatActivity {
         topPicks.setText(String.join(", ", topPlayerPicks));
 
         dialog.show();
+    }
+
+    private ArrayList<String> RemoveUnderscores(ArrayList<String> picks){
+        ArrayList<String> tempPicks = new ArrayList<String>();
+        for (String s : picks){
+            tempPicks.add(s.replaceAll("_"," "));
+        }
+        return tempPicks;
     }
 
 }
