@@ -29,9 +29,10 @@
 
     <TextView
         android:id="@+id/picks"
-        android:layout_width="370dp"
-        android:layout_height="87dp"
+        android:layout_width="321dp"
+        android:layout_height="82dp"
         android:layout_below="@+id/messageTP"
+        android:layout_marginTop="5dp"
         android:fontFamily="@font/work_sans"
         android:textSize="14sp"
         android:textStyle="bold" />
