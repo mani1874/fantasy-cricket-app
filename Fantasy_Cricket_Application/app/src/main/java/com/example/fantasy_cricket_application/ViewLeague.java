@@ -6,6 +6,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.ImageView;
@@ -96,6 +97,22 @@ public class ViewLeague extends AppCompatActivity {
 
         //String leagueSel = "You are viewing " + leagueSelected;
         //leagueSelTV.setText(leagueSel);
+
+        leagueLV.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+            @Override
+            public void onItemClick(AdapterView<?> adapterView, View view, int i, long l) {
+                String p = leagueLV.getItemAtPosition(i).toString();
+                String s = (p.split("=")[0]).substring(5);
+
+                if (!(s.equals(LoginActivity.getEmail()))){
+                    Intent intent = new Intent(ViewLeague.this, ViewOtherPlayersTeam.class);
+                    intent.putExtra("username",s);
+                    startActivity(intent);
+                    finish();
+                }
+
+            }
+        });
 
     }
 
