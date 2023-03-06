@@ -50,6 +50,7 @@
         android:fontFamily="@font/work_sans"
         android:text="Select one of the options below"
         android:textAlignment="center"
+        android:textColor="#4A2191"
         android:textSize="16sp"
         android:textStyle="bold" />
 

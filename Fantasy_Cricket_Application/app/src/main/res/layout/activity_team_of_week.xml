@@ -139,7 +139,7 @@
     <TextView
         android:id="@+id/teamWKTV"
         android:layout_width="89dp"
-        android:layout_height="21dp"
+        android:layout_height="18dp"
         android:background="@drawable/borderedtv"
         android:fontFamily="@font/work_sans"
         android:textAlignment="center"
