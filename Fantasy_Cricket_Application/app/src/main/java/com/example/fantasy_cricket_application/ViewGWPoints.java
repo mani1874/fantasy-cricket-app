@@ -349,22 +349,22 @@ public class ViewGWPoints extends AppCompatActivity {
         });
 
         try {
-            LoadBatsmenData(HomeActivity.playersList.subList(3,7));
+            LoadBatsmenData(HomeActivity.playersListUnderscore.subList(3,7));
         } catch (InterruptedException e) {
             e.printStackTrace();
         }
         try {
-            LoadBowlerData(HomeActivity.playersList.subList(7,10));
+            LoadBowlerData(HomeActivity.playersListUnderscore.subList(7,10));
         } catch (InterruptedException e) {
             e.printStackTrace();
         }
         try {
-            LoadARData(HomeActivity.playersList.subList(0,3));
+            LoadARData(HomeActivity.playersListUnderscore.subList(0,3));
         } catch (InterruptedException e) {
             e.printStackTrace();
         }
 
-        LoadWKData(HomeActivity.playersList.subList(10,11));
+        LoadWKData(HomeActivity.playersListUnderscore.subList(10,11));
 
         viewHome.setOnClickListener(new View.OnClickListener() {
             @Override

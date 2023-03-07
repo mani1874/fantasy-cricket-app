@@ -55,12 +55,13 @@ public class HomeActivity extends AppCompatActivity {
     static List<String> highestValueDocumentIDsWKs;
     static List<String> highestValueDocumentIDsARs;
     public static ArrayList<String> playersList;
+    public static ArrayList<String> playersListUnderscore;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_home);
-        this.setTitle("Home"); //setting title
+        this.setTitle("Home");
         createLeagueBtn = findViewById(R.id.createLeagueBtn);
         logout = findViewById(R.id.logoutButton);
         joinLeague = findViewById(R.id.joinLeague);
@@ -88,6 +89,7 @@ public class HomeActivity extends AppCompatActivity {
         collectionReferenceARs = db.collection("playersAllRounders");
 
         playersList = new ArrayList<String>();
+        playersListUnderscore = new ArrayList<String>();
 
         db.collection("teams").document(LoginActivity.getEmail()).get().addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
             @Override
@@ -239,16 +241,27 @@ public class HomeActivity extends AppCompatActivity {
            public void onComplete(@NonNull Task<DocumentSnapshot> task) {
                DocumentSnapshot ds = task.getResult();
                playersList.add((ds.getString("allRounder1").replaceAll("_"," ")));
+               playersListUnderscore.add(ds.getString("allRounder1"));
                playersList.add((ds.getString("allRounder2")).replaceAll("_"," "));
+               playersListUnderscore.add(ds.getString("allRounder2"));
                playersList.add((ds.getString("allRounder3").replaceAll("_"," ")));
+               playersListUnderscore.add(ds.getString("allRounder3"));
                playersList.add((ds.getString("batsmen1")).replaceAll("_"," "));
+               playersListUnderscore.add(ds.getString("batsmen1"));
                playersList.add((ds.getString("batsmen2")).replaceAll("_"," "));
+               playersListUnderscore.add(ds.getString("batsmen2"));
                playersList.add((ds.getString("batsmen3")).replaceAll("_"," "));
+               playersListUnderscore.add(ds.getString("batsmen3"));
                playersList.add((ds.getString("batsmen4")).replaceAll("_"," "));
+               playersListUnderscore.add(ds.getString("batsmen4"));
                playersList.add((ds.getString("bowler1")).replaceAll("_"," "));
+               playersListUnderscore.add(ds.getString("bowler1"));
                playersList.add((ds.getString("bowler2")).replaceAll("_"," "));
+               playersListUnderscore.add(ds.getString("bowler2"));
                playersList.add((ds.getString("bowler3").replaceAll("_"," ")));
+               playersListUnderscore.add(ds.getString("bowler3"));
                playersList.add((ds.getString("wicketKeeper").replaceAll("_"," ")));
+               playersListUnderscore.add(ds.getString("wicketKeeper"));
            }
        });
    }

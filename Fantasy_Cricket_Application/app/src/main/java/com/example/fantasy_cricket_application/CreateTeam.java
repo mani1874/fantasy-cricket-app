@@ -176,7 +176,7 @@ public class CreateTeam extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 batsmenSelected = "batsmen1";
-                updateBudgetBatsmen(txtBatsmen1.getText().toString());
+                updateBudgetBatsmen(txtBatsmen1.getText().toString().replaceAll(" ","_"));
                 //Toast.makeText(CreateTeam.this, "this button works", Toast.LENGTH_SHORT).show();
                 Intent startIntent = new Intent(CreateTeam.this, SelectBatsmen.class);
                 startIntent.putExtra("batsmenSelected", batsmenSelected);
@@ -189,7 +189,7 @@ public class CreateTeam extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 batsmenSelected = "batsmen2";
-                updateBudgetBatsmen(txtBatsmen2.getText().toString());
+                updateBudgetBatsmen(txtBatsmen2.getText().toString().replaceAll(" ","_"));
                 //Toast.makeText(CreateTeam.this, "this button works", Toast.LENGTH_SHORT).show();
                 Intent startIntent = new Intent(CreateTeam.this, SelectBatsmen.class);
                 startIntent.putExtra("batsmenSelected", batsmenSelected);
@@ -202,7 +202,7 @@ public class CreateTeam extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 batsmenSelected = "batsmen3";
-                updateBudgetBatsmen(txtBatsmen3.getText().toString());
+                updateBudgetBatsmen(txtBatsmen3.getText().toString().replaceAll(" ","_"));
                 //Toast.makeText(CreateTeam.this, "this button works", Toast.LENGTH_SHORT).show();
                 Intent startIntent = new Intent(CreateTeam.this, SelectBatsmen.class);
                 startIntent.putExtra("batsmenSelected", batsmenSelected);
@@ -215,7 +215,7 @@ public class CreateTeam extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 batsmenSelected = "batsmen4";
-                updateBudgetBatsmen(txtBatsmen4.getText().toString());
+                updateBudgetBatsmen(txtBatsmen4.getText().toString().replaceAll(" ","_"));
                 //Toast.makeText(CreateTeam.this, "this button works", Toast.LENGTH_SHORT).show();
                 Intent startIntent = new Intent(CreateTeam.this, SelectBatsmen.class);
                 startIntent.putExtra("batsmenSelected", batsmenSelected);
@@ -228,7 +228,7 @@ public class CreateTeam extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 bowlerSelected = "bowler1";
-                updateBudgetBowlers(txtBowler1.getText().toString());
+                updateBudgetBowlers(txtBowler1.getText().toString().replaceAll(" ","_"));
                 Intent startIntent = new Intent(CreateTeam.this, SelectBowlers.class);
                 startIntent.putExtra("bowlerSelected", bowlerSelected);
                 startActivity(startIntent);
@@ -240,7 +240,7 @@ public class CreateTeam extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 bowlerSelected = "bowler2";
-                updateBudgetBowlers(txtBowler2.getText().toString());
+                updateBudgetBowlers(txtBowler2.getText().toString().replaceAll(" ","_"));
                 Intent startIntent = new Intent(CreateTeam.this, SelectBowlers.class);
                 startIntent.putExtra("bowlerSelected", bowlerSelected);
                 startActivity(startIntent);
@@ -252,7 +252,7 @@ public class CreateTeam extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 bowlerSelected = "bowler3";
-                updateBudgetBowlers(txtBowler3.getText().toString());
+                updateBudgetBowlers(txtBowler3.getText().toString().replaceAll(" ","_"));
                 Intent startIntent = new Intent(CreateTeam.this, SelectBowlers.class);
                 startIntent.putExtra("bowlerSelected", bowlerSelected);
                 startActivity(startIntent);
@@ -264,7 +264,7 @@ public class CreateTeam extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 allRounderSelected = "allRounder1";
-                updateBudgetAllRounders(txtAllRounder1.getText().toString());
+                updateBudgetAllRounders(txtAllRounder1.getText().toString().replaceAll(" ","_"));
                 Intent startIntent = new Intent(CreateTeam.this, SelectAllRounders.class);
                 startIntent.putExtra("allRounderSelected", allRounderSelected);
                 startActivity(startIntent);
@@ -276,7 +276,7 @@ public class CreateTeam extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 allRounderSelected = "allRounder2";
-                updateBudgetAllRounders(txtAllRounder2.getText().toString());
+                updateBudgetAllRounders(txtAllRounder2.getText().toString().replaceAll(" ","_"));
                 Intent startIntent = new Intent(CreateTeam.this, SelectAllRounders.class);
                 startIntent.putExtra("allRounderSelected", allRounderSelected);
                 startActivity(startIntent);
@@ -288,7 +288,7 @@ public class CreateTeam extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 allRounderSelected = "allRounder3";
-                updateBudgetAllRounders(txtAllRounder3.getText().toString());
+                updateBudgetAllRounders(txtAllRounder3.getText().toString().replaceAll(" ","_"));
                 Intent startIntent = new Intent(CreateTeam.this, SelectAllRounders.class);
                 startIntent.putExtra("allRounderSelected", allRounderSelected);
                 startActivity(startIntent);
@@ -300,7 +300,7 @@ public class CreateTeam extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 wicketKeeperSelected = "wicketKeeper";
-                updateBudgetWicketKeepers(txtWicketKeeper.getText().toString());
+                updateBudgetWicketKeepers(txtWicketKeeper.getText().toString().replaceAll(" ","_"));
                 Intent startIntent = new Intent(CreateTeam.this, SelectWK.class);
                 startIntent.putExtra("wicketKeeperSelected", wicketKeeperSelected);
                 startActivity(startIntent);
@@ -438,10 +438,10 @@ public class CreateTeam extends AppCompatActivity {
             @Override
             public void onComplete(@NonNull Task<DocumentSnapshot> task) {
                 DocumentSnapshot ds = task.getResult();
-                txtBatsmen1.setText(ds.getString("batsmen1"));
-                txtBatsmen2.setText(ds.getString("batsmen2"));
-                txtBatsmen3.setText(ds.getString("batsmen3"));
-                txtBatsmen4.setText(ds.getString("batsmen4"));
+                txtBatsmen1.setText((ds.getString("batsmen1")).replaceAll("_"," "));
+                txtBatsmen2.setText((ds.getString("batsmen2")).replaceAll("_"," "));
+                txtBatsmen3.setText((ds.getString("batsmen3")).replaceAll("_"," "));
+                txtBatsmen4.setText((ds.getString("batsmen4")).replaceAll("_"," "));
             }
         });
     }
@@ -452,9 +452,9 @@ public class CreateTeam extends AppCompatActivity {
             @Override
             public void onComplete(@NonNull Task<DocumentSnapshot> task) {
                 DocumentSnapshot ds = task.getResult();
-                txtBowler1.setText(ds.getString("bowler1"));
-                txtBowler2.setText(ds.getString("bowler2"));
-                txtBowler3.setText(ds.getString("bowler3"));
+                txtBowler1.setText((ds.getString("bowler1")).replaceAll("_"," "));
+                txtBowler2.setText((ds.getString("bowler2")).replaceAll("_"," "));
+                txtBowler3.setText((ds.getString("bowler3")).replaceAll("_"," "));
             }
         });
     }
@@ -464,10 +464,10 @@ public class CreateTeam extends AppCompatActivity {
             @Override
             public void onComplete(@NonNull Task<DocumentSnapshot> task) {
                 DocumentSnapshot ds = task.getResult();
-                txtWicketKeeper.setText(ds.getString("wicketKeeper"));
-                txtAllRounder1.setText(ds.getString("allRounder1"));
-                txtAllRounder2.setText(ds.getString("allRounder2"));
-                txtAllRounder3.setText(ds.getString("allRounder3"));
+                txtWicketKeeper.setText((ds.getString("wicketKeeper")).replaceAll("_"," "));
+                txtAllRounder1.setText((ds.getString("allRounder1")).replaceAll("_"," "));
+                txtAllRounder2.setText((ds.getString("allRounder2")).replaceAll("_"," "));
+                txtAllRounder3.setText((ds.getString("allRounder3")).replaceAll("_"," "));
             }
         });
     }
