@@ -382,7 +382,7 @@ public class AdminHome extends AppCompatActivity {
                 stumpings = ds.getString("stumpings");
                 runOuts = ds.getString("runOuts");
                 played = ds.getString("played");
-                gwPointsWK = Integer.toString((Integer.parseInt(catches) * 10) + (Integer.parseInt(stumpings) * 15) + (Integer.parseInt(runOuts) * 10) + Integer.parseInt(played));
+                gwPointsWK = Integer.toString((Integer.parseInt(catches) * 5) + (Integer.parseInt(stumpings) * 15) + (Integer.parseInt(runOuts) * 10) + Integer.parseInt(played));
                 Map<String,Object> updateWK = new HashMap<>();
                 updateWK.put("gwPoints",gwPointsWK);
                 updateWK.put("numPoints",Integer.parseInt(gwPointsWK));
@@ -401,7 +401,7 @@ public class AdminHome extends AppCompatActivity {
                 arRuns = ds.getString("runs");
                 arWickets = ds.getString("wickets");
                 arCatches = ds.getString("catches");
-                gwPointsAR = Integer.toString((Integer.parseInt(arRuns) * 2) + (Integer.parseInt(arWickets) * 10) + (Integer.parseInt(arCatches)));
+                gwPointsAR = Integer.toString((Integer.parseInt(arRuns) * 3) + (Integer.parseInt(arWickets) * 3) + (Integer.parseInt(arCatches)));
                 Map<String,Object> updateAR = new HashMap<>();
                 updateAR.put("gwPoints",gwPointsAR);
                 updateAR.put("numPoints",Integer.parseInt(gwPointsAR));
