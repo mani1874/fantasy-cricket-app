@@ -176,7 +176,7 @@ public class TransfersPage extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 batsmenSelected = "batsmen1";
-                updateBudgetBatsmen(txtBat1.getText().toString());
+                updateBudgetBatsmen((txtBat1.getText().toString()).replaceAll(" ","_"));
                 Intent startIntent = new Intent(TransfersPage.this, TransferBatsmen.class);
                 startIntent.putExtra("batsmenSelected", batsmenSelected);
                 startActivity(startIntent);
@@ -188,7 +188,7 @@ public class TransfersPage extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 batsmenSelected = "batsmen2";
-                updateBudgetBatsmen(txtBat2.getText().toString());
+                updateBudgetBatsmen((txtBat2.getText().toString()).replaceAll(" ","_"));
                 Intent startIntent = new Intent(TransfersPage.this, TransferBatsmen.class);
                 startIntent.putExtra("batsmenSelected", batsmenSelected);
                 startActivity(startIntent);
@@ -200,7 +200,7 @@ public class TransfersPage extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 batsmenSelected = "batsmen3";
-                updateBudgetBatsmen(txtBat3.getText().toString());
+                updateBudgetBatsmen((txtBat3.getText().toString()).replaceAll(" ","_"));
                 Intent startIntent = new Intent(TransfersPage.this, TransferBatsmen.class);
                 startIntent.putExtra("batsmenSelected", batsmenSelected);
                 startActivity(startIntent);
@@ -212,7 +212,7 @@ public class TransfersPage extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 batsmenSelected = "batsmen4";
-                updateBudgetBatsmen(txtBat4.getText().toString());
+                updateBudgetBatsmen((txtBat4.getText().toString()).replaceAll(" ","_"));
                 Intent startIntent = new Intent(TransfersPage.this, TransferBatsmen.class);
                 startIntent.putExtra("batsmenSelected", batsmenSelected);
                 startActivity(startIntent);
@@ -224,7 +224,7 @@ public class TransfersPage extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 bowlerSelected = "bowler1";
-                updateBudgetBowlers(txtBowl1.getText().toString());
+                updateBudgetBowlers((txtBowl1.getText().toString()).replaceAll(" ","_"));
                 Intent startIntent = new Intent(TransfersPage.this, TransferBowlers.class);
                 startIntent.putExtra("bowlerSelected", bowlerSelected);
                 startActivity(startIntent);
@@ -236,7 +236,7 @@ public class TransfersPage extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 bowlerSelected = "bowler2";
-                updateBudgetBowlers(txtBowl2.getText().toString());
+                updateBudgetBowlers((txtBowl2.getText().toString()).replaceAll(" ","_"));
                 Intent startIntent = new Intent(TransfersPage.this, TransferBowlers.class);
                 startIntent.putExtra("bowlerSelected", bowlerSelected);
                 startActivity(startIntent);
@@ -248,7 +248,7 @@ public class TransfersPage extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 bowlerSelected = "bowler3";
-                updateBudgetBowlers(txtBowl3.getText().toString());
+                updateBudgetBowlers((txtBowl3.getText().toString()).replaceAll(" ","_"));
                 Intent startIntent = new Intent(TransfersPage.this, TransferBowlers.class);
                 startIntent.putExtra("bowlerSelected", bowlerSelected);
                 startActivity(startIntent);
@@ -260,7 +260,7 @@ public class TransfersPage extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 wicketKeeperSelected = "wicketKeeper";
-                updateBudgetWicketKeepers(txtWicketKeeper.getText().toString());
+                updateBudgetWicketKeepers((txtWicketKeeper.getText().toString()).replaceAll(" ","_"));
                 Intent startIntent = new Intent(TransfersPage.this, TransferWK.class);
                 startIntent.putExtra("wicketKeeperSelected", wicketKeeperSelected);
                 startActivity(startIntent);
@@ -272,7 +272,7 @@ public class TransfersPage extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 allRounderSelected = "allRounder1";
-                updateBudgetAllRounders(txtAR1.getText().toString());
+                updateBudgetAllRounders((txtAR1.getText().toString().replaceAll(" ","_")));
                 Intent startIntent = new Intent(TransfersPage.this, TransferAllRounders.class);
                 startIntent.putExtra("allRounderSelected", allRounderSelected);
                 startActivity(startIntent);
@@ -284,7 +284,7 @@ public class TransfersPage extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 allRounderSelected = "allRounder2";
-                updateBudgetAllRounders(txtAR2.getText().toString());
+                updateBudgetAllRounders((txtAR2.getText().toString().replaceAll(" ","_")));
                 Intent startIntent = new Intent(TransfersPage.this, TransferAllRounders.class);
                 startIntent.putExtra("allRounderSelected", allRounderSelected);
                 startActivity(startIntent);
@@ -296,7 +296,7 @@ public class TransfersPage extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 allRounderSelected = "allRounder3";
-                updateBudgetAllRounders(txtAR3.getText().toString());
+                updateBudgetAllRounders((txtAR3.getText().toString().replaceAll(" ","_")));
                 Intent startIntent = new Intent(TransfersPage.this, TransferAllRounders.class);
                 startIntent.putExtra("allRounderSelected", allRounderSelected);
                 startActivity(startIntent);
@@ -337,10 +337,10 @@ public class TransfersPage extends AppCompatActivity {
             @Override
             public void onComplete(@NonNull Task<DocumentSnapshot> task) {
                 DocumentSnapshot ds = task.getResult();
-                txtWicketKeeper.setText(ds.getString("wicketKeeper"));
-                txtAR1.setText(ds.getString("allRounder1"));
-                txtAR2.setText(ds.getString("allRounder2"));
-                txtAR3.setText(ds.getString("allRounder3"));
+                txtWicketKeeper.setText((ds.getString("wicketKeeper")).replaceAll("_"," "));
+                txtAR1.setText((ds.getString("allRounder1")).replaceAll("_"," "));
+                txtAR2.setText((ds.getString("allRounder2")).replaceAll("_"," "));
+                txtAR3.setText((ds.getString("allRounder3")).replaceAll("_"," "));
             }
         });
     }
@@ -350,9 +350,9 @@ public class TransfersPage extends AppCompatActivity {
             @Override
             public void onComplete(@NonNull Task<DocumentSnapshot> task) {
                 DocumentSnapshot ds = task.getResult();
-                txtBowl1.setText(ds.getString("bowler1"));
-                txtBowl2.setText(ds.getString("bowler2"));
-                txtBowl3.setText(ds.getString("bowler3"));
+                txtBowl1.setText((ds.getString("bowler1")).replaceAll("_"," "));
+                txtBowl2.setText((ds.getString("bowler2")).replaceAll("_"," "));
+                txtBowl3.setText((ds.getString("bowler3")).replaceAll("_"," "));
             }
         });
     }
@@ -362,10 +362,10 @@ public class TransfersPage extends AppCompatActivity {
             @Override
             public void onComplete(@NonNull Task<DocumentSnapshot> task) {
                 DocumentSnapshot ds = task.getResult();
-                txtBat1.setText(ds.getString("batsmen1"));
-                txtBat2.setText(ds.getString("batsmen2"));
-                txtBat3.setText(ds.getString("batsmen3"));
-                txtBat4.setText(ds.getString("batsmen4"));
+                txtBat1.setText((ds.getString("batsmen1")).replaceAll("_"," "));
+                txtBat2.setText((ds.getString("batsmen2")).replaceAll("_"," "));
+                txtBat3.setText((ds.getString("batsmen3")).replaceAll("_"," "));
+                txtBat4.setText((ds.getString("batsmen4")).replaceAll("_"," "));
             }
         });
     }
