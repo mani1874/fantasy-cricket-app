@@ -27,7 +27,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.IntStream;
 
-//this allows the users to view a league of their choice
+//this allows the users to view a league of their choice, which is up to date
 public class ViewLeague extends AppCompatActivity {
 
     private Button homeButton1;
