@@ -28,7 +28,7 @@ import java.util.List;
 
 public class HomeActivity extends AppCompatActivity {
 
-    private Button logout;
+    private Button logout; //random comment
     private Button createLeagueBtn;
     private Button joinLeague;
     private Button scoutPicks;

@@ -431,7 +431,6 @@ public class AdminHome extends AppCompatActivity {
                     }
                     System.out.println(ds.getString("gwPoints"));
                     if (iBat[0] ==4){
-                        //System.out.println(numPoints);
                         arrBatPoints.add(numPoints);
                         numPoints = 0;
                     }

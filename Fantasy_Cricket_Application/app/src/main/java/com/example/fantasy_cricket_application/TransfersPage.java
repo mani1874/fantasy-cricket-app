@@ -473,11 +473,7 @@ public class TransfersPage extends AppCompatActivity {
         Set<String> setPlayers = new HashSet<String>(strPlayers);
         transferNo = setPlayers.size() - HomeActivity.playersList.size();
         cost = transferNo * -4;
-        System.out.println(cost);
-        System.out.println(createStringArray(chosenPlayers));
-        //System.out.println(HomeActivity.playersList);
         return Integer.toString(cost);
-
     }
 
     public ArrayList<String> createStringArray(ArrayList<TextView> players){

@@ -106,11 +106,7 @@ public class SelectBatsmen extends AppCompatActivity {
                 if (price != null) {
                     int numPrice = Integer.parseInt(price);
                     int numBudget = Integer.parseInt(IntermediatePage.budget) - numPrice;
-                    System.out.println(IntermediatePage.budget);
                     IntermediatePage.budget = Integer.toString(numBudget);
-                    System.out.println(numPrice);
-                    System.out.println(IntermediatePage.budget);
-                    //updateBudgetdb();
                     Map<String,Object> newBudget = new HashMap<>();
                     newBudget.put("teamBudget",IntermediatePage.budget);
                     db.collection("teams").document(emailID).update(newBudget);

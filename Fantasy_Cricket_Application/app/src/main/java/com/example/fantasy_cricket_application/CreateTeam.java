@@ -151,18 +151,12 @@ public class CreateTeam extends AppCompatActivity {
                     Toast.makeText(CreateTeam.this, "Insufficient funds to complete selection!", Toast.LENGTH_SHORT).show();
                     return;
                 }
-                //need to check the team name has been entered
-                //if (txtName.getText().toString().isEmpty()){
-                //    Toast.makeText(CreateTeam.this, "Please enter a team name", Toast.LENGTH_SHORT).show();
-                //    return;
-                //}
                 //need to check there are no duplicate players chosen
                 if (containsDuplicates(chosenPlayers)){
                     Toast.makeText(CreateTeam.this, "You have selected the same player more than once!", Toast.LENGTH_SHORT).show();
                     return;
                 }
-                //If all this passes, change the intent to home page, team name need adding?
-                //System.out.println(containsEmptyPlayer(chosenPlayers));
+
                 Intent startIntent = new Intent(CreateTeam.this, LoginActivity.class);
                 startActivity(startIntent);
                 finish();
@@ -177,7 +171,6 @@ public class CreateTeam extends AppCompatActivity {
             public void onClick(View view) {
                 batsmenSelected = "batsmen1";
                 updateBudgetBatsmen(txtBatsmen1.getText().toString().replaceAll(" ","_"));
-                //Toast.makeText(CreateTeam.this, "this button works", Toast.LENGTH_SHORT).show();
                 Intent startIntent = new Intent(CreateTeam.this, SelectBatsmen.class);
                 startIntent.putExtra("batsmenSelected", batsmenSelected);
                 startActivity(startIntent);

@@ -15,13 +15,13 @@
         android:text="Next GW"
         android:textAllCaps="false"
         android:textSize="20sp"
+        app:backgroundTint="@null"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.497"
+        app:layout_constraintHorizontal_bias="0.617"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.816"
-        app:backgroundTint="@null"/>
+        app:layout_constraintVertical_bias="0.816" />
 
     <Button
         android:id="@+id/updateBatsmenBtn"
@@ -29,12 +29,12 @@
         android:layout_height="50dp"
         android:background="@drawable/curved_btn"
         android:fontFamily="@font/work_sans"
-        android:text="Update batsmen points"
+        android:text="Update Batsmen points"
         android:textAllCaps="false"
         app:backgroundTint="@null"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.502"
+        app:layout_constraintHorizontal_bias="0.617"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintVertical_bias="0.143" />
@@ -47,13 +47,13 @@
         android:fontFamily="@font/work_sans"
         android:text="Update WK points"
         android:textAllCaps="false"
+        app:backgroundTint="@null"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.502"
+        app:layout_constraintHorizontal_bias="0.617"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.324"
-        app:backgroundTint="@null"/>
+        app:layout_constraintVertical_bias="0.323" />
 
     <Button
         android:id="@+id/updateARBtn"
@@ -63,13 +63,13 @@
         android:fontFamily="@font/work_sans"
         android:text="Update AR points"
         android:textAllCaps="false"
+        app:backgroundTint="@null"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.497"
+        app:layout_constraintHorizontal_bias="0.617"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.412"
-        app:backgroundTint="@null"/>
+        app:layout_constraintVertical_bias="0.414" />
 
     <Button
         android:id="@+id/updateTeamsBtn"
@@ -77,15 +77,15 @@
         android:layout_height="50dp"
         android:background="@drawable/curved_btn"
         android:fontFamily="@font/work_sans"
-        android:text="Update teams points"
+        android:text="Update Teams points"
         android:textAllCaps="false"
+        app:backgroundTint="@null"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.502"
+        app:layout_constraintHorizontal_bias="0.617"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.549"
-        app:backgroundTint="@null"/>
+        app:layout_constraintVertical_bias="0.549" />
 
     <Button
         android:id="@+id/randomBtn1"
@@ -93,15 +93,15 @@
         android:layout_height="50dp"
         android:background="@drawable/curved_btn"
         android:fontFamily="@font/work_sans"
-        android:text="Update GW Points"
+        android:text="Update GW points"
         android:textAllCaps="false"
+        app:backgroundTint="@null"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.502"
+        app:layout_constraintHorizontal_bias="0.617"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.641"
-        app:backgroundTint="@null"/>
+        app:layout_constraintVertical_bias="0.641" />
 
     <Button
         android:id="@+id/updateOverallGWBtn"
@@ -109,15 +109,15 @@
         android:layout_height="50dp"
         android:background="@drawable/curved_btn"
         android:fontFamily="@font/work_sans"
-        android:text="Update Overall Points"
+        android:text="Update Overall points"
         android:textAllCaps="false"
+        app:backgroundTint="@null"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.502"
+        app:layout_constraintHorizontal_bias="0.617"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.728"
-        app:backgroundTint="@null"/>
+        app:layout_constraintVertical_bias="0.728" />
 
     <Button
         android:id="@+id/updateBowlersBtn"
@@ -125,15 +125,15 @@
         android:layout_height="50dp"
         android:background="@drawable/curved_btn"
         android:fontFamily="@font/work_sans"
-        android:text="Update bowler points"
+        android:text="Update Bowler points"
         android:textAllCaps="false"
+        app:backgroundTint="@null"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.502"
+        app:layout_constraintHorizontal_bias="0.617"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.233"
-        app:backgroundTint="@null"/>
+        app:layout_constraintVertical_bias="0.232" />
 
     <Button
         android:id="@+id/adminLogOutBtn"
@@ -143,12 +143,13 @@
         android:fontFamily="@font/work_sans"
         android:text="Log out"
         android:textAllCaps="false"
+        android:textSize="18sp"
+        app:backgroundTint="@null"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.958"
-        app:backgroundTint="@null"/>
+        app:layout_constraintVertical_bias="0.958" />
 
     <TextView
         android:id="@+id/textView5"
@@ -166,4 +167,29 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintVertical_bias="0.036" />
+
+    <ImageView
+        android:id="@+id/imageView6"
+        android:layout_width="87dp"
+        android:layout_height="179dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.046"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.24"
+        app:srcCompat="@drawable/arrowdown" />
+
+    <ImageView
+        android:id="@+id/imageView7"
+        android:layout_width="87dp"
+        android:layout_height="179dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.046"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.708"
+        app:srcCompat="@drawable/arrowdown" />
+
 </androidx.constraintlayout.widget.ConstraintLayout>

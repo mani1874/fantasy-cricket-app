@@ -8,8 +8,8 @@
 
     <Button
         android:id="@+id/createTeam"
-        android:layout_width="390dp"
-        android:layout_height="61dp"
+        android:layout_width="387dp"
+        android:layout_height="56dp"
         android:background="@drawable/round_btn"
         android:fontFamily="@font/work_sans"
         android:text="Create Team"
@@ -17,13 +17,12 @@
         android:textAllCaps="false"
         android:textSize="18sp"
         android:textStyle="bold"
+        app:backgroundTint="@null"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.238"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.761"
-        app:backgroundTint="@null"/>
+        app:layout_constraintVertical_bias="0.761" />
 
     <TextView
         android:id="@+id/textView14"
@@ -71,13 +70,14 @@
 
     <ImageView
         android:id="@+id/imageView2"
-        android:layout_width="198dp"
-        android:layout_height="162dp"
+        android:layout_width="260dp"
+        android:layout_height="212dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.497"
+        app:layout_constraintHorizontal_bias="0.496"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.123"
-        app:srcCompat="@drawable/newlogo" />
+        app:layout_constraintVertical_bias="0.067"
+        app:srcCompat="@drawable/goodlogo" />
+
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -47,7 +47,6 @@ public class ViewPlayerStats extends AppCompatActivity {
         db.collection(positionSelected).get().addOnSuccessListener(new OnSuccessListener<QuerySnapshot>() {
             @Override
             public void onSuccess(QuerySnapshot queryDocumentSnapshots) {
-                //ArrayList<Player> players = new ArrayList<>();
                 for (QueryDocumentSnapshot qdoc : queryDocumentSnapshots){
                     CricketPlayer p = qdoc.toObject(CricketPlayer.class);
                     players.add(p);

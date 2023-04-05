@@ -82,7 +82,6 @@ public class ListLeagues extends AppCompatActivity {
             public void onItemClick(AdapterView<?> adapterView, View view, int i, long l) {
                 refreshLeague.setEnabled(true);
                 p = leaguesLV.getItemAtPosition(i).toString();
-                System.out.println(p);
                 db.collection("leagues").whereEqualTo("leagueName", p).get().addOnCompleteListener(new OnCompleteListener<QuerySnapshot>() {
                     @Override
                     public void onComplete(@NonNull Task<QuerySnapshot> task) {
