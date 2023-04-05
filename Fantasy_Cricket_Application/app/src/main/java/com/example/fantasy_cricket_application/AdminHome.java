@@ -25,6 +25,7 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 
+//This class is where all admin functionality has been implemented
 public class AdminHome extends AppCompatActivity {
 
     //declaring all variables used in this screen

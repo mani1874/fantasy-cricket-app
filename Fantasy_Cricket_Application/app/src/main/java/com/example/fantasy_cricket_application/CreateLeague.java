@@ -25,6 +25,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+//This class is where functionality concerning creating leagues has been implemented
 public class CreateLeague extends AppCompatActivity {
 
     private EditText leagueName;

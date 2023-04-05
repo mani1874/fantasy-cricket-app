@@ -27,6 +27,7 @@ import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 
+//This class implements the 'Creating an initial team' feature
 public class CreateTeam extends AppCompatActivity {
 
     private String emailID;
@@ -63,10 +64,8 @@ public class CreateTeam extends AppCompatActivity {
     private TextView txtAllRounder1;
     private TextView txtAllRounder2;
     private TextView txtAllRounder3;
-    private ArrayList<TextView> chosenPlayers; //= new ArrayList<TextView>(Arrays.asList(txtBatsmen1, txtBatsmen2, txtBatsmen3, txtBatsmen4, txtBowler1, txtBowler2, txtBowler3, txtAllRounder1, txtAllRounder2, txtAllRounder3, txtWicketKeeper));
-
+    private ArrayList<TextView> chosenPlayers;
     private TextView txtBudget;
-    //private EditText txtName;
     private String price;
     private ImageButton refresh;
     private Button confirmTeam;
@@ -76,8 +75,8 @@ public class CreateTeam extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_create_team);
         this.setTitle("Create team");
-        emailID = RegisterActivity.getEmailID();
-        db = FirebaseFirestore.getInstance();
+        emailID = RegisterActivity.getEmailID(); //the currently signed in user
+        db = FirebaseFirestore.getInstance(); //Cloud Firestore database
 
         batsmen1 = findViewById(R.id.batsmen1);
         batsmen2 = findViewById(R.id.batsmen2);
@@ -106,10 +105,8 @@ public class CreateTeam extends AppCompatActivity {
         txtAllRounder1 = findViewById(R.id.txtAllrounder1);
         txtAllRounder2 = findViewById(R.id.txtAllrounder2);
         txtAllRounder3 = findViewById(R.id.txtAllrounder3);
-        //chosenPlayers = new ArrayList<String>(Arrays.asList(txtBatsmen1.getText().toString(), txtBatsmen2.getText().toString(), txtBatsmen3.getText().toString(), txtBatsmen4.getText().toString(), txtBowler1.getText().toString(), txtBowler2.getText().toString(), txtBowler3.getText().toString(), txtAllRounder1.getText().toString(), txtAllRounder2.getText().toString(), txtAllRounder3.getText().toString(), txtWicketKeeper.getText().toString()));
 
         txtBudget = findViewById(R.id.txtBudget);
-        //txtName = findViewById(R.id.editTxtTeamName);
         confirmTeam = findViewById(R.id.confirmTeam);
         refresh = findViewById(R.id.refreshBudget);
 
@@ -117,19 +114,17 @@ public class CreateTeam extends AppCompatActivity {
             @Override
             public void onComplete(@NonNull Task<DocumentSnapshot> task) {
                 DocumentSnapshot ds = task.getResult();
-                txtBudget.setText(ds.getString("teamBudget"));
-                //txtBudget.invalidate();
-                //txtBudget.requestLayout();
+                txtBudget.setText(ds.getString("teamBudget")); //retrieving user's budget
             }
         });
 
-        //setUpdatedBudget();
+        //grabbing the user's team data
         setBatsmenData();
         setBowlerData();
         setWKandAllRounderData();
         chosenPlayers = new ArrayList<TextView>(Arrays.asList(txtBatsmen1, txtBatsmen2, txtBatsmen3, txtBatsmen4, txtBowler1, txtBowler2, txtBowler3, txtAllRounder1, txtAllRounder2, txtAllRounder3, txtWicketKeeper));
 
-
+        //the button whereby the user can refresh their budget
         refresh.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -157,7 +152,7 @@ public class CreateTeam extends AppCompatActivity {
                     return;
                 }
 
-                Intent startIntent = new Intent(CreateTeam.this, LoginActivity.class);
+                Intent startIntent = new Intent(CreateTeam.this, LoginActivity.class); //go back to the login screen once team has been selected
                 startActivity(startIntent);
                 finish();
             }
@@ -165,51 +160,51 @@ public class CreateTeam extends AppCompatActivity {
         });
 
 
-
+        //choosing to select a batsmen
         batsmen1.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 batsmenSelected = "batsmen1";
                 updateBudgetBatsmen(txtBatsmen1.getText().toString().replaceAll(" ","_"));
-                Intent startIntent = new Intent(CreateTeam.this, SelectBatsmen.class);
+                Intent startIntent = new Intent(CreateTeam.this, SelectBatsmen.class); //taken to the screen where a batsmen can be selected
                 startIntent.putExtra("batsmenSelected", batsmenSelected);
                 startActivity(startIntent);
                 finish();
             }
         });
+
 
         batsmen2.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 batsmenSelected = "batsmen2";
                 updateBudgetBatsmen(txtBatsmen2.getText().toString().replaceAll(" ","_"));
-                //Toast.makeText(CreateTeam.this, "this button works", Toast.LENGTH_SHORT).show();
                 Intent startIntent = new Intent(CreateTeam.this, SelectBatsmen.class);
                 startIntent.putExtra("batsmenSelected", batsmenSelected);
                 startActivity(startIntent);
                 finish();
             }
         });
+
 
         batsmen3.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 batsmenSelected = "batsmen3";
                 updateBudgetBatsmen(txtBatsmen3.getText().toString().replaceAll(" ","_"));
-                //Toast.makeText(CreateTeam.this, "this button works", Toast.LENGTH_SHORT).show();
                 Intent startIntent = new Intent(CreateTeam.this, SelectBatsmen.class);
                 startIntent.putExtra("batsmenSelected", batsmenSelected);
                 startActivity(startIntent);
                 finish();
             }
         });
+
 
         batsmen4.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 batsmenSelected = "batsmen4";
                 updateBudgetBatsmen(txtBatsmen4.getText().toString().replaceAll(" ","_"));
-                //Toast.makeText(CreateTeam.this, "this button works", Toast.LENGTH_SHORT).show();
                 Intent startIntent = new Intent(CreateTeam.this, SelectBatsmen.class);
                 startIntent.putExtra("batsmenSelected", batsmenSelected);
                 startActivity(startIntent);
@@ -217,17 +212,19 @@ public class CreateTeam extends AppCompatActivity {
             }
         });
 
+        //choosing to select a bowler
         bowler1.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 bowlerSelected = "bowler1";
                 updateBudgetBowlers(txtBowler1.getText().toString().replaceAll(" ","_"));
-                Intent startIntent = new Intent(CreateTeam.this, SelectBowlers.class);
+                Intent startIntent = new Intent(CreateTeam.this, SelectBowlers.class); //taken to the screen where a bowler can be selected
                 startIntent.putExtra("bowlerSelected", bowlerSelected);
                 startActivity(startIntent);
                 finish();
             }
         });
+
 
         bowler2.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -241,6 +238,7 @@ public class CreateTeam extends AppCompatActivity {
             }
         });
 
+
         bowler3.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -253,12 +251,13 @@ public class CreateTeam extends AppCompatActivity {
             }
         });
 
+        //choosing to select an all-rounder
         allRounder1.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 allRounderSelected = "allRounder1";
                 updateBudgetAllRounders(txtAllRounder1.getText().toString().replaceAll(" ","_"));
-                Intent startIntent = new Intent(CreateTeam.this, SelectAllRounders.class);
+                Intent startIntent = new Intent(CreateTeam.this, SelectAllRounders.class); //taken to the screen where an all-rounder can be selected
                 startIntent.putExtra("allRounderSelected", allRounderSelected);
                 startActivity(startIntent);
                 finish();
@@ -289,12 +288,13 @@ public class CreateTeam extends AppCompatActivity {
             }
         });
 
+        //choosing to select a wicketkeeper
         wicketKeeper.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 wicketKeeperSelected = "wicketKeeper";
                 updateBudgetWicketKeepers(txtWicketKeeper.getText().toString().replaceAll(" ","_"));
-                Intent startIntent = new Intent(CreateTeam.this, SelectWK.class);
+                Intent startIntent = new Intent(CreateTeam.this, SelectWK.class); //taken to the screen where a wicketkeeper can be selected
                 startIntent.putExtra("wicketKeeperSelected", wicketKeeperSelected);
                 startActivity(startIntent);
                 finish();
@@ -309,6 +309,7 @@ public class CreateTeam extends AppCompatActivity {
         db.collection("teams").document(emailID).update(newBudget);
     }
 
+    //update the budget once a batsmen has been selected
     private void updateBudgetBatsmen(String playerName) {
         if (playerName.equals("select")){
            return;
@@ -323,11 +324,7 @@ public class CreateTeam extends AppCompatActivity {
                     if (price != null) {
                         int numPrice = Integer.parseInt(price);
                         int numBudget = Integer.parseInt(IntermediatePage.budget) + numPrice;
-                        System.out.println(IntermediatePage.budget);
                         IntermediatePage.budget = Integer.toString(numBudget);
-                        System.out.println(numPrice);
-                        System.out.println(IntermediatePage.budget);
-
                         updateBudgetdb();
                     }
                 }
@@ -335,6 +332,7 @@ public class CreateTeam extends AppCompatActivity {
         }
     }
 
+    //update the budget once a bowler has been selected
     private void updateBudgetBowlers(String playerName) {
         if (playerName.equals("select")){
             return;
@@ -349,11 +347,7 @@ public class CreateTeam extends AppCompatActivity {
                     if (price != null) {
                         int numPrice = Integer.parseInt(price);
                         int numBudget = Integer.parseInt(IntermediatePage.budget) + numPrice;
-                        System.out.println(IntermediatePage.budget);
                         IntermediatePage.budget = Integer.toString(numBudget);
-                        System.out.println(numPrice);
-                        System.out.println(IntermediatePage.budget);
-
                         updateBudgetdb();
                     }
                 }
@@ -361,6 +355,7 @@ public class CreateTeam extends AppCompatActivity {
         }
     }
 
+    //update the budget once an all-rounder has been selected
     private void updateBudgetAllRounders(String playerName) {
         if (playerName.equals("select")){
             return;
@@ -375,11 +370,7 @@ public class CreateTeam extends AppCompatActivity {
                     if (price != null) {
                         int numPrice = Integer.parseInt(price);
                         int numBudget = Integer.parseInt(IntermediatePage.budget) + numPrice;
-                        System.out.println(IntermediatePage.budget);
                         IntermediatePage.budget = Integer.toString(numBudget);
-                        System.out.println(numPrice);
-                        System.out.println(IntermediatePage.budget);
-
                         updateBudgetdb();
                     }
                 }
@@ -387,6 +378,7 @@ public class CreateTeam extends AppCompatActivity {
         }
     }
 
+    //update the budget once a wicketkeeper has been selected
     private void updateBudgetWicketKeepers(String playerName) {
         if (playerName.equals("select")){
             return;
@@ -401,11 +393,7 @@ public class CreateTeam extends AppCompatActivity {
                     if (price != null) {
                         int numPrice = Integer.parseInt(price);
                         int numBudget = Integer.parseInt(IntermediatePage.budget) + numPrice;
-                        System.out.println(IntermediatePage.budget);
                         IntermediatePage.budget = Integer.toString(numBudget);
-                        System.out.println(numPrice);
-                        System.out.println(IntermediatePage.budget);
-
                         updateBudgetdb();
                     }
                 }
@@ -465,6 +453,7 @@ public class CreateTeam extends AppCompatActivity {
         });
     }
 
+    //checks if the user has selected all of the required players
     public Boolean containsEmptyPlayer(ArrayList<TextView> players){
         for (int i = 0; i < players.size(); i++){
             if (players.get(i).getText().toString().equals("select")){
@@ -474,6 +463,7 @@ public class CreateTeam extends AppCompatActivity {
         return false;
     }
 
+    //checks if the user has not selected the same player twice
     public Boolean containsDuplicates(ArrayList<TextView> players){
         //create new string array
         //declare hashset using array
