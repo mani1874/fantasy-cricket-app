@@ -43,14 +43,14 @@ public class CreateLeague extends AppCompatActivity {
         createLeague = findViewById(R.id.createLeagueButton);
         createLeagueBackBtn = findViewById(R.id.createLeagueBackBtn);
         membersArray.add(owner);
-        db = FirebaseFirestore.getInstance();
+        db = FirebaseFirestore.getInstance(); //Cloud Firestore database
 
 
         createLeague.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                String txt_leagueName = leagueName.getText().toString();
-                //Toast.makeText(CreateLeague.this, txt_leagueName, Toast.LENGTH_SHORT).show();
+                String txt_leagueName = leagueName.getText().toString(); //name of the league the user wants to create
+                //basic validation
                 if (txt_leagueName.isEmpty()){
                     Toast.makeText(CreateLeague.this, "Please enter a league name", Toast.LENGTH_SHORT).show();
                 }
@@ -74,6 +74,7 @@ public class CreateLeague extends AppCompatActivity {
 
     }
 
+    //Once league is created, the league name needs to be added to the user's list of leagues they are competing in
     private void updateUsersLeagues(String owner, String txt_leagueName) {
         db.collection("user").whereEqualTo("email", owner).get().addOnCompleteListener(new OnCompleteListener<QuerySnapshot>() {
             @Override
@@ -102,15 +103,13 @@ public class CreateLeague extends AppCompatActivity {
                             leagueCode.put("code", documentID);
 
                             db.collection("leagues").document(documentID).update(leagueCode);
-
-                            //DocumentReference docRef = db.collection("leagues").document(documentID);
-                            //docRef.update("members", FieldValue.arrayUnion("leagueCreator"));
                         }
                     }
                 });
 
     }
 
+    //adding the new league to the 'leagues' collection
     private void saveLeague(String txt_leagueName, String owner, List<String> membersArray) {
         Map<String,Object> league = new HashMap<>();
         league.put("leagueName", txt_leagueName);
