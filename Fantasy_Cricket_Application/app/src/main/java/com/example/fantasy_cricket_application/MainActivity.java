@@ -10,6 +10,7 @@ import android.widget.Toolbar;
 
 import java.util.ArrayList;
 
+//this is the class which handles the main menu screen, there is not much functionality here
 public class MainActivity extends AppCompatActivity {
 
     private Button register;

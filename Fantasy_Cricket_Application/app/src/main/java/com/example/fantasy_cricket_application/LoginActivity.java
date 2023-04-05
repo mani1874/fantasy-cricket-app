@@ -19,6 +19,7 @@ import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 
+//this class handles the login feature
 public class LoginActivity extends AppCompatActivity {
 
     protected static EditText email;
@@ -45,7 +46,7 @@ public class LoginActivity extends AppCompatActivity {
             @Override
             public void onComplete(@NonNull Task<DocumentSnapshot> task) {
                 DocumentSnapshot ds = task.getResult();
-                update = ds.getString("update");
+                update = ds.getString("update");  //need to determine whether an admin update is currently occurring
             }
         });
 
@@ -55,7 +56,7 @@ public class LoginActivity extends AppCompatActivity {
             public void onClick(View view) {
                 txt_email = email.getText().toString();
                 String txt_password = password.getText().toString();
-
+                //some validation
                 if (txt_email.isEmpty() || txt_password.isEmpty()){
                     Toast.makeText(LoginActivity.this, "Please enter credentials", Toast.LENGTH_SHORT).show();
                 }
@@ -76,15 +77,7 @@ public class LoginActivity extends AppCompatActivity {
     }
 
     private void loginUser(String email, String password) {
-        /*auth.signInWithEmailAndPassword(email,password).addOnSuccessListener(new OnSuccessListener<AuthResult>() {
-            @Override
-            public void onSuccess(AuthResult authResult) {
-                Toast.makeText(LoginActivity.this, "Login Successful", Toast.LENGTH_SHORT).show();
-                startActivity(new Intent(LoginActivity.this, HomeActivity.class));
-                finish();
-            }
-        });*/
-
+        //utilising the methods provided by Google Firebase
         auth.signInWithEmailAndPassword(email,password).addOnCompleteListener(new OnCompleteListener<AuthResult>() {
             @Override
             public void onComplete(@NonNull Task<AuthResult> task) {
@@ -97,7 +90,7 @@ public class LoginActivity extends AppCompatActivity {
                     else{
                         if (update.equals("true")){
                             Toast.makeText(LoginActivity.this, "Login Successful", Toast.LENGTH_SHORT).show();
-                            startActivity(new Intent(LoginActivity.this, UpdateHome.class));
+                            startActivity(new Intent(LoginActivity.this, UpdateHome.class)); //if an update is occurring, the user cannot access the app functionality
                             finish();
                         }
 

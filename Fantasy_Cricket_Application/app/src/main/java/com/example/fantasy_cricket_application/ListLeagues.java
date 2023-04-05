@@ -23,6 +23,7 @@ import com.google.firebase.firestore.QuerySnapshot;
 import java.util.ArrayList;
 import java.util.List;
 
+//This is where the users can view the list of leagues they are currently competing in
 public class ListLeagues extends AppCompatActivity {
 
     private ListView leaguesLV;
@@ -56,6 +57,7 @@ public class ListLeagues extends AppCompatActivity {
         refreshLeague.setEnabled(false);
         view.setEnabled(false);
 
+        //declare an adapter variable so that the list of leagues can be displayed in a list view
         leaguesAdapter = new ArrayAdapter<String>(
                 this,
                 R.layout.textcenter,
@@ -68,15 +70,15 @@ public class ListLeagues extends AppCompatActivity {
             @Override
             public void onComplete(@NonNull Task<QuerySnapshot> task) {
                 DocumentSnapshot documentSnapshot = task.getResult().getDocuments().get(0);
-                //List<String> leagueNames = (List<String>) documentSnapshot.get("leagues");
-                leagueNames = (ArrayList<String>) documentSnapshot.get("leagues");
+                leagueNames = (ArrayList<String>) documentSnapshot.get("leagues");  //retrieve the list of leagues
                 System.out.println(leagueNames);
                 leaguesAdapter.addAll(leagueNames);
             }
         });
 
-        leaguesLV.setAdapter(leaguesAdapter);
+        leaguesLV.setAdapter(leaguesAdapter); //set the list view's adapter
 
+        //the user can select a league to view
         leaguesLV.setOnItemClickListener(new AdapterView.OnItemClickListener() {
             @Override
             public void onItemClick(AdapterView<?> adapterView, View view, int i, long l) {
@@ -102,6 +104,7 @@ public class ListLeagues extends AppCompatActivity {
             }
         });
 
+        //refresh the rankings of the selected league to view
         refreshLeague.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -113,6 +116,7 @@ public class ListLeagues extends AppCompatActivity {
             }
         });
 
+        //takes the user to a screen where they can view the league
         view.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {

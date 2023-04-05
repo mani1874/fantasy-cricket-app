@@ -11,6 +11,7 @@ import android.widget.TextView;
 
 import com.google.android.material.shadow.ShadowRenderer;
 
+//This screen just provides the user's with general useful information about clubs
 public class Openers extends AppCompatActivity {
 
     private Button bgOpenersBtn;

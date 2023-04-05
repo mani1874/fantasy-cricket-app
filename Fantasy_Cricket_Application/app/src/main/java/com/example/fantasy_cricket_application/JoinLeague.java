@@ -20,6 +20,7 @@ import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.QueryDocumentSnapshot;
 import com.google.firebase.firestore.QuerySnapshot;
 
+//This class concerns the 'joining a league' feature
 public class JoinLeague extends AppCompatActivity {
 
     private EditText leagueCodeEntry;
@@ -44,12 +45,11 @@ public class JoinLeague extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 String txt_leagueCodeEntry = leagueCodeEntry.getText().toString();
-
+                //basic validation
                 if (TextUtils.isEmpty(txt_leagueCodeEntry)) {
                     Toast.makeText(JoinLeague.this, "You haven't entered a code!", Toast.LENGTH_SHORT).show();
                 } else {
                     joinLeagueWithCode(userEmail, txt_leagueCodeEntry);
-                    //updateUsersLeagues(userEmail, txt_leagueCodeEntry);
                     startActivity(new Intent(JoinLeague.this, HomeActivity.class));
                     finish();
                 }
@@ -65,13 +65,14 @@ public class JoinLeague extends AppCompatActivity {
         });
 
     }
+
+    //finds the league name based on the code entered by the user
     private String findLeagueName(String userEmail, String txt_leagueCodeEntry){
         db.collection("leagues").whereEqualTo("code",txt_leagueCodeEntry).get().addOnCompleteListener(new OnCompleteListener<QuerySnapshot>() {
             @Override
             public void onComplete(@NonNull Task<QuerySnapshot> task) {
                 if (task.isSuccessful()){
                     for (QueryDocumentSnapshot document : task.getResult()){
-                        //nameLeague = document.get("leagueName");
                         nameLeague = document.getString("leagueName");
                     }
                 }

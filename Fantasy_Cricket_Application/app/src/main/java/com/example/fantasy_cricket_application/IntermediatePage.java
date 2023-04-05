@@ -15,12 +15,12 @@ import com.google.firebase.firestore.FirebaseFirestore;
 import java.util.HashMap;
 import java.util.Map;
 
+//this screen is where the user enters their team name in once they've signed up
 public class IntermediatePage extends AppCompatActivity {
 
     private Button createTeam;
     private EditText teamName;
     String emailID;
-    //public static String budget = "100";
     public static String budget;
     public static String cost = "0";
     public static String testPrice;
@@ -37,7 +37,7 @@ public class IntermediatePage extends AppCompatActivity {
         emailID = getIntent().getStringExtra("emailID");
         budget = "100";
         db = FirebaseFirestore.getInstance();
-        team.put("allRounder1", "select");
+        team.put("allRounder1", "select"); //a new team is initialised in the 'teams' collection
         team.put("allRounder2", "select");
         team.put("allRounder3","select");
         team.put("batsmen1", "select");
@@ -65,11 +65,10 @@ public class IntermediatePage extends AppCompatActivity {
                     Toast.makeText(IntermediatePage.this, "Please enter a team name", Toast.LENGTH_SHORT).show();
                     return;
                 }
-                //Toast.makeText(IntermediatePage.this, "team added", Toast.LENGTH_SHORT).show();
+
                 team.put("teamName",teamName.getText().toString());
                 db.collection("teams").document(emailID).set(team);
                 Intent startIntent = new Intent(IntermediatePage.this, CreateTeam.class);
-                //startIntent.putExtra("emailID", emailID);
                 startActivity(startIntent);
                 finish();
             }
