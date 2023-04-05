@@ -23,6 +23,7 @@ import com.google.firebase.firestore.QuerySnapshot;
 import java.util.ArrayList;
 import java.util.Arrays;
 
+//this class allows the users to view gameweek stats of all-rounders
 public class ViewAllRounderGWStats extends AppCompatActivity {
 
     private ListView allRounderGWStatsLV;

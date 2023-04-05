@@ -23,6 +23,7 @@ import com.google.firebase.firestore.QuerySnapshot;
 import java.util.ArrayList;
 import java.util.Arrays;
 
+//this class allows the users to view gameweek stats of batsmen
 public class ViewBatsmenGWStats extends AppCompatActivity {
 
     private ListView batsmenGWStatsLV;

@@ -27,6 +27,8 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 
+//this class allows the user to select an bowler to transfer in
+//the functionality is very similar to the 'SelectBowlers' class
 public class TransferBowlers extends AppCompatActivity {
 
     private String bowlerSelected;

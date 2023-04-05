@@ -25,6 +25,7 @@ import org.w3c.dom.Text;
 import java.util.ArrayList;
 import java.util.Arrays;
 
+//this class allows the users to view gameweek stats of wicketkeepers
 public class ViewWKGWStats extends AppCompatActivity {
 
     private ListView wkGWStatsLV;

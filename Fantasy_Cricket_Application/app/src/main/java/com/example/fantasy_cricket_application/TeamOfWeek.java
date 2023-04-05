@@ -34,6 +34,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
+//this screen displays a team made up of the most inform players based on the previous gameweek
 public class TeamOfWeek extends AppCompatActivity {
 
     private Button generateBtn;
@@ -97,8 +98,6 @@ public class TeamOfWeek extends AppCompatActivity {
         teamAR1 = findViewById(R.id.teamAR1TV);
         teamAR2 = findViewById(R.id.teamAR2TV);
         teamAR3 = findViewById(R.id.teamAR3TV);
-        //b1 = findViewById(R.id.b1);
-        //b1.setColorFilter(Color.rgb(0,0,255));
         db = FirebaseFirestore.getInstance();
         storage = FirebaseStorage.getInstance();
 

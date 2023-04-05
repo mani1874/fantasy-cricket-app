@@ -27,6 +27,8 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 
+//this class allows the user to select an all-rounder to transfer in
+//the functionality is very similar to the 'SelectAllRounders' class
 public class TransferAllRounders extends AppCompatActivity {
 
     FirebaseFirestore db;

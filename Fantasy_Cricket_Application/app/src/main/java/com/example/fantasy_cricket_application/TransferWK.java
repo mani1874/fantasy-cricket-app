@@ -27,6 +27,8 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 
+//this class allows the user to select an wicketkeeper to transfer in
+//the functionality is very similar to the 'SelectWK' class
 public class TransferWK extends AppCompatActivity {
 
     private String wicketKeeperSelected;

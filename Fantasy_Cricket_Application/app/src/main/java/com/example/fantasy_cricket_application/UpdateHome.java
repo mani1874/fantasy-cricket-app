@@ -10,6 +10,8 @@ import android.widget.Toast;
 
 import com.google.firebase.auth.FirebaseAuth;
 
+//screen which is outputted to the user when an admin update is taking place.
+//This prevents them from accessing any of the main app functionality
 public class UpdateHome extends AppCompatActivity {
 
     private Button logOut;

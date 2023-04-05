@@ -27,10 +27,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.IntStream;
 
+//this allows the users to view a league of their choice
 public class ViewLeague extends AppCompatActivity {
 
     private Button homeButton1;
-    //private TextView leagueSelTV;
     private String leagueSelected;
     private String code;
     FirebaseFirestore db;
@@ -52,7 +52,6 @@ public class ViewLeague extends AppCompatActivity {
         code = getIntent().getStringExtra("code");
         db = FirebaseFirestore.getInstance();
         homeButton1 = findViewById(R.id.backViewLeagueBtn);
-        //leagueSelTV = findViewById(R.id.leagueSelectedTV);
         leagueMembers = new ArrayList<>();
         leagueMembersPoints = new ArrayList<>();
         league = new HashMap<>();
@@ -69,6 +68,7 @@ public class ViewLeague extends AppCompatActivity {
         this.setTitle(leagueSelected);
 
         CreateHashmap();
+        //ordering the league
         List<Map.Entry<String,Integer>> list = new ArrayList<>(league.entrySet());
         Collections.sort(list, new Comparator<Map.Entry<String, Integer>>() {
             @Override
@@ -95,9 +95,6 @@ public class ViewLeague extends AppCompatActivity {
             }
         });
 
-        //String leagueSel = "You are viewing " + leagueSelected;
-        //leagueSelTV.setText(leagueSel);
-
         leagueLV.setOnItemClickListener(new AdapterView.OnItemClickListener() {
             @Override
             public void onItemClick(AdapterView<?> adapterView, View view, int i, long l) {
@@ -116,6 +113,7 @@ public class ViewLeague extends AppCompatActivity {
 
     }
 
+    //converts the league into hashmap format so it becomes easy to order
     private void CreateHashmap(){
         for (int i = 0 ; i < ListLeagues.leagueMembers.size(); i++){
             league.put(ListLeagues.leagueMembers.get(i), Integer.parseInt(ListLeagues.leagueMemberPoints.get(i)));

@@ -29,9 +29,10 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 
+//this class allows the user to select an batsman to transfer in
+//the functionality is very similar to the 'SelectBatsmen' class
 public class TransferBatsmen extends AppCompatActivity {
 
-    //private Button testBtn;
     private String batsmenSelected;
     FirebaseFirestore db;
     private ListView transferBatsmenLV;
@@ -45,7 +46,6 @@ public class TransferBatsmen extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_transfer_batsmen);
         this.setTitle("Transfer batsman");
-        //testBtn = findViewById(R.id.testBtn);
         batsmenSelected = getIntent().getStringExtra("batsmenSelected");
 
         db = FirebaseFirestore.getInstance();

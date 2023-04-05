@@ -24,6 +24,7 @@ import java.util.Arrays;
 
 import javax.annotation.Nullable;
 
+//this class allows the users to view gameweek stats of bowlers
 public class ViewBowlerGWStats extends AppCompatActivity {
 
     private ListView bowlerGWStatsLV;

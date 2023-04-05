@@ -22,6 +22,7 @@ import com.google.firebase.firestore.QuerySnapshot;
 
 import java.util.ArrayList;
 
+//this screen allows the users to view general information of players
 public class ViewPlayerStats extends AppCompatActivity {
 
     private ListView playerStatsLV;

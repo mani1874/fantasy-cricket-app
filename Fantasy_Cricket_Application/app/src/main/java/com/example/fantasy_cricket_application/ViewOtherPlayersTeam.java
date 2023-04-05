@@ -24,6 +24,7 @@ import com.google.firebase.storage.StorageReference;
 import java.io.File;
 import java.io.IOException;
 
+//this allows users to view the teams of users in a league they are competing in depending on the stage of the gameweek
 public class ViewOtherPlayersTeam extends AppCompatActivity {
 
     private Button homeBtn;

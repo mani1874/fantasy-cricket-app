@@ -27,6 +27,7 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
 
+//this class allows the user to select a gameweek team. I.e. make captaincy and chip choices.
 public class SelectTeam extends AppCompatActivity {
 
     private Button tripleCaptain;
@@ -119,6 +120,7 @@ public class SelectTeam extends AppCompatActivity {
         setBowlerData();
         setWKandARData();
 
+        //they can confirm their selections which are validated
         confirmButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -133,6 +135,7 @@ public class SelectTeam extends AppCompatActivity {
             }
         });
 
+        //they can reset their selection choices
         resetButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -142,6 +145,7 @@ public class SelectTeam extends AppCompatActivity {
             }
         });
 
+        //they can play a double points chip
         doublePoints.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -150,10 +154,12 @@ public class SelectTeam extends AppCompatActivity {
                     public void onComplete(@NonNull Task<DocumentSnapshot> task) {
                         int x;
                         DocumentSnapshot ds = task.getResult();
+                        //validation
                         if ((ds.getString("doublePointsPlayed").equals("2"))){
                             Toast.makeText(SelectTeam.this, "Sorry you have already played 2 double game week points chips", Toast.LENGTH_SHORT).show();
                         }
                         else{
+                            //checking the triple captain chip isn't already in play
                             if (tripleCaptain.isEnabled()){
                                 if (ds.getString("doublePointsPlayed") != null) {
                                     x = Integer.parseInt(ds.getString("doublePointsPlayed")) + 1;
@@ -173,6 +179,7 @@ public class SelectTeam extends AppCompatActivity {
             }
         });
 
+        //they can play a triple captain chip
         tripleCaptain.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -181,10 +188,12 @@ public class SelectTeam extends AppCompatActivity {
                     public void onComplete(@NonNull Task<DocumentSnapshot> task) {
                         int x;
                         DocumentSnapshot ds = task.getResult();
+                        //validation
                         if ((ds.getString("tripleCaptainPlayed").equals("2"))){
                             Toast.makeText(SelectTeam.this, "Sorry you have already played 2 triple captain chips", Toast.LENGTH_SHORT).show();
                         }
                         else{
+                            //checking the double points chip isn't already in play
                             if (doublePoints.isEnabled()){
                                 if (ds.getString("tripleCaptainPlayed") != null) {
                                     x = Integer.parseInt(ds.getString("tripleCaptainPlayed")) + 1;
@@ -204,6 +213,7 @@ public class SelectTeam extends AppCompatActivity {
             }
         });
 
+        //selecting a batsmen
         selBatsmen1.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {

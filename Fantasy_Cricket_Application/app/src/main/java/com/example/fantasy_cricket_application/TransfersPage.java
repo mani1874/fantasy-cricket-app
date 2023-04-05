@@ -24,6 +24,7 @@ import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 
+//this class implements the transfer functionality. This allows users to trade players
 public class TransfersPage extends AppCompatActivity {
 
     private TextView teamName;
@@ -108,6 +109,7 @@ public class TransfersPage extends AppCompatActivity {
         db = FirebaseFirestore.getInstance();
         chosenPlayers = new ArrayList<TextView>(Arrays.asList(txtBat1,txtBat2,txtBat3,txtBat4,txtBowl1,txtBowl2,txtBowl3,txtAR1,txtAR2,txtAR3,txtWicketKeeper));
         freeHitBool = false;
+
         //set cost in txtCost TV
         txtCost.setText(IntermediatePage.cost);
 
@@ -121,8 +123,6 @@ public class TransfersPage extends AppCompatActivity {
                 String tName = ds.getString("teamName");
                 tName = "Transfers for " + tName;
                 teamName.setText(tName);
-                //txtBudget.invalidate();
-                //txtBudget.requestLayout();
             }
         });
 
@@ -155,6 +155,7 @@ public class TransfersPage extends AppCompatActivity {
             }
         });
 
+        //allows users to refresh their transfers cost and remaining budget
         refresh.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -165,19 +166,20 @@ public class TransfersPage extends AppCompatActivity {
             }
         });
 
-        //cost = calculateCost();
+        //transfer cost is initiated at 0
         cost = "0";
         //grab the data of team from db
         setBatsmenData();
         setBowlerData();
         setWKandARData();
 
+        //user selects to transfer a batsmen
         bat1.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 batsmenSelected = "batsmen1";
                 updateBudgetBatsmen((txtBat1.getText().toString()).replaceAll(" ","_"));
-                Intent startIntent = new Intent(TransfersPage.this, TransferBatsmen.class);
+                Intent startIntent = new Intent(TransfersPage.this, TransferBatsmen.class); //they are taken to the screen where they can select a batsmen
                 startIntent.putExtra("batsmenSelected", batsmenSelected);
                 startActivity(startIntent);
                 finish();
@@ -220,12 +222,13 @@ public class TransfersPage extends AppCompatActivity {
             }
         });
 
+        //user selects to transfer a bowler
         bowl1.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 bowlerSelected = "bowler1";
                 updateBudgetBowlers((txtBowl1.getText().toString()).replaceAll(" ","_"));
-                Intent startIntent = new Intent(TransfersPage.this, TransferBowlers.class);
+                Intent startIntent = new Intent(TransfersPage.this, TransferBowlers.class); //they are taken to the screen where they can select a bowler
                 startIntent.putExtra("bowlerSelected", bowlerSelected);
                 startActivity(startIntent);
                 finish();
@@ -256,24 +259,26 @@ public class TransfersPage extends AppCompatActivity {
             }
         });
 
+        //user chooses to select a wicketkeeper
         wicketKeeper1.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 wicketKeeperSelected = "wicketKeeper";
                 updateBudgetWicketKeepers((txtWicketKeeper.getText().toString()).replaceAll(" ","_"));
-                Intent startIntent = new Intent(TransfersPage.this, TransferWK.class);
+                Intent startIntent = new Intent(TransfersPage.this, TransferWK.class); //they are taken to the screen where they can select a wicketkeeper
                 startIntent.putExtra("wicketKeeperSelected", wicketKeeperSelected);
                 startActivity(startIntent);
                 finish();
             }
         });
 
+        //user chooses to select an all-rounder
         ar1.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 allRounderSelected = "allRounder1";
                 updateBudgetAllRounders((txtAR1.getText().toString().replaceAll(" ","_")));
-                Intent startIntent = new Intent(TransfersPage.this, TransferAllRounders.class);
+                Intent startIntent = new Intent(TransfersPage.this, TransferAllRounders.class); //they are taken to the screen where they can select an all-rounder
                 startIntent.putExtra("allRounderSelected", allRounderSelected);
                 startActivity(startIntent);
                 finish();
@@ -304,6 +309,7 @@ public class TransfersPage extends AppCompatActivity {
             }
         });
 
+        //they can play a free hit chip
         freeHit.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -312,6 +318,7 @@ public class TransfersPage extends AppCompatActivity {
                     @Override
                     public void onComplete(@NonNull Task<DocumentSnapshot> task) {
                         DocumentSnapshot ds = task.getResult();
+                        //validation to check they're eligible
                         if ((ds.getString("freeHitPlayed")).equals("2")){
                             Toast.makeText(TransfersPage.this, "Sorry you have already played 2 Free Hit chips!", Toast.LENGTH_SHORT).show();
                         }
@@ -377,6 +384,7 @@ public class TransfersPage extends AppCompatActivity {
         db.collection("teams").document(emailID).update(newBudget);
     }
 
+    //update budget after a batsmen has been transferred
     private void updateBudgetBatsmen(String playerName){
         db.collection("players").document(playerName).get().addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
             @Override
@@ -386,17 +394,14 @@ public class TransfersPage extends AppCompatActivity {
                 if (price != null) {
                     int numPrice = Integer.parseInt(price);
                     int numBudget = Integer.parseInt(IntermediatePage.budget) + numPrice;
-                    System.out.println(IntermediatePage.budget);
                     IntermediatePage.budget = Integer.toString(numBudget);
-                    System.out.println(numPrice);
-                    System.out.println(IntermediatePage.budget);
-
                     updateBudgetdb();
                 }
             }
         });
     }
 
+    //update budget after a bowler has been transferred
     private void updateBudgetBowlers(String playerName){
         db.collection("playersBowlers").document(playerName).get().addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
             @Override
@@ -406,17 +411,14 @@ public class TransfersPage extends AppCompatActivity {
                 if (price != null) {
                     int numPrice = Integer.parseInt(price);
                     int numBudget = Integer.parseInt(IntermediatePage.budget) + numPrice;
-                    System.out.println(IntermediatePage.budget);
                     IntermediatePage.budget = Integer.toString(numBudget);
-                    System.out.println(numPrice);
-                    System.out.println(IntermediatePage.budget);
-
                     updateBudgetdb();
                 }
             }
         });
     }
 
+    //update budget after a wicketkeeper has been transferred
     private void updateBudgetWicketKeepers(String playerName){
         db.collection("playersWKs").document(playerName).get().addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
             @Override
@@ -426,17 +428,14 @@ public class TransfersPage extends AppCompatActivity {
                 if (price != null) {
                     int numPrice = Integer.parseInt(price);
                     int numBudget = Integer.parseInt(IntermediatePage.budget) + numPrice;
-                    System.out.println(IntermediatePage.budget);
                     IntermediatePage.budget = Integer.toString(numBudget);
-                    System.out.println(numPrice);
-                    System.out.println(IntermediatePage.budget);
-
                     updateBudgetdb();
                 }
             }
         });
     }
 
+    //update budget after an all-rounder has been transferred
     private void updateBudgetAllRounders(String playerName){
         db.collection("playersAllRounders").document(playerName).get().addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
             @Override
@@ -446,17 +445,14 @@ public class TransfersPage extends AppCompatActivity {
                 if (price != null) {
                     int numPrice = Integer.parseInt(price);
                     int numBudget = Integer.parseInt(IntermediatePage.budget) + numPrice;
-                    System.out.println(IntermediatePage.budget);
                     IntermediatePage.budget = Integer.toString(numBudget);
-                    System.out.println(numPrice);
-                    System.out.println(IntermediatePage.budget);
-
                     updateBudgetdb();
                 }
             }
         });
     }
 
+    //calculate cost of transfers
     private String calculateCost(){
 
         //original team list from home activity
