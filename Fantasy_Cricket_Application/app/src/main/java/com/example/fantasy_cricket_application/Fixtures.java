@@ -25,6 +25,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
+//This class is used to work out the fixture difficulty ratings for each club. It is also where recommendations are calculated
 public class Fixtures extends AppCompatActivity {
 
     private TextView team1;
@@ -110,6 +111,7 @@ public class Fixtures extends AppCompatActivity {
                     for (QueryDocumentSnapshot document : task.getResult()){
                         String fix = (String) document.get(fixNo.get(Integer.parseInt(HomeActivity.gwNo)));
                         long results = 0;
+                        //where scores are given
                         if ((Integer.parseInt(HomeActivity.gwNo) == 0)){
                             results = (long) document.get("w1Result") + (long) document.get("w2Result");
                         }
@@ -122,6 +124,7 @@ public class Fixtures extends AppCompatActivity {
 
                         String premium = (String) document.get("premiumPlayer");
 
+                        //where ratings are made
                         if ((results == 4)||(results == 3)){
                             teamFixtures.get(teams.indexOf(fix)).setBackgroundColor(Color.parseColor("#D92121"));
                             teamFixtures.get(i).setText(fix);
@@ -177,7 +180,7 @@ public class Fixtures extends AppCompatActivity {
         fixtureTester.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-
+                //works out who out of the most inform batsmen has an easy upcoming fixture
                 for (int i = 0; i < HomeActivity.highestValueDocumentIDsPlayers.size(); i++) {
                     db.collection("players").document(HomeActivity.highestValueDocumentIDsPlayers.get(i)).get().addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
                         @Override
@@ -212,7 +215,7 @@ public class Fixtures extends AppCompatActivity {
                         }
                     });
                 }
-
+                //works out who out of the most inform bowlers has an easy upcoming fixture
                 for (int y = 0; y < HomeActivity.highestValueDocumentIDsBowlers.size(); y++) {
                     db.collection("playersBowlers").document(HomeActivity.highestValueDocumentIDsBowlers.get(y)).get().addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
                         @Override
@@ -246,7 +249,7 @@ public class Fixtures extends AppCompatActivity {
                         }
                     });
                 }
-
+                //works out who out of the most inform wicketkeepers has an easy upcoming fixture
                 for (int z=0; z<HomeActivity.highestValueDocumentIDsWKs.size(); z++)
                     db.collection("playersWKs").document(HomeActivity.highestValueDocumentIDsWKs.get(z)).get().addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
                         @Override
@@ -279,7 +282,7 @@ public class Fixtures extends AppCompatActivity {
                             }
                         }
                     });
-
+                //works out who out of the most inform all-rounders has an easy upcoming fixture
                 for (int x=0; x<HomeActivity.highestValueDocumentIDsARs.size(); x++){
                     db.collection("playersAllRounders").document(HomeActivity.highestValueDocumentIDsARs.get(x)).get().addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
                         @Override

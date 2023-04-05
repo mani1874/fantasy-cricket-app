@@ -1,5 +1,6 @@
 package com.example.fantasy_cricket_application;
 
+//a class was required to define a cricket player in order to display general player information in a list view
 public class CricketPlayer {
 
     private String name;
