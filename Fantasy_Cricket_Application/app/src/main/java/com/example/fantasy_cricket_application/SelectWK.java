@@ -28,6 +28,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 
+//this is the screen where the user's can select a wicketkeeper when creating their initial team
 public class SelectWK extends AppCompatActivity {
 
     FirebaseFirestore db;
@@ -46,14 +47,10 @@ public class SelectWK extends AppCompatActivity {
         wicketKeeperLV = findViewById(R.id.wicketKeeperLV);
         db = FirebaseFirestore.getInstance();
         wicketKeeperSelected = getIntent().getStringExtra("wicketKeeperSelected");
-        //adapter = new ArrayAdapter<Player>(
-        //        this,
-        //        android.R.layout.simple_list_item_1,
-        //        new ArrayList<Player>()
-        //);
 
         adapter = new PlayerAdapter(this, new ArrayList<Player>());
 
+        //retrieve the wicketkeepers from the db
         db.collection("playersWKs").get().addOnSuccessListener(new OnSuccessListener<QuerySnapshot>() {
             @Override
             public void onSuccess(QuerySnapshot queryDocumentSnapshots) {
@@ -61,11 +58,12 @@ public class SelectWK extends AppCompatActivity {
                     Player p = qdoc.toObject(Player.class);
                     players.add(p);
                 }
-                adapter.addAll(players);
+                adapter.addAll(players); //set the list view's adapter
             }
         });
 
         wicketKeeperLV.setAdapter(adapter);
+
         wicketKeeperLV.setOnItemClickListener(new AdapterView.OnItemClickListener() {
             @Override
             public void onItemClick(AdapterView<?> adapterView, View view, int i, long l) {
@@ -83,6 +81,7 @@ public class SelectWK extends AppCompatActivity {
 
     }
 
+    //updating the budget once a wicketkeeper has been selected
     private void updateBudget(String selectedPlayer) {
         db.collection("playersWKs").document(selectedPlayer).get().addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
             @Override
@@ -92,11 +91,7 @@ public class SelectWK extends AppCompatActivity {
                 if (price != null) {
                     int numPrice = Integer.parseInt(price);
                     int numBudget = Integer.parseInt(IntermediatePage.budget) - numPrice;
-                    System.out.println(IntermediatePage.budget);
                     IntermediatePage.budget = Integer.toString(numBudget);
-                    System.out.println(numPrice);
-                    System.out.println(IntermediatePage.budget);
-                    //updateBudgetdb();
                     Map<String,Object> newBudget = new HashMap<>();
                     newBudget.put("teamBudget",IntermediatePage.budget);
                     db.collection("teams").document(emailID).update(newBudget);
@@ -105,6 +100,7 @@ public class SelectWK extends AppCompatActivity {
         });
     }
 
+    //defining the adapter class
     class PlayerAdapter extends ArrayAdapter<Player>{
 
         ArrayList<Player> players;

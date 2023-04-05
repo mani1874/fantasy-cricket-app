@@ -28,10 +28,10 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 
+//this is the screen where the user's can select an all-rounder when creating their initial team
 public class SelectAllRounders extends AppCompatActivity {
 
     FirebaseFirestore db;
-    //private Button selectAR;
     private ListView allRounderLV;
     private ArrayList<Player> players = new ArrayList<>();
     private ArrayAdapter<Player> adapter;
@@ -45,16 +45,12 @@ public class SelectAllRounders extends AppCompatActivity {
         setContentView(R.layout.activity_select_allrounders);
         this.setTitle("Select all rounder");
         allRounderLV = findViewById(R.id.allroundersLV);
-        //selectBatsman = findViewById(R.id.selectBatsman);
         db = FirebaseFirestore.getInstance();
         allRounderSelected = getIntent().getStringExtra("allRounderSelected");
-        //adapter = new ArrayAdapter<Player>(
-        //        this,
-        //        android.R.layout.simple_list_item_1,
-        //        new ArrayList<Player>()
-        //);
+
         adapter = new PlayerAdapter(this, new ArrayList<Player>());
 
+        //retrieve the all-rounders from Firestore
         db.collection("playersAllRounders").get().addOnSuccessListener(new OnSuccessListener<QuerySnapshot>() {
             @Override
             public void onSuccess(QuerySnapshot queryDocumentSnapshots) {
@@ -62,7 +58,7 @@ public class SelectAllRounders extends AppCompatActivity {
                     Player p = qdoc.toObject(Player.class);
                     players.add(p);
                 }
-                adapter.addAll(players);
+                adapter.addAll(players); //set the list view's adapter
             }
         });
 
@@ -72,10 +68,9 @@ public class SelectAllRounders extends AppCompatActivity {
             public void onItemClick(AdapterView<?> adapterView, View view, int i, long l) {
                 String p = allRounderLV.getItemAtPosition(i).toString();
                 p = p.replaceAll("\\s.*", "");
-                //Toast.makeText(SelectAllRounders.this, "Player added", Toast.LENGTH_SHORT).show();
                 db.collection("teams").document(emailID).update(allRounderSelected,p);
                 updateBudget(p);
-                Intent startIntent = new Intent(SelectAllRounders.this, CreateTeam.class);
+                Intent startIntent = new Intent(SelectAllRounders.this, CreateTeam.class); //takes the user back to the create team screen
                 startIntent.putExtra("allRounderSelected", allRounderSelected);
                 startActivity(startIntent);
                 finish();
@@ -84,6 +79,7 @@ public class SelectAllRounders extends AppCompatActivity {
 
     }
 
+    //updating the budget once an all-rounder has been selected
     private void updateBudget(String selectedPlayer) {
         db.collection("playersAllRounders").document(selectedPlayer).get().addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
             @Override
@@ -93,11 +89,7 @@ public class SelectAllRounders extends AppCompatActivity {
                 if (price != null) {
                     int numPrice = Integer.parseInt(price);
                     int numBudget = Integer.parseInt(IntermediatePage.budget) - numPrice;
-                    System.out.println(IntermediatePage.budget);
                     IntermediatePage.budget = Integer.toString(numBudget);
-                    System.out.println(numPrice);
-                    System.out.println(IntermediatePage.budget);
-                    //updateBudgetdb();
                     Map<String,Object> newBudget = new HashMap<>();
                     newBudget.put("teamBudget",IntermediatePage.budget);
                     db.collection("teams").document(emailID).update(newBudget);
@@ -106,6 +98,7 @@ public class SelectAllRounders extends AppCompatActivity {
         });
     }
 
+    //defining the adapter class
     class PlayerAdapter extends ArrayAdapter<Player>{
 
         ArrayList<Player> players;

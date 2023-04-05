@@ -29,10 +29,10 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 
+//this is the screen where the user's can select a batsmen when creating their initial team
 public class SelectBatsmen extends AppCompatActivity {
 
     FirebaseFirestore db;
-    //private Button selectBatsman;
     private ListView batsmenLV;
     ArrayList<Player> players = new ArrayList<>();
     private ArrayAdapter<Player> adapter;
@@ -46,26 +46,20 @@ public class SelectBatsmen extends AppCompatActivity {
         setContentView(R.layout.activity_select_batsmen);
         this.setTitle("Select batsman");
         batsmenLV = findViewById(R.id.batsmenLV);
-        //selectBatsman = findViewById(R.id.selectBatsman);
         db = FirebaseFirestore.getInstance();
         batsmenSelected = getIntent().getStringExtra("batsmenSelected");
-        //adapter = new ArrayAdapter<Player>(
-        //        this,
-        //        android.R.layout.simple_list_item_1,
-        //        new ArrayList<Player>()
-        //);
         adapter = new PlayerAdapter(this, new ArrayList<Player>());
 
+        //retrieve the batsmen from Firestore
         db.collection("players").get().addOnSuccessListener(new OnSuccessListener<QuerySnapshot>() {
             @Override
             public void onSuccess(QuerySnapshot queryDocumentSnapshots) {
-                //ArrayList<Player> players = new ArrayList<>();
                 for (QueryDocumentSnapshot qdoc : queryDocumentSnapshots){
                     Player p = qdoc.toObject(Player.class);
                     players.add(p);
                 }
 
-                adapter.addAll(players);
+                adapter.addAll(players); //set the list view's adapter
             }
         });
 
@@ -76,11 +70,9 @@ public class SelectBatsmen extends AppCompatActivity {
             public void onItemClick(AdapterView<?> adapterView, View view, int i, long l) {
                 String p = batsmenLV.getItemAtPosition(i).toString();
                 p = p.replaceAll("\\s.*", "");
-                //Toast.makeText(SelectBatsmen.this, IntermediatePage.budget, Toast.LENGTH_SHORT).show();
                 db.collection("teams").document(emailID).update(batsmenSelected,p);
                 updateBudget(p);
-                //updateBudgetdb();
-                Intent startIntent = new Intent(SelectBatsmen.this, CreateTeam.class);
+                Intent startIntent = new Intent(SelectBatsmen.this, CreateTeam.class); //takes the user back to the create team screen
                 startIntent.putExtra("batsmenSelected", batsmenSelected);
                 startActivity(startIntent);
                 finish();
@@ -91,12 +83,12 @@ public class SelectBatsmen extends AppCompatActivity {
     }
     //update the budget
     private void updateBudgetdb() {
-        //update budget in db
         Map<String,Object> newBudget = new HashMap<>();
         newBudget.put("teamBudget",IntermediatePage.budget);
         db.collection("teams").document(emailID).update(newBudget);
     }
 
+    //updating the budget once a batsman has been selected
     private void updateBudget(String selectedPlayer) {
         db.collection("players").document(selectedPlayer).get().addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
             @Override
@@ -115,6 +107,7 @@ public class SelectBatsmen extends AppCompatActivity {
         });
     }
 
+    //defining the adapter class
     class PlayerAdapter extends ArrayAdapter<Player>{
 
         ArrayList<Player> players;

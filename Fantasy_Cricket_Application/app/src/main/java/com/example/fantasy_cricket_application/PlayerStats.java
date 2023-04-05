@@ -7,6 +7,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 
+//this class helps implement the functionality which allows the users to view gameweek stats of the players
 public class PlayerStats extends AppCompatActivity {
 
     private Button batsmenStats;
@@ -35,13 +36,14 @@ public class PlayerStats extends AppCompatActivity {
         wkGWStats = findViewById(R.id.WKStatsBtn2);
         playerStatsBack = findViewById(R.id.statsBackBtn);
 
-        if (HomeActivity.gwNo.equals("0")){
+        if (HomeActivity.gwNo.equals("0")){ //need to know what gameweek we are currently in
             batsmenGWStats.setEnabled(false);
             bowlerGWStats.setEnabled(false);
             allRounderGWStats.setEnabled(false);
             wkGWStats.setEnabled(false);
         }
 
+        //if the user selects to view batsmen general info then they are taken to the relevant screen
         batsmenStats.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -52,6 +54,7 @@ public class PlayerStats extends AppCompatActivity {
             }
         });
 
+        //if the user selects to view bowler general info then they are taken to the relevant screen
         bowlerStats.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -62,6 +65,7 @@ public class PlayerStats extends AppCompatActivity {
             }
         });
 
+        //if the user selects to view wicketkeeper general info then they are taken to the relevant screen
         wkStats.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -72,6 +76,7 @@ public class PlayerStats extends AppCompatActivity {
             }
         });
 
+        //if the user selects to view all-rounder general info then they are taken to the relevant screen
         allRoundersStats.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -82,6 +87,7 @@ public class PlayerStats extends AppCompatActivity {
             }
         });
 
+        //if the user selects to view batsmen gameweek stats then they are taken to the relevant screen
         batsmenGWStats.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -91,6 +97,7 @@ public class PlayerStats extends AppCompatActivity {
             }
         });
 
+        //if the user selects to view bowler gameweek stats then they are taken to the relevant screen
         bowlerGWStats.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -100,6 +107,7 @@ public class PlayerStats extends AppCompatActivity {
             }
         });
 
+        //if the user selects to view wicketkeeper gameweek stats then they are taken to the relevant screen
         wkGWStats.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -109,6 +117,7 @@ public class PlayerStats extends AppCompatActivity {
             }
         });
 
+        //if the user selects to view all-rounder gameweek stats then they are taken to the relevant screen
         allRounderGWStats.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {

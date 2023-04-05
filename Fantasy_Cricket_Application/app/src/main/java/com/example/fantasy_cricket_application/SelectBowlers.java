@@ -28,6 +28,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 
+//this is the screen where the user's can select a bowler when creating their initial team
 public class SelectBowlers extends AppCompatActivity {
 
     FirebaseFirestore db;
@@ -46,13 +47,9 @@ public class SelectBowlers extends AppCompatActivity {
         bowlersLV = findViewById(R.id.bowlerLV);
         db = FirebaseFirestore.getInstance();
         bowlerSelected = getIntent().getStringExtra("bowlerSelected");
-        //adapter = new ArrayAdapter<Player>(
-        //        this,
-        //        android.R.layout.simple_list_item_1,
-        //        new ArrayList<Player>()
-        //);
         adapter = new PlayerAdapter(this, new ArrayList<Player>());
 
+        //retrieve the bowlers from Firestore
         db.collection("playersBowlers").get().addOnSuccessListener(new OnSuccessListener<QuerySnapshot>() {
             @Override
             public void onSuccess(QuerySnapshot queryDocumentSnapshots) {
@@ -64,13 +61,12 @@ public class SelectBowlers extends AppCompatActivity {
             }
         });
 
-        bowlersLV.setAdapter(adapter);
+        bowlersLV.setAdapter(adapter); //set the list view's adapter
         bowlersLV.setOnItemClickListener(new AdapterView.OnItemClickListener() {
             @Override
             public void onItemClick(AdapterView<?> adapterView, View view, int i, long l) {
                 String p = bowlersLV.getItemAtPosition(i).toString();
                 p = p.replaceAll("\\s.*", "");
-                //Toast.makeText(SelectBowlers.this, "Player added", Toast.LENGTH_SHORT).show();
                 db.collection("teams").document(emailID).update(bowlerSelected,p);
                 updateBudget(p);
                 Intent startIntent = new Intent(SelectBowlers.this, CreateTeam.class);
@@ -82,6 +78,7 @@ public class SelectBowlers extends AppCompatActivity {
 
     }
 
+    //updating the budget once a bowler has been selected
     private void updateBudget(String selectedPlayer) {
         db.collection("playersBowlers").document(selectedPlayer).get().addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
             @Override
@@ -91,11 +88,7 @@ public class SelectBowlers extends AppCompatActivity {
                 if (price != null) {
                     int numPrice = Integer.parseInt(price);
                     int numBudget = Integer.parseInt(IntermediatePage.budget) - numPrice;
-                    System.out.println(IntermediatePage.budget);
                     IntermediatePage.budget = Integer.toString(numBudget);
-                    System.out.println(numPrice);
-                    System.out.println(IntermediatePage.budget);
-                    //updateBudgetdb();
                     Map<String,Object> newBudget = new HashMap<>();
                     newBudget.put("teamBudget",IntermediatePage.budget);
                     db.collection("teams").document(emailID).update(newBudget);
@@ -104,6 +97,7 @@ public class SelectBowlers extends AppCompatActivity {
         });
     }
 
+    //defining the adapter class
     class PlayerAdapter extends ArrayAdapter<Player>{
 
         ArrayList<Player> players;

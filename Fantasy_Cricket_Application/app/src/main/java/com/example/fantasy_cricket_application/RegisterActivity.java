@@ -27,6 +27,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+//this class handles the signing up of users
 public class RegisterActivity extends AppCompatActivity implements AdapterView.OnItemSelectedListener {
 
     private EditText name;
@@ -70,11 +71,11 @@ public class RegisterActivity extends AppCompatActivity implements AdapterView.O
                 String txt_surname = surname.getText().toString();
                 txt_email = email.getText().toString();
                 String txt_password = password.getText().toString();
-
-                if (TextUtils.isEmpty(txt_email) || TextUtils.isEmpty(txt_password)){
+                //validation
+                if (TextUtils.isEmpty(txt_email) || TextUtils.isEmpty(txt_password)){ //no empty fields
                     Toast.makeText(RegisterActivity.this, "Empty credentials", Toast.LENGTH_SHORT).show();
                 }
-                else if (txt_password.length() < 6){
+                else if (txt_password.length() < 6){ //passwords of a certain length required
                     Toast.makeText(RegisterActivity.this, "Password too short", Toast.LENGTH_SHORT).show();
                 }
                 else {
@@ -96,6 +97,7 @@ public class RegisterActivity extends AppCompatActivity implements AdapterView.O
     }
 
     private void registerUser(String email, String password, String name, String surname, String team, List<String> leagues) {
+        //utilising the methods provided by Google Firebase
         auth.createUserWithEmailAndPassword(email,password).addOnCompleteListener(RegisterActivity.this, new OnCompleteListener<AuthResult>() {
             @Override
             public void onComplete(@NonNull Task<AuthResult> task) {
@@ -135,14 +137,3 @@ public class RegisterActivity extends AppCompatActivity implements AdapterView.O
     }
 
 }
-
-
-
-//Map<String,Object> user = new HashMap<>();
-//user.put("name", name);
-//user.put("surname", surname);
-//user.put("email", email);
-//user.put("team", team);
-//user.put("leagues", leagues);
-//db.collection("user").add(user);
-//Toast.makeText(RegisterActivity.this, "Registration successful", Toast.LENGTH_SHORT).show();
