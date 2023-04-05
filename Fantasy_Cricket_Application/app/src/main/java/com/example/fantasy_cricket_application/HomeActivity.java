@@ -26,9 +26,10 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 
+//This class displays the user's data and implements the basic functionality of buttons which correspond to the app features
 public class HomeActivity extends AppCompatActivity {
 
-    private Button logout; //random comment
+    private Button logout;
     private Button createLeagueBtn;
     private Button joinLeague;
     private Button scoutPicks;
@@ -96,13 +97,14 @@ public class HomeActivity extends AppCompatActivity {
             public void onComplete(@NonNull Task<DocumentSnapshot> task) {
                 DocumentSnapshot ds = task.getResult();
                 IntermediatePage.budget = ds.getString("teamBudget");
-                strGWPoints = ds.getString("gwPoints");
-                strOverallPoints = ds.getString("overallPoints");
+                strGWPoints = ds.getString("gwPoints"); //retrieving the user's gw points tally
+                strOverallPoints = ds.getString("overallPoints"); //retrieving the user's overall points tally
                 gwPoints.setText(strGWPoints);
                 overallPoints.setText(strOverallPoints);
             }
         });
 
+        //displaying the gameweek deadline
         db.collection("user").document("bC23QwohqghsECqq2w6T").get().addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
             @Override
             public void onComplete(@NonNull Task<DocumentSnapshot> task) {
@@ -178,7 +180,6 @@ public class HomeActivity extends AppCompatActivity {
         scoutPicks.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                //Toast.makeText(HomeActivity.this, "yet to be implemented", Toast.LENGTH_SHORT).show();
                 BatsmenTOW();
                 BowlersTOW();
                 WicketKeepersTOW();
@@ -235,6 +236,7 @@ public class HomeActivity extends AppCompatActivity {
 
     }
 
+    //gets a list of the user's current team
    private void populateArray(){
        db.collection("teams").document(LoginActivity.getEmail()).get().addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
            @Override
@@ -266,6 +268,7 @@ public class HomeActivity extends AppCompatActivity {
        });
    }
 
+   //works out the 4 highest achieving batsmen of the previous gameweek
    private void BatsmenTOW(){
        collectionReferenceBatsmen.get().addOnSuccessListener(new OnSuccessListener<QuerySnapshot>() {
            @Override
@@ -277,7 +280,7 @@ public class HomeActivity extends AppCompatActivity {
                        return document2.getLong("numPoints").compareTo(document1.getLong("numPoints"));
                    }
                });
-               //List<String> highestValueDocumentIDs = new ArrayList<>();
+
                for (int i = 0; i < 4 && i < documentSnapshots.size(); i++) {
                    highestValueDocumentIDsPlayers.add(documentSnapshots.get(i).getId());
                }
@@ -286,6 +289,7 @@ public class HomeActivity extends AppCompatActivity {
        });
    }
 
+   //works out the 3 highest performing bowlers of the previous gameweek
    private void BowlersTOW(){
        collectionReferenceBowlers.get().addOnSuccessListener(new OnSuccessListener<QuerySnapshot>() {
            @Override
@@ -297,7 +301,7 @@ public class HomeActivity extends AppCompatActivity {
                        return document2.getLong("numPoints").compareTo(document1.getLong("numPoints"));
                    }
                });
-               //List<String> highestValueDocumentIDs = new ArrayList<>();
+
                for (int i = 0; i < 3 && i < documentSnapshots.size(); i++) {
                    highestValueDocumentIDsBowlers.add(documentSnapshots.get(i).getId());
                }
@@ -306,6 +310,7 @@ public class HomeActivity extends AppCompatActivity {
        });
    }
 
+   //works out the highest performing wicketkeeper of the previous gameweek
    private void WicketKeepersTOW(){
        collectionReferenceWKs.get().addOnSuccessListener(new OnSuccessListener<QuerySnapshot>() {
            @Override
@@ -317,7 +322,7 @@ public class HomeActivity extends AppCompatActivity {
                        return document2.getLong("numPoints").compareTo(document1.getLong("numPoints"));
                    }
                });
-               //List<String> highestValueDocumentIDs = new ArrayList<>();
+
                for (int i = 0; i < 1 && i < documentSnapshots.size(); i++) {
                    highestValueDocumentIDsWKs.add(documentSnapshots.get(i).getId());
                }
@@ -326,6 +331,7 @@ public class HomeActivity extends AppCompatActivity {
        });
    }
 
+   //works out the 3 highest performing all-rounders of the previous gameweek
    private void AllRoundersTOW(){
        collectionReferenceARs.get().addOnSuccessListener(new OnSuccessListener<QuerySnapshot>() {
            @Override
@@ -337,7 +343,7 @@ public class HomeActivity extends AppCompatActivity {
                        return document2.getLong("numPoints").compareTo(document1.getLong("numPoints"));
                    }
                });
-               //List<String> highestValueDocumentIDs = new ArrayList<>();
+
                for (int i = 0; i < 3 && i < documentSnapshots.size(); i++) {
                    highestValueDocumentIDsARs.add(documentSnapshots.get(i).getId());
                }
