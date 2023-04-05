@@ -27,6 +27,7 @@ import java.util.Map;
 
 public class AdminHome extends AppCompatActivity {
 
+    //declaring all variables used in this screen
     private Button updateBatsmen;
     private Button updateBowlers;
     private Button updateWK;
@@ -87,13 +88,13 @@ public class AdminHome extends AppCompatActivity {
         updateTeamsButton = findViewById(R.id.updateTeamsBtn);
         updateGWPointsBtn = findViewById(R.id.randomBtn1);
         updateOverallPoints = findViewById(R.id.updateOverallGWBtn);
-        db = FirebaseFirestore.getInstance();
+        db = FirebaseFirestore.getInstance(); //the Cloud Firestore database
 
         db.collection("user").whereEqualTo("email", "admin@hotmail.com").get().addOnCompleteListener(new OnCompleteListener<QuerySnapshot>() {
             @Override
             public void onComplete(@NonNull Task<QuerySnapshot> task) {
                 DocumentSnapshot documentSnapshot = task.getResult().getDocuments().get(0);
-                gameweekNo = (String) documentSnapshot.get("gameweekNo");
+                gameweekNo = (String) documentSnapshot.get("gameweekNo"); //grabbing the current gameweek number
             }
         });
 
@@ -110,11 +111,7 @@ public class AdminHome extends AppCompatActivity {
         updateGWPointsBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                /*System.out.println(arrBatPoints);
-                System.out.println(arrBowlPoints);
-                System.out.println(arrARPoints);
-                System.out.println(arrWKPoints);
-                System.out.println(arrBatPoints.get(0)+arrBowlPoints.get(0)+arrARPoints.get(0)+arrWKPoints.get(0));*/
+                //Iterates through each user and updates their gw points tally that's already been calculated
                 db.collection("teams").get().addOnCompleteListener(new OnCompleteListener<QuerySnapshot>() {
                     @Override
                     public void onComplete(@NonNull Task<QuerySnapshot> task) {
@@ -142,6 +139,7 @@ public class AdminHome extends AppCompatActivity {
             }
         });
 
+        //Officially ends the admin updating process, gameweek number is updated. Chips are deactivated etc
         nextGWBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -149,11 +147,12 @@ public class AdminHome extends AppCompatActivity {
                 gameweekNo = Integer.toString(x);
                 db.collection("user").document("bC23QwohqghsECqq2w6T").update("gameweekNo",gameweekNo);
                 resetChips();
-                CalculateGWAverage();
-                UpdateFinished();
+                CalculateGWAverage(); //average gameweek points of all users is calculated
+                UpdateFinished(); //Users can now access system functionality again as update is over
             }
         });
 
+        //grabs all batsmen in order to work out their gameweek points tally
         updateBatsmen.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -163,17 +162,17 @@ public class AdminHome extends AppCompatActivity {
                     public void onComplete(@NonNull Task<QuerySnapshot> task) {
                         if (task.isSuccessful()){
                             for (QueryDocumentSnapshot document : task.getResult()){
-                                //System.out.println(document.get("name"));
                                 nameBat = (String) document.get("name");
                                 updateBatsmenPoints(nameBat);
                             }
                         }
                     }
                 });
-                UpdateStarted();
+                UpdateStarted(); //Users cannot access system functionality once update starts
             }
         });
 
+        //grabs all bowlers in order to work out their gameweek points tally
         updateBowlers.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -193,6 +192,7 @@ public class AdminHome extends AppCompatActivity {
             }
         });
 
+        //grabs all wicketkeepers in order to work out their gameweek points tally
         updateWK.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -203,7 +203,6 @@ public class AdminHome extends AppCompatActivity {
                         if (task.isSuccessful()){
                             for (QueryDocumentSnapshot document : task.getResult()){
                                 nameWK = (String) document.get("name");
-                                System.out.println(nameWK);
                                 updateWKsPoints(nameWK);
                             }
                         }
@@ -213,6 +212,7 @@ public class AdminHome extends AppCompatActivity {
             }
         });
 
+        //grabs all allrounders in order to work out their gameweek points tally
         updateAR.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -233,6 +233,7 @@ public class AdminHome extends AppCompatActivity {
             }
         });
 
+        //Iterates through each user's team and calculates their points scored for the GW
         updateTeamsButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -268,7 +269,7 @@ public class AdminHome extends AppCompatActivity {
                                 bowlers = new ArrayList<String>(Arrays.asList(bowler1, bowler2, bowler3));
                                 wicketKeepers = new ArrayList<String>(Arrays.asList(wicketKeeper));
 
-                                //batPoints = CalculateBatPoints(batsmen);
+
                                 try {
                                     numPoints = Integer.parseInt(CalculateBatPoints(batsmen,captainName,tcBool));
                                 } catch (InterruptedException e) {
@@ -299,6 +300,7 @@ public class AdminHome extends AppCompatActivity {
             }
         });
 
+        //Updates each user's overall points tally and considers any chips in play
         updateOverallPoints.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -332,6 +334,7 @@ public class AdminHome extends AppCompatActivity {
 
     }
 
+    //updates batsmens' points based on their real-life stats
     private void updateBatsmenPoints(String name) {
 
         db.collection(players.get(Integer.parseInt(gameweekNo))).document(name).get().addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
@@ -352,6 +355,7 @@ public class AdminHome extends AppCompatActivity {
 
     }
 
+    //updates bowlers' points based on their real-life stats
     private void updateBowlersPoints(String name){
 
         db.collection(playersBowlers.get(Integer.parseInt(gameweekNo))).document(name).get().addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
@@ -371,6 +375,7 @@ public class AdminHome extends AppCompatActivity {
 
     }
 
+    //updates wicketkeepers' points based on their real-life stats
     private void updateWKsPoints(String name){
 
         db.collection(playersWKs.get(Integer.parseInt(gameweekNo))).document(name).get().addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
@@ -392,6 +397,7 @@ public class AdminHome extends AppCompatActivity {
 
     }
 
+    //updates all-rounders' points based on their real-life stats
     private void updateARPoints(String name){
 
         db.collection(playersAllRounders.get(Integer.parseInt(gameweekNo))).document(name).get().addOnCompleteListener(new OnCompleteListener<DocumentSnapshot>() {
@@ -411,9 +417,8 @@ public class AdminHome extends AppCompatActivity {
 
     }
 
-
+    //updates the points scored by each user's selected batsmen
     private String CalculateBatPoints(ArrayList<String> listBat, String capName, String tripCBool) throws InterruptedException {
-        //numPoints = 0;
         final int[] iBat = {0};
         for (int i=0;i<listBat.size();i++){
             Thread.sleep(500);
@@ -437,10 +442,11 @@ public class AdminHome extends AppCompatActivity {
                 }
             });
         }
-        //System.out.println("numPoints is " + numPoints);
+
         return Integer.toString(numPoints);
     }
 
+    //updates the points scored by each user's selected bowlers
     private String CalculateBowlPoints(ArrayList<String> listBowl, String capName, String tripCBool) throws InterruptedException {
         final int[] iBowl = {0};
         for(int i=0;i<listBowl.size();i++){
@@ -467,6 +473,7 @@ public class AdminHome extends AppCompatActivity {
         return Integer.toString(numBowlPoints);
     }
 
+    //updates the points scored by each user's selected all-rounders
     private String CalculateARPoints(ArrayList<String> listAR, String capName, String tripCBool) throws InterruptedException {
         final int[] iAR = {0};
         for (int i=0;i<listAR.size();i++){
@@ -492,6 +499,7 @@ public class AdminHome extends AppCompatActivity {
         return Integer.toString(numARPoints);
     }
 
+    //updates the points scored by each user's selected wicketkeepers
     private String CalculateWKPoints(ArrayList<String> listWK, String capName, String tripCBool) throws InterruptedException {
         final int[] iWK = {0};
         for (int i=0;i<listWK.size();i++){
@@ -518,6 +526,7 @@ public class AdminHome extends AppCompatActivity {
         return Integer.toString(numWKPoints);
     }
 
+    //deactivates the chips for the new gameweek
     private void resetChips(){
 
         db.collection("teams").get().addOnCompleteListener(new OnCompleteListener<QuerySnapshot>() {
@@ -536,6 +545,7 @@ public class AdminHome extends AppCompatActivity {
         });
     }
 
+    //average GW points across userbase calculated
     private void CalculateGWAverage(){
         final int[] points = {0};
         final int[] count = {0};
